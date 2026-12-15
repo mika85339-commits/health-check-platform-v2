@@ -45,7 +45,12 @@ for (const item of specs) {
  const proposal = data.proposals.find(p=>p.id===item.patch.id);
  const original = sources.find(p=>p._id===item.patch.id);
  assert.equal(item.patch.ifRevisionID, original._rev);
- assert.deepEqual(item.patch.set.body, review.apply(original,proposal).body);
+ const expected = review.apply(original,proposal);
+ assert.deepEqual(item.patch.set.body, expected.body);
+ for (const [key,value] of Object.entries(proposal.set)) assert.deepEqual(item.patch.set[key],value,key);
+ assert.equal(expected.title,expected.seo.title);
+ assert.equal(expected.title,expected.seo.ogTitle);
+ assert.equal(expected.seo.description,expected.seo.ogDescription);
  for (const block of original.body.filter(b=>!/^h[234]$/.test(b.style))) assert.deepEqual(item.patch.set.body.find(b=>b._key===block._key),block);
  assert(!JSON.stringify(item.patch.set.body).includes('"asset":null'));
  assert.deepEqual(Object.keys(item.patch.set).sort(),[...Object.keys(proposal.set),'body'].sort());
