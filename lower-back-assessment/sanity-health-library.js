@@ -725,7 +725,7 @@
     updateListSeo({ tag: tagName });
     addJsonLd(collectionSchema(state.articles, `${SITE_URL}/health-library`, "健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。"));
     addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }]));
-    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
+    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
     bindList({ tagSlug, tagName });
   }
 
@@ -748,6 +748,8 @@
       const label = filtered.length ? `${filtered.length}件の記事` : "該当する記事は見つかりませんでした";
       if (resultCount) resultCount.textContent = label;
       list.innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty-state">該当する記事がありません。</p>`;
+      const archive = qs("#libraryArchive");
+      if (archive) archive.innerHTML = healthLibraryContent.remainingArticleLinks(filtered.slice(visible), esc, displayTitle);
       moreWrap.innerHTML = filtered.length > visible ? `<button class="secondary-button" type="button" id="loadMoreArticles">さらに記事を表示</button>` : "";
       qs("#loadMoreArticles")?.addEventListener("click", () => { visible += INITIAL_LIMIT; render(); });
     };
