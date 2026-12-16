@@ -53,3 +53,11 @@ const unknown=normalizeSanityArticles([{...raw,authorship:{...raw.authorship,com
 assert.equal(unknown.authorship.composition,undefined);
 assert.doesNotMatch(context.header(unknown),/AIが構成を選び/);
 console.log('Verified-claim composition disclosure and unknown-marker refusal passed.');
+
+for (const item of [article, old, composed]) {
+  for (const markup of [articlePrerender(item, [item]), context.header(item)]) {
+    assert.equal((markup.match(/<h1\b/g) || []).length, 1);
+    assert.ok(markup.includes("<h1>" + item.title + "</h1>"));
+  }
+}
+assert.ok(!source.includes("pageShell(displayTitle(article),"), "Article title must not be duplicated in a hidden hero");
