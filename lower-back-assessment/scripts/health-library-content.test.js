@@ -153,3 +153,34 @@ assert(homeSource.includes('/body-check/?part=neck&amp;from=home-body-selector')
 ].forEach((copy) => assert(!browserSource.includes(`>${copy}<`), `Decorative duplicate label remains: ${copy}`));
 
 console.log("Health-library content connection tests passed.");
+
+// Test the generated HTML, not just the card data or JSON-LD.
+{
+  const { remainingArticleLinks } = require("../health-library-content");
+  const { generateSanityMediaAssets } = require("./sanity-media-assets");
+  const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "hcl-links-"));
+  const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+  try {
+    const rows = Array.from({length:52}, (_, i) => ({
+      title: "記事 <" + i + ">", slug: "確認-" + i, category:"腰痛", publishedAt:"2026-10-01"
+    }));
+    fs.writeFileSync(path.join(tmp, "index.html"), '<main id="app" tabindex="-1"></main>');
+    for (const n of [12,13,52]) {
+      const articles = rows.slice(0,n);
+      generateSanityMediaAssets({dist:tmp,articles});
+      const html = fs.readFileSync(path.join(tmp, "health-library/index.html"), "utf8");
+      const list = html.split('id="libraryList">')[1].split("</section>")[0];
+      const hrefs = [...list.matchAll(/href="(\/health-library\/[^"]+\/)"/g)].map(m=>decodeURIComponent(m[1]));
+      assert.deepStrictEqual(hrefs, articles.map(row=>"/health-library/"+row.slug+"/"));
+      assert.strictEqual((list.match(/class="library-card"/g)||[]).length,12);
+      assert.strictEqual(list.includes('class="library-archive"'), n>12);
+      assert(!list.includes("記事 <12>"));
+    }
+    assert(remainingArticleLinks(rows.slice(24),escape).includes("残り28件"));
+    assert.strictEqual(remainingArticleLinks([],escape),"");
+    assert.strictEqual(remainingArticleLinks([{slug:"../x",title:"x"}],escape),"");
+    assert.strictEqual((remainingArticleLinks([rows[0],rows[0]],escape).match(/<li>/g)||[]).length,1);
+  } finally {
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
+}

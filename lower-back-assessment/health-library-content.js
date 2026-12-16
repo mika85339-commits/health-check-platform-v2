@@ -224,7 +224,27 @@
     }
   }
 
+  // Keep older articles reachable with native links even without JavaScript.
+  function remainingArticleLinks(rows, escapeHtml, titleOf = row => row.title) {
+    const seen = new Set();
+    const links = [];
+    for (const row of rows) {
+      const slug = row?.slug;
+      if (typeof slug !== "string" || seen.has(slug) || slug.split("/").some(part => !part || part === "." || part === "..")) continue;
+      const title = String(titleOf(row) || "").trim();
+      if (!title) continue;
+      seen.add(slug);
+      const path = slug.split("/").map(encodeURIComponent).join("/");
+      const date = String(row.publishedAt || row.datePublished || "").slice(0, 10);
+      const stamp = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `<time datetime="${date}">${date.replace(/-/g, ".")}</time>` : "";
+      links.push(`<li><a href="/health-library/${escapeHtml(path)}/">${stamp}<span>${escapeHtml(title)}</span></a></li>`);
+    }
+    if (!links.length) return "";
+    return `<details class="library-archive"><summary>残り${links.length}件をタイトルで見る</summary><ul>${links.join("")}</ul></details>`;
+  }
+
   return {
+    remainingArticleLinks,
     ARTICLE_BODY_PART_IDS: Object.freeze([...BODY_PART_LABELS.keys()]),
     articleDiagnosisUrl,
     diagnosisPartFromHref,

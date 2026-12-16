@@ -4714,3 +4714,20 @@ body:has(.article-template.sanity-article) .footer-links a {
     grid-template-columns: 1fr;
   }
 }
+
+.library-archive {
+  margin: 1rem auto 0;
+  background: #fff;
+  border: 1px solid #d4e5db;
+  border-radius: 16px;
+  color: #174c38;
+}
+.library-archive summary { cursor: pointer; padding: 1rem; font-weight: 700; }
+.library-archive ul { list-style: none; margin: 0; padding: 0 1rem .5rem; }
+.library-archive li { border-top: 1px solid #e2ede7; }
+.library-archive a { display: flex; align-items: baseline; gap: 1rem; padding: .85rem 0; color: #175940; line-height: 1.6; overflow-wrap: anywhere; }
+.library-archive time { flex: none; color: #49645a; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.library-archive a:hover, .library-archive a:focus-visible { text-decoration: underline; }
+@media (max-width: 600px) {
+  .library-archive a { flex-direction: column; gap: .2rem; }
+}
