@@ -102,3 +102,12 @@ for(const page of [articlePrerender(cited,[cited]),refsContext.sanityArticle(cit
 }
 assert.equal(refsContext.references({references:[]}),"");
 assert.equal(refsContext.references({references:[{reference:{title:"組織",url:"https://example.org/"}}]}).includes("https://example.org/"),true);
+
+const ministry = normalizeSanityArticles([{...raw,references:[
+  {reference:{title:"厚生労働省 e-ヘルスネット",journalUrl:"https://www.e-healthnet.mhlw.go.jp/"}},
+  {title:"個別ページ",url:"https://www.e-healthnet.mhlw.go.jp/information/example"}
+]}]).articles[0];
+assert.equal(ministry.references[0].journalUrl,"https://kennet.mhlw.go.jp/home");
+assert.equal(ministry.references[1].url,"https://www.e-healthnet.mhlw.go.jp/information/example");
+for(const html of [articlePrerender(ministry,[ministry]),refsContext.sanityArticle(ministry)])
+  assert.ok(html.includes('href="https://kennet.mhlw.go.jp/home"'));
