@@ -196,11 +196,16 @@
 
   function resolveDiagnosisGuide(article, fallbackEntry, fallbackDescription) {
     const source = article?.localPreview?.diagnosis || article?.diagnosisGuide || {};
+    // Preserve the explicitly selected index only for this reviewed template format.
+    const useIndex = article?.authorship?.method === "ai-automated" &&
+      article.authorship.verification === "independent-evidence-v1" &&
+      article.authorship.composition === "verified-claims-and-templates" &&
+      article.authorship.humanReview === false && source.href === "/body-guide/" && !source.bodyPart;
     return {
       heading: text(source.heading) || "この症状に関連する筋肉を確認",
       description: text(source.description) || text(fallbackDescription),
       label: text(source.label) || text(fallbackEntry?.label),
-      href: safeCheckHref(source, fallbackEntry?.href || "/body-guide/")
+      href: useIndex ? "/body-guide/" : safeCheckHref(source, fallbackEntry?.href || "/body-guide/")
     };
   }
 

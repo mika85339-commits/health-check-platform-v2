@@ -61,3 +61,24 @@ for (const item of [article, old, composed]) {
   }
 }
 assert.ok(!source.includes("pageShell(displayTitle(article),"), "Article title must not be duplicated in a hidden hero");
+const {SANITY_POSTS_QUERY: projection} = require("./sanity-client");
+assert.match(projection, /authorship\s*\{[^}]*\bcomposition\b/);
+const {resolveDiagnosisGuide} = require("../health-library-content");
+const fallback = {href: "/body-check/?part=elbow"};
+const resolve = (item, href) => resolveDiagnosisGuide({...item, diagnosisGuide: {href}}, fallback, "").href;
+assert.equal(resolve(composed, "/body-guide/"), "/body-guide/");
+assert.match(resolve(composed, "/body-check/?part=shoulder"), /^\/body-check\/\?part=shoulder&/);
+assert.match(resolve(old, "/body-guide/"), /^\/body-check\/\?part=elbow&/);
+assert.match(resolve(composed, "https://example.invalid/body-guide/"), /^\/body-check\/\?part=elbow&/);
+for (const item of [article, unknown]) {
+  assert.match(resolve(item, "/body-guide/"), /^\/body-check\/\?part=elbow&/);
+}
+assert.match(resolve(composed, "/body-guide/?unexpected=1"), /^\/body-check\/\?part=elbow&/);
+assert.match(resolveDiagnosisGuide({
+  ...composed, diagnosisGuide: {href: "/body-guide/", bodyPart: "shoulder"}
+}, fallback, "").href, /^\/body-check\/\?part=shoulder&/);
+const sample = normalizeSanityArticles([{
+  ...raw, title: "テニス肘の表示テスト", authorship: composed.authorship,
+  diagnosisGuide: {label: "部位別ガイドの一覧を見る", href: "/body-guide/"}
+}]).articles[0];
+assert.ok(articlePrerender(sample, [sample]).includes('href="/body-guide/" data-link>部位別ガイドの一覧を見る'));
