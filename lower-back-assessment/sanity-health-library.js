@@ -838,17 +838,23 @@
     return normalizedReferences(article).filter((item) => item.doi || item.pmid || item.pubMedUrl || item.journal || item.studyDesign).length;
   }
 
+  function referenceUrl(reference) {
+    const value = reference?.pubMedUrl || reference?.url || reference?.journalUrl ||
+      (reference?.doi ? `https://doi.org/${reference.doi}` : reference?.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${reference.pmid}/` : "");
+    try {
+      const url = new URL(value);
+      return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
+    } catch { return ""; }
+  }
+
   function references(article) {
     const refs = normalizedReferences(article);
     if (!refs.length) return "";
-    return `<section class="article-support-section reference-list" id="references"><h2>参考文献</h2><ol>${refs.map((item) => {
-      const link = item.pubMedUrl || item.url || item.journalUrl || (item.doi ? `https://doi.org/${item.doi}` : "");
-      const meta = [arr(item.authors).join(", ") || item.authors, item.journal || item.source, item.year].filter(Boolean).join(" / ");
-      const doiLink = item.doi ? `https://doi.org/${item.doi}` : "";
-      const pubMedLink = item.pubMedUrl || (item.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${item.pmid}/` : "");
-      const journalLink = item.journalUrl || item.url || "";
-      return `<li class="reference-card"><h3>${esc(item.title || "参考文献")}</h3>${meta ? `<p class="reference-meta">${esc(meta)}</p>` : ""}${item.studyDesign || item.evidenceLevel ? `<p class="reference-design"><strong>Study Design:</strong> ${esc(item.studyDesign || "-")} <span>/</span> <strong>Evidence Level:</strong> ${esc(item.evidenceLevel || "-")}</p>` : ""}${item.supports ? `<p>${esc(item.supports)}</p>` : ""}<div class="reference-links">${item.doi ? `<a href="${attr(doiLink)}" target="_blank" rel="noopener noreferrer">DOI: ${esc(item.doi)}</a>` : ""}${pubMedLink ? `<a href="${attr(pubMedLink)}" target="_blank" rel="noopener noreferrer">PubMedを見る</a>` : ""}${journalLink && journalLink !== pubMedLink && journalLink !== doiLink ? `<a href="${attr(journalLink)}" target="_blank" rel="noopener noreferrer">公式論文を見る</a>` : ""}${!doiLink && !pubMedLink && !journalLink && link ? `<a href="${attr(link)}" target="_blank" rel="noopener noreferrer">参考文献を見る</a>` : ""}</div></li>`;
-    }).join("")}</ol></section>`;
+    const items = refs.map((item) => {
+      const url = referenceUrl(item);
+      return `<li>${url ? `<a href="${attr(url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>` : esc(item.title)}</li>`;
+    }).join("");
+    return `<section class="article-support-section reference-list" id="references"><h2>参考文献</h2><ol>${items}</ol></section>`;
   }
 
   function faq(article) {
@@ -896,7 +902,7 @@
     if (previewSources.length) return previewSources;
     return normalizedReferences(article).map((reference) => ({
       title: reference.title,
-      url: reference.pubMedUrl || reference.url || reference.journalUrl || (reference.doi ? `https://doi.org/${reference.doi}` : ""),
+      url: referenceUrl(reference),
       note: reference.supports || reference.note || ""
     })).filter((source) => source.title && source.url);
   }
@@ -1032,7 +1038,7 @@
 
   function sanityArticle(article) {
     const body = portableTextWithHeadings(article.body);
-    return `<article class="panel article-template sanity-article">${articleHeader(article)}${clinicalSummary(article)}${readerQuestion(article)}${articleFocusMap(article)}${articleDiagnosisCta(article)}${keyTakeaway(article, body.headings)}${toc(body.headings)}<div class="sanity-body">${body.html}</div>${evidenceClaims(article)}${articleTopicLinks(article)}${related(article)}${libraryBackLink()}${reservationCta(article)}</article>`;
+    return `<article class="panel article-template sanity-article">${articleHeader(article)}${clinicalSummary(article)}${readerQuestion(article)}${articleFocusMap(article)}${articleDiagnosisCta(article)}${keyTakeaway(article, body.headings)}${toc(body.headings)}<div class="sanity-body">${body.html}</div>${references(article)}${evidenceClaims(article)}${articleTopicLinks(article)}${related(article)}${libraryBackLink()}${reservationCta(article)}</article>`;
   }
 
   function existingArticle(article) {

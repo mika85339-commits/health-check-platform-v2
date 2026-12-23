@@ -95,7 +95,12 @@ function articleGuideData(article) {
 }
 
 function referenceUrl(reference) {
-  return reference?.pubMedUrl || reference?.url || reference?.journalUrl || (reference?.doi ? `https://doi.org/${reference.doi}` : "");
+  const value = reference?.pubMedUrl || reference?.url || reference?.journalUrl ||
+    (reference?.doi ? `https://doi.org/${reference.doi}` : reference?.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${reference.pmid}/` : "");
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
+  } catch { return ""; }
 }
 
 function articleReaderQuestion(article) {
@@ -125,7 +130,7 @@ function articleKeyTakeaway(article) {
 
 function articlePrerender(article, allArticles) {
   const references = (article.references || []).map((reference) => {
-    const url = reference.pubMedUrl || reference.url || reference.journalUrl || (reference.doi ? `https://doi.org/${reference.doi}` : "");
+    const url = referenceUrl(reference);
     return `<li>${url ? `<a href="${htmlEscape(url)}" target="_blank" rel="noopener noreferrer">${htmlEscape(reference.title)}</a>` : htmlEscape(reference.title)}</li>`;
   }).join("");
   const categoryNames = (article.categories || []).map((item) => item?.title).filter(Boolean);
