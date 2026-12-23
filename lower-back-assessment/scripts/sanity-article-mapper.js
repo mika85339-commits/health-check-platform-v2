@@ -74,6 +74,12 @@ function mapTaxonomyItem(item) {
   return { id: compactString(item._id), title, slug };
 }
 
+// MHLW consolidated its portals in April 2025. Never replace a specific citation with a generic home page.
+function referenceDestination(value) {
+  const url = compactString(value);
+  return url === "https://www.e-healthnet.mhlw.go.jp/" ? "https://kennet.mhlw.go.jp/home" : url;
+}
+
 function mapReference(item) {
   if (!item) return null;
   const ref = item.reference && typeof item.reference === "object" ? { ...item, ...item.reference } : item;
@@ -90,8 +96,8 @@ function mapReference(item) {
     doi: compactString(ref.doi),
     pmid: compactString(ref.pmid),
     pubMedUrl: compactString(ref.pubMedUrl),
-    url: compactString(ref.url),
-    journalUrl: compactString(ref.journalUrl),
+    url: referenceDestination(ref.url),
+    journalUrl: referenceDestination(ref.journalUrl),
     supports: compactString(ref.supports),
     evidenceLevel: compactString(ref.evidenceLevel),
     verified: Boolean(ref.verified),
