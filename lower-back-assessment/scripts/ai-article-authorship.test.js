@@ -82,3 +82,23 @@ const sample = normalizeSanityArticles([{
   diagnosisGuide: {label: "部位別ガイドの一覧を見る", href: "/body-guide/"}
 }]).articles[0];
 assert.ok(articlePrerender(sample, [sample]).includes('href="/body-guide/" data-link>部位別ガイドの一覧を見る'));
+
+// Match the live, client-rendered article with the prerendered page.
+const refsContext={URL,arr:x=>Array.isArray(x)?x:[],esc:s=>String(s).replace(/</g,"&lt;"),attr:s=>s,
+  portableTextWithHeadings:()=>({headings:[],html:"本文"})};
+for(const name of ["articleHeader","clinicalSummary","readerQuestion","articleFocusMap","articleDiagnosisCta",
+  "keyTakeaway","toc","evidenceClaims","articleTopicLinks","related","libraryBackLink","reservationCta"])
+  refsContext[name]=()=>"";
+vm.createContext(refsContext);
+vm.runInContext(["normalizedReferences","referenceUrl","references","sanityArticle"].map(snippet).join("\n"),refsContext);
+const cited={...sample,references:[{title:"試験",pmid:"40165544"},
+  {title:"資料",journalUrl:"https://example.org/guide"},{title:"資料2",doi:"10.1234/test"},
+  {title:"無効",url:"javascript:noop()"}]};
+for(const page of [articlePrerender(cited,[cited]),refsContext.sanityArticle(cited)]) {
+  assert.match(page,/<h2>参考文献<\/h2>/);
+  for(const href of ["https://pubmed.ncbi.nlm.nih.gov/40165544/","https://example.org/guide","https://doi.org/10.1234/test"])
+    assert.ok(page.includes('href="'+href+'"'));
+  assert(!page.includes('href="javascript:'));
+}
+assert.equal(refsContext.references({references:[]}),"");
+assert.equal(refsContext.references({references:[{reference:{title:"組織",url:"https://example.org/"}}]}).includes("https://example.org/"),true);
