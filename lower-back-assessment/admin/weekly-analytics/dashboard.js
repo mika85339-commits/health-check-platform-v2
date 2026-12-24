@@ -360,6 +360,14 @@
     byId("latest-snapshot-period").textContent = latest
       ? `対象 ${dateLabel(latest.week_start)} - ${dateLabel(latest.week_end)}`
       : "保存済みsnapshotがありません";
+    const seo = latest?.search_growth;
+    if (seo) {
+      const label = seo.state === "unavailable" ? "接続要確認"
+        : seo.state === "insufficient_data" ? "データ不足"
+        : "改善候補 " + seo.candidates + "件";
+      byId("latest-snapshot-period").textContent +=
+        " ／ SEO " + (seo.start ? dateLabel(seo.start) + "〜" + dateLabel(seo.end) + " " : "") + label;
+    }
     byId("next-scheduled-run").textContent = operations?.next_scheduled_at
       ? `${timestampLabel(operations.next_scheduled_at)} JST`
       : "未取得";

@@ -1,0 +1,158 @@
+[
+  {
+    "slugs": [
+      "耳鳴りと自律神経の関係-生活習慣の見直しと鍼灸の可能性-20261221-2",
+      "耳鳴りとめまいの関係-自律神経と生活習慣の見直し",
+      "耳鳴りと自律神経の関係-生活習慣の見直しと鍼灸の可能性-20261202-2",
+      "耳鳴りとストレスの関連性-生活習慣と鍼灸の視点-20261125-2",
+      "耳鳴りと自律神経の関係-生活習慣の見直しと鍼灸の可能性-20261119-2",
+      "耳鳴りとストレスの関連性-生活習慣と鍼灸の視点-20261112-2",
+      "耳鳴りと生活習慣の見直し-自律神経のバランスを整える方法-20261109-2",
+      "耳鳴りと生活習慣の見直し-自律神経のバランスを整える方法",
+      "耳鳴りと自律神経の関係-生活習慣の見直しで変化を目指す",
+      "耳鳴りと首肩の緊張の関係を理解し-日常生活での対策を知りたい-20261024-2",
+      "耳鳴りとストレスの関連性-生活習慣と鍼灸の視点",
+      "耳鳴りと自律神経の関係-生活習慣の見直しと鍼灸の可能性",
+      "耳鳴りと自律神経の関係-原因と鍼灸の可能性-20260924-2",
+      "耳鳴りとめまいの関連性-自律神経と生活習慣を考える",
+      "耳鳴りと首肩の緊張の関係を理解し-日常生活での対策を知りたい",
+      "耳鳴りと自律神経の関係-原因と鍼灸の可能性-20260905-2",
+      "耳鳴りと自律神経の関係-原因と鍼灸の可能性-20260826-2",
+      "耳鳴りと自律神経の関係-原因と鍼灸の可能性"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.nhs.uk/conditions/tinnitus/",
+    "replacement": {
+      "title": "Tinnitus",
+      "source": "NHS",
+      "supports": "耳鳴りに伴う睡眠の悩みやストレスへの対処。自律神経や首肩との因果関係、鍼灸の効果を示す資料ではありません。"
+    }
+  },
+  {
+    "slugs": [
+      "不眠と自律神経の関係-生活習慣と鍼灸の可能性"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.nhs.uk/conditions/insomnia/",
+    "replacement": {
+      "title": "Insomnia",
+      "source": "NHS",
+      "supports": "不眠と睡眠習慣の見直し。"
+    }
+  },
+  {
+    "slugs": [
+      "股関節痛を和らげる生活習慣と鍼灸の役割"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.nhs.uk/symptoms/hip-pain/",
+    "replacement": {
+      "title": "Hip pain in adults",
+      "source": "NHS",
+      "supports": "成人の股関節痛での活動や負荷の調整。"
+    }
+  },
+  {
+    "slugs": [
+      "膝痛の予防と生活習慣の見直し-鍼灸の可能性を考える-20261106-2",
+      "膝痛と生活習慣の見直し-原因と鍼灸の可能性-20261004-2",
+      "膝痛と生活習慣の見直し-原因と鍼灸の可能性",
+      "膝痛を和らげる生活習慣と鍼灸の役割-原因と鍼灸"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.nhs.uk/symptoms/knee-pain/",
+    "replacement": {
+      "title": "Knee pain",
+      "source": "NHS",
+      "supports": "膝痛の原因の例と、痛むときの負担の軽減。"
+    }
+  },
+  {
+    "slugs": [
+      "肩こりとストレッチの関係を考える-慢性痛の背景と対策-20261205-2",
+      "肩こりとストレッチの関係を考える-慢性痛の背景と対策",
+      "肩こりの原因と日常生活の工夫-鍼灸の可能性",
+      "肩こりを和らげるストレッチと鍼灸の可能性"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.joa.or.jp/public/sick/condition/stiffed_neck.html",
+    "replacement": {
+      "title": "肩こり",
+      "source": "日本整形外科学会",
+      "supports": "同じ姿勢を続けることと肩こり、適度な運動について。"
+    }
+  },
+  {
+    "slugs": [
+      "腸腰筋の痛みの背景と日常で見直せること-鍼灸という選択肢",
+      "運動と慢性痛の関係-生活習慣の見直しと鍼灸の可能性"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+    "replacement": {
+      "title": "Low back pain and sciatica in over 16s (NG59), 1.2",
+      "source": "NICE",
+      "supports": "腰痛のある成人の日常活動と個人に合わせた運動。特定の筋肉が原因だと示す資料ではありません。"
+    }
+  },
+  {
+    "slugs": [
+      "横向きで寝ると肩が痛い-夜間の痛みと動きを整理する"
+    ],
+    "title": "Leicestershire Partnership NHS Trust：Shoulder Pain",
+    "from": "https://www.leicspart.nhs.uk/msk-physiotherapy-resources/getting-started/upper-limb/shoulder/",
+    "to": "https://www.leicspart.nhs.uk/msk-physiotherapy-resources-getting-started/upper-limb/shoulder/"
+  },
+  {
+    "slugs": [
+      "自律神経の不調と日常生活の見直し-心身の健康を支える方法-20261218-2",
+      "腸腰筋の痛みと日常生活の見直し-鍼灸の選択肢を考える",
+      "自律神経の不調と日常生活の見直し-心身の健康を支える方法-20261102-2",
+      "自律神経の不調と日常生活の見直し-心身の健康を支える方法",
+      "自律神経の不調と生活習慣の見直し-心身の健康を支える方法-20260921-2",
+      "自律神経の不調と生活習慣の見直し-心身の健康を支える方法-20260902-2",
+      "自律神経の不調と生活習慣の見直し-心身の健康を支える方法",
+      "自律神経の不調と日常生活の見直し-原因と鍼灸"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://kokoro.mhlw.go.jp/aftersc-selfcare/",
+    "replacement": {
+      "title": "ストレスチェックを受けた後のセルフケア",
+      "source": "厚生労働省「こころの耳」",
+      "supports": "休養・睡眠や運動に関する一般的なセルフケア。個別の症状の原因や鍼灸の効果を示すものではありません。"
+    }
+  },
+  {
+    "slugs": [
+      "腰痛で病院へ行くべき-セルフチェック前に確認したい症状"
+    ],
+    "title": "腰痛診療ガイドライン改訂版",
+    "from": "https://ssl.jssr.gr.jp/assets/file/member/topics/guideline.pdf",
+    "to": "https://minds.jcqhc.or.jp/common/summary/pdf/c00498.pdf#page=32",
+    "edition": "腰痛診療ガイドライン2019 改訂第2版"
+  },
+  {
+    "slugs": [
+      "眼精疲労と生活習慣の見直し-鍼灸の可能性-20261208-2",
+      "眼精疲労と生活習慣の見直し-鍼灸の可能性",
+      "眼精疲労を和らげるための生活習慣の見直し-20260915-2",
+      "眼精疲労を和らげるための生活習慣の見直し",
+      "眼精疲労の原因と日常生活での工夫-鍼灸の可能性"
+    ],
+    "title": "厚生労働省 e-ヘルスネット",
+    "from": "https://www.e-healthnet.mhlw.go.jp/",
+    "to": "https://www.aoa.org/healthy-eyes/eye-and-vision-conditions/computer-vision-syndrome",
+    "replacement": {
+      "title": "Computer vision syndrome",
+      "source": "American Optometric Association",
+      "supports": "画面作業による目の疲れと、休憩や作業環境の工夫。"
+    }
+  }
+]

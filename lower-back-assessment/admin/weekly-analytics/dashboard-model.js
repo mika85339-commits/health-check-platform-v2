@@ -247,36 +247,41 @@
   }
 
   function aggregateArticles(weeks) {
-    const articles = new Map();
-    weeks.forEach((week) => (week.articles || []).forEach((article) => {
-      const key = article.path || article.url;
-      const current = articles.get(key) || {
-        title: article.title,
-        url: article.url,
-        path: article.path,
-        views: null,
-        users: null,
-        organic_search_sessions: null,
-        search_console_impressions: null,
-        search_console_clicks: null,
-        position_weight: null,
-        article_to_diagnosis: null
+    const byPath = new Map();
+    for (const week of weeks) {
+      const seen = new Set();
+      for (const row of week.articles || []) {
+        const key = row.path || row.url;
+        if (!key) continue;
+        const entry = byPath.get(key) || { rows: [], duplicate: false };
+        if (seen.has(key)) entry.duplicate = true;
+        entry.rows.push(row);
+        byPath.set(key, entry);
+        seen.add(key);
+      }
+    }
+    return [...byPath.values()].map(({rows, duplicate}) => {
+      const { title, path, url } = rows[rows.length - 1];
+      // Historical snapshots can contain only the ten highest-traffic articles.
+      // Never present a partial observation as the total for all selected weeks.
+      const full = !duplicate && rows.length === weeks.length;
+      const total = key => !full || rows.some(r => finite(r[key]) === null)
+        ? null : rows.reduce((acc, r) => acc + finite(r[key]), 0);
+      const impressions = total("search_console_impressions");
+      const clicks = total("search_console_clicks");
+      const weighted = impressions > 0 && rows.every(r => finite(r.search_console_impressions) === 0 || finite(r.search_console_position) > 0)
+        ? rows.reduce((acc, r) => acc + finite(r.search_console_impressions) * (finite(r.search_console_position) || 0), 0) : null;
+      const transitions = total("article_to_diagnosis");
+      const users = total("users");
+      return {
+        title, path, url, views: total("views"), users,
+        organic_search_sessions: total("organic_search_sessions"),
+        search_console_impressions: impressions, search_console_clicks: clicks,
+        search_console_ctr: ratio(clicks, impressions), position_weight: weighted,
+        search_console_position: ratio(weighted, impressions),
+        article_to_diagnosis: transitions, diagnosis_referral_rate: ratio(transitions, users)
       };
-      ["views", "users", "organic_search_sessions", "search_console_impressions", "search_console_clicks", "article_to_diagnosis"].forEach((key) => {
-        const value = finite(article[key]);
-        if (value !== null) current[key] = (current[key] || 0) + value;
-      });
-      const impressions = finite(article.search_console_impressions);
-      const position = finite(article.search_console_position);
-      if (impressions !== null && position !== null) current.position_weight = (current.position_weight || 0) + impressions * position;
-      articles.set(key, current);
-    }));
-    return Array.from(articles.values()).map((article) => ({
-      ...article,
-      search_console_ctr: ratio(article.search_console_clicks, article.search_console_impressions),
-      search_console_position: article.search_console_impressions && article.position_weight !== null ? article.position_weight / article.search_console_impressions : null,
-      diagnosis_referral_rate: ratio(article.article_to_diagnosis, article.users)
-    }));
+    });
   }
 
   function sponsorRows(weeks, filters = {}) {
@@ -483,8 +488,8 @@
       trends: trendWeeks(report),
       source_periods: sourcePeriods(period.selected, states),
       body_parts: aggregateBodyParts(period.selected, sourceAvailable(states, "diagnosis_db")),
-      articles_access: [...articles].sort((a, b) => b.views - a.views || b.users - a.users || b.organic_search_sessions - a.organic_search_sessions).slice(0, 10),
-      articles_diagnosis: [...articles].sort((a, b) => b.article_to_diagnosis - a.article_to_diagnosis || (b.diagnosis_referral_rate || 0) - (a.diagnosis_referral_rate || 0)).slice(0, 10),
+      articles_access: [...articles].sort((a, b) => b.views - a.views || b.users - a.users || b.organic_search_sessions - a.organic_search_sessions),
+      articles_diagnosis: [...articles].sort((a, b) => b.article_to_diagnosis - a.article_to_diagnosis || (b.diagnosis_referral_rate || 0) - (a.diagnosis_referral_rate || 0)),
       sponsor: {
         available: sourceAvailable(states, "sponsor_db"),
         rows: filteredSponsorRows,

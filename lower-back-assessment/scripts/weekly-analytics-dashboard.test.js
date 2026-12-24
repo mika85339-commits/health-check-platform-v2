@@ -216,3 +216,30 @@ assert(!/const folders\s*=\s*\[[^\]]*["']admin["']/.test(buildSource), "The dash
 assert(buildSource.includes("copyWeeklyAnalyticsAssets"), "Only non-secret dashboard assets should be copied into the public build.");
 
 console.log("Weekly analytics dashboard tests passed.");
+
+{
+  const { joinArticleMetrics, buildWeeklySnapshot } = require("./weekly-analytics");
+  const pages = Array.from({ length: 54 }, (_, i) => ({ title: "Article "+i, slug: "case-"+i }));
+  const week = structuredClone(current.selected[0]);
+  week.articles = joinArticleMetrics(pages, {}, {
+    actual_data_end: week.week.end_date,
+    rows: [{ page: "/health-library/case-0/", clicks: 0, impressions: 3, position: 21 }]
+  });
+  const snapshot = buildWeeklySnapshot({ ...report, weeks: [week] }, { includeCurrent: true });
+  assert.equal(snapshot.top_articles.length, 54);
+  assert.equal(snapshot.top_articles[0].search_clicks, 0);
+  assert.equal(snapshot.top_articles[53].search_impressions, null);
+  const view = buildView({ ...report, weeks: [week] });
+  assert.equal(view.articles_access.length, 54);
+  assert.equal(view.articles_diagnosis.length, 54);
+  const first = { ...week.articles[0], views: 4 };
+  const previous = { ...first, search_console_impressions: 1, search_console_clicks: 1, search_console_position: 5 };
+  const combine = rows => aggregateArticles([{articles:rows},{articles:[first]}])[0];
+  assert.equal(combine([]).views, null);
+  assert.equal(combine([previous,previous]).views, null);
+  assert.equal(combine([previous]).views, 8);
+  assert.equal(combine([previous]).search_console_position, 17);
+  assert.equal(combine([previous]).search_console_ctr, .25);
+  assert.equal(combine([{...previous,search_console_position:null}]).search_console_position, null);
+  console.log("All-article tracking, missing data and weighted ranking checks passed.");
+}

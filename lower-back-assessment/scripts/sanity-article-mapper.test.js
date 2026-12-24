@@ -158,3 +158,19 @@ assert.deepStrictEqual(linkBlock.markDefs.map((mark) => mark.href), [
 ]);
 
 console.log("sanity-article-mapper tests passed");
+
+const reviewedSlugs = new Set();
+for (const rule of require("./reviewed-references.json")) {
+  for (const slug of rule.slugs) {
+    assert(!reviewedSlugs.has(slug));
+    reviewedSlugs.add(slug);
+    const map = (key, url) => normalizeSanityArticles([{ ...publishedPost, slug: key,
+      references: [{ reference: { title: rule.title, journalUrl: url } }] }]).articles[0];
+    const article = map(slug, rule.from);
+    assert.strictEqual(article.references[0].journalUrl, rule.to);
+    assert(articlePrerender(article, [article]).includes(rule.to));
+    assert.strictEqual(map(slug, "https://example.org/new").references[0].journalUrl, "https://example.org/new");
+    assert.notStrictEqual(map("another-post", rule.from).references[0].journalUrl, rule.to);
+  }
+}
+assert.strictEqual(reviewedSlugs.size, 45);
