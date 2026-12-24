@@ -80,9 +80,24 @@ function referenceDestination(value) {
   return url === "https://www.e-healthnet.mhlw.go.jp/" ? "https://kennet.mhlw.go.jp/home" : url;
 }
 
-function mapReference(item) {
+// Only reviewed public slugs and unchanged source/title pairs qualify.
+const reviewed = new Map();
+for (const rule of require("./reviewed-references.json")) {
+  for (const slug of rule.slugs) reviewed.set(slug, rule);
+}
+
+function mapReference(item, slug) {
   if (!item) return null;
   const ref = item.reference && typeof item.reference === "object" ? { ...item, ...item.reference } : item;
+  const rule = reviewed.get(slug);
+  if (rule && ref.title === rule.title && ref.journalUrl === rule.from &&
+      !ref.url && !ref.pmid && !ref.doi && !ref.pubMedUrl) {
+    if (rule.replacement) {
+      return mapReference({ ...rule.replacement, journalUrl: rule.to });
+    }
+    return mapReference({ ...ref, reference: undefined, journalUrl: rule.to,
+      ...(rule.edition ? { title: rule.edition, year: "2019" } : {}) });
+  }
   const title = compactString(ref.title);
   if (!title) return null;
   return {
@@ -323,7 +338,7 @@ function normalizeSanityArticle(post, context = {}) {
     categories: asArray(post.categories).map(mapTaxonomyItem).filter(Boolean),
     tags: asArray(post.tags).map(mapTaxonomyItem).filter(Boolean),
     faqs: asArray(post.faqs).map(mapFaq).filter(Boolean),
-    references: asArray(post.references).map(mapReference).filter(Boolean),
+    references: asArray(post.references).map(item => mapReference(item, slug)).filter(Boolean),
     clinicalSummary: {
       conclusion: compactString(post.clinicalSummary?.conclusion),
       known: compactString(post.clinicalSummary?.known),

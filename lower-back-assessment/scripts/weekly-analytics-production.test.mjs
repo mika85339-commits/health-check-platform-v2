@@ -135,6 +135,10 @@ const operational = buildOperationalStatus({
   }
 }, [snapshot, latestSnapshot]);
 assert.equal(operational.schedule_state, "normal");
+const disconnected = buildOperationalStatus({generated_at:"2026-09-29T03:00:00.000Z"},
+  [{...latestSnapshot,source_periods:{search_growth:{state:"unavailable", candidates:null}}}]);
+assert.equal(disconnected.schedule_state, "needs_attention");
+assert.equal(disconnected.latest_successful_snapshot.search_growth.candidates, null);
 assert.equal(operational.latest_successful_snapshot.week_start, "2026-09-21");
 assert.equal(operational.next_scheduled_at, "2026-10-05T00:00:00.000Z");
 assert.equal(operational.connections.ga4.health, "normal");

@@ -397,7 +397,8 @@ function joinArticleMetrics(articles = [], ga4 = {}, searchConsole = {}, options
     const searchRows = (searchConsole.rows || []).filter((row) => normalizePath(row.page) === pathname);
     const search = aggregateSearchConsole(searchRows, {
       available: searchAvailable,
-      emptyIsZero: searchAvailable && Boolean(searchConsole.actual_data_end)
+      // A returned date for the site is not evidence of a zero for every URL.
+      emptyIsZero: false
     });
     return {
       title: article.title,
@@ -616,7 +617,7 @@ function buildWeeklySnapshot(report, options = {}) {
 
   const topArticles = [...(target.articles || [])]
     .sort((a, b) => safeNumber(b.views) - safeNumber(a.views) || safeNumber(b.search_console_impressions) - safeNumber(a.search_console_impressions))
-    .slice(0, 10)
+    // Keep the existing JSON column name for dashboard and snapshot compatibility.
     .map((article) => ({
       title: article.title,
       path: article.path,

@@ -202,11 +202,13 @@ function buildOperationalStatus(liveReport, snapshots, options = {}) {
       week_start: snapshot.week_start,
       week_end: snapshot.week_end,
       generated_at: snapshot.generated_at,
+      search_growth: snapshot.source_periods?.search_growth || null,
       data_state: snapshot.data_state || "unknown"
     }));
   const latest = history[0] || null;
   const scheduleIsCurrent = Boolean(
     latest
+      && latest.search_growth?.state !== "unavailable"
       && latest.week_start === expected.start_date
       && latest.week_end === expected.end_date
   );
@@ -293,17 +295,30 @@ async function generateCompletedWeekSnapshot(options = {}, deps = {}) {
   const env = deps.env || process.env;
   const fetchImpl = deps.fetchImpl || fetch;
   const asOf = options.asOf || new Date();
-  const [range] = completedWeekRanges(asOf, 1);
+  // GSC can lag the Monday snapshot. Select the latest confirmed week for SEO
+  // while only writing the originally scheduled accounting week.
+  const ranges = completedWeekRanges(asOf, options.scheduledSeo ? 2 : 1);
+  const range = ranges.at(-1);
   const excludedEventIds = await listEventExclusions({ env, fetchImpl });
   const report = await collectAvailableLiveReport({
     env,
     fetchImpl,
     asOf,
-    ranges: [range],
+    ranges,
     includeComparison: false,
     excludedEventIds
   });
   const snapshot = buildWeeklySnapshot(report, { weekStart: range.start_date });
+  if (options.scheduledSeo) {
+    const seo = report.growth_opportunities;
+    const status = snapshot.source_status;
+    const connected = status.ga4 === "real" && status.search_console === "real";
+    // Only store summary counts and period. Never put search terms or user data in logs.
+    snapshot.source_periods.search_growth = {
+      start: seo.week_start, end: seo.week_end, state: connected ? seo.state : "unavailable",
+      candidates: connected ? seo.candidates.length : null
+    };
+  }
   if (options.dryRun) return { snapshot, stored: false };
   const stored = await upsertSnapshot(snapshot, { env, fetchImpl });
   return { snapshot: stored, stored: true };
