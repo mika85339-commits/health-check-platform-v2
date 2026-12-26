@@ -4731,3 +4731,19 @@ body:has(.article-template.sanity-article) .footer-links a {
 @media (max-width: 600px) {
   .library-archive a { flex-direction: column; gap: .2rem; }
 }
+
+.article-template.sanity-article .clinic-reservation-cta {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.article-template.sanity-article .clinic-reservation-actions > a {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-wrap: balance;
+  padding-block: 0.55rem;
+  line-height: 1.45;
+}
