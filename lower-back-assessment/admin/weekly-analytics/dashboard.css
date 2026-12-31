@@ -720,3 +720,20 @@ tbody tr:last-child td { border-bottom: 0; }
   .recovery-code-grid { grid-template-columns: 1fr; }
   .auth-status { align-items: flex-start; flex-direction: column; }
 }
+
+/* Align private controls with the public reading scale. */
+:root { --ink:#102e39; --green:#006e61; --green-dark:#0c3138; --muted:#485e68; --green-soft:#e1f4ef; --green-pale:#f2f7f6; }
+body { font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif; font-size:16px; line-height:1.75; letter-spacing:.015em; }
+.dashboard-shell { padding-block:clamp(24px,4vw,52px); }
+.dashboard-shell .panel-heading { gap:14px; margin-bottom:20px; }
+.dashboard-shell .panel-heading p, .dashboard-shell .metric-card__label { font-size:15px; line-height:1.65; }
+.dashboard-shell :is(.metric-card__note,.metric-card__compare) { font-size:14px; line-height:1.7; }
+.dashboard-shell .metric-grid { gap:16px; }
+.dashboard-shell .metric-card { border-radius:16px; padding:18px; min-width:0; overflow-wrap:anywhere; }
+body :is(button,select,input:not([type=checkbox],[type=radio])) { min-height:46px; font-size:16px; }
+body :is(a,button,summary,input,select):focus-visible { outline:3px solid #1175b4; outline-offset:3px; }
+@media(max-width:640px) {
+ .dashboard-shell .metric-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:12px}
+ .dashboard-shell .metric-card {padding:14px}
+ .dashboard-shell .metric-card__value {font-size:clamp(20px,5.4vw,27px)}
+}

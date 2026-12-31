@@ -688,7 +688,7 @@
   }
 
   function mediaClinicCta() {
-    return `<section class="library-clinic-cta" aria-labelledby="libraryClinicCtaTitle"><div><p class="eyebrow">Hariplus Acupuncture Clinic</p><h2 id="libraryClinicCtaTitle">体の状態を整理したい方へ</h2><p>記事を読んで気になる症状がある方は、ハリプラス鍼灸院の予約導線もご利用いただけます。</p></div><div class="library-clinic-actions"><a class="primary-button" href="${attr(HARIPLUS_LINE_URL)}">LINE予約はこちら</a><a class="secondary-button" href="${attr(HARIPLUS_HOME_URL)}">ホームページを見る</a></div></section>`;
+    return `<section class="library-clinic-cta" aria-labelledby="libraryClinicCtaTitle"><div><p class="eyebrow">Hariplus Acupuncture Clinic</p><h2 id="libraryClinicCtaTitle">体の状態を整理したい方へ</h2><p>気になる症状について、ハリプラス鍼灸院に相談できます。</p></div><div class="library-clinic-actions"><a class="primary-button" href="${attr(HARIPLUS_LINE_URL)}">LINE予約はこちら</a><a class="secondary-button" href="${attr(HARIPLUS_HOME_URL)}">ホームページを見る</a></div></section>`;
   }
 
   function bodyCheckBanner() {
@@ -725,7 +725,7 @@
     updateListSeo({ tag: tagName });
     addJsonLd(collectionSchema(state.articles, `${SITE_URL}/health-library`, "健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。"));
     addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }]));
-    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `<div class="lab-article-find"><input type="search" id="labArticleFilter" placeholder="キーワードで記事を探す" aria-label="記事のタイトルやテーマで絞り込む" aria-controls="libraryList"><a href="#categoryCardsTitle">カテゴリーへ ↓</a></div>${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
+    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `<div class="lab-article-find"><input type="search" id="labArticleFilter" placeholder="記事を検索　例：肩こり" aria-label="記事のタイトルやテーマで絞り込む" aria-controls="libraryList"><a href="#categoryCardsTitle">分類で探す ↓</a></div>${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
     bindList({ tagSlug, tagName });
   }
 
