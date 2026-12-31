@@ -44,8 +44,8 @@ const bodySelectorParts = [
     slug: "shoulder",
     label: "肩",
     views: {
-      front: { side: "left", labelY: 19.3, line: [28, 19.3, 36.8, 19.3], markers: [[36.8, 19.3], [63.2, 19.3]] },
-      back: { side: "left", labelY: 19.7, line: [28, 19.7, 36.5, 19.7], markers: [[36.5, 19.7], [63.5, 19.7]] }
+      front: { side: "left", labelY: 20, line: [28, 20, 35, 20], markers: [[35, 20], [65, 20]] },
+      back: { side: "left", labelY: 19.6, line: [28, 19.6, 35, 19.6], markers: [[35, 19.6], [65, 19.6]] }
     }
   },
   {
@@ -53,7 +53,7 @@ const bodySelectorParts = [
     slug: "lower-back",
     label: "腰",
     views: {
-      back: { side: "right", labelY: 36.5, line: [72, 36.5, 50, 36.5], markers: [[50, 36.5]] }
+      back: { side: "right", labelY: 38.4, line: [72, 38.4, 50, 38.4], markers: [[50, 38.4]] }
     }
   },
   {
@@ -61,8 +61,8 @@ const bodySelectorParts = [
     slug: "hip",
     label: "股関節",
     views: {
-      front: { side: "left", labelY: 47.5, line: [28, 47.5, 40.5, 47.5], markers: [[40.5, 47.5], [59.5, 47.5]] },
-      back: { side: "left", labelY: 46.8, line: [28, 46.8, 40, 46.8], markers: [[40, 46.8], [60, 46.8]] }
+      front: { side: "left", labelY: 45, line: [28, 45, 42, 45], markers: [[42, 45], [58, 45]] },
+      back: { side: "left", labelY: 46.4, line: [28, 46.4, 42, 46.4], markers: [[42, 46.4], [58, 46.4]] }
     }
   },
   {
@@ -70,8 +70,8 @@ const bodySelectorParts = [
     slug: "knee",
     label: "膝",
     views: {
-      front: { side: "right", labelY: 64.8, line: [72, 64.8, 57.6, 64.8], markers: [[42.4, 64.8], [57.6, 64.8]] },
-      back: { side: "right", labelY: 65.2, line: [72, 65.2, 57.6, 65.2], markers: [[42.4, 65.2], [57.6, 65.2]] }
+      front: { side: "right", labelY: 65.8, line: [72, 65.8, 59, 65.8], markers: [[41, 65.8], [59, 65.8]] },
+      back: { side: "right", labelY: 65.4, line: [72, 65.4, 59, 65.4], markers: [[41, 65.4], [59, 65.4]] }
     }
   }
 ];
@@ -178,9 +178,9 @@ function selectorImage(view, initialView) {
     ? "首、肩、股関節、膝を選べる正面の人体図"
     : "首、肩、腰、股関節、膝を選べる背面の人体図";
   const source480 = `/assets/body-guide/body-selector-${view}-480.webp`;
-  const source768 = `/assets/body-guide/body-selector-${view}-768.webp`;
+  const fullView = `/lab/map-${view}.webp`;
   const visible = view === initialView;
-  return `<img class="body-selector-image" data-body-image="${view}" alt="${alt}" width="768" height="1152" decoding="async" sizes="(max-width: 620px) 250px, (max-width: 900px) 290px, 340px" ${visible ? `src="${source480}" srcset="${source480} 480w, ${source768} 768w" fetchpriority="high"` : `data-src="${source480}" data-srcset="${source480} 480w, ${source768} 768w" loading="lazy"`} />`;
+  return `<img class="body-selector-image" data-body-image="${view}" alt="${alt}" width="768" height="1152" decoding="async" sizes="(max-width: 620px) 250px, (max-width: 900px) 290px, 340px" ${visible ? `src="${source480}" srcset="${fullView} 1024w" fetchpriority="high"` : `data-src="${source480}" data-srcset="${fullView} 1024w" loading="lazy"`} />`;
 }
 
 function selectorHotspots(guides, view, selectedPartId) {
@@ -191,7 +191,7 @@ function selectorHotspots(guides, view, selectedPartId) {
     const selected = part.partId === selectedPartId;
     const [startX, startY, endX, endY] = position.line;
     const labelStyle = `--selector-label-y:${position.labelY}%;`;
-    const markers = position.markers.map(([x, y]) => `<span class="body-selector-marker" style="--selector-marker-x:${x}%;--selector-marker-y:${y}%;" aria-hidden="true"></span>`).join("");
+    const markers = position.markers.map(([x, y]) => `<a class="body-selector-marker" href="${bodyGuidePath(guide.slug)}" data-guide-link style="--selector-marker-x:${x}%;--selector-marker-y:${y}%;" aria-hidden="true" tabindex="-1"></a>`).join("");
     return `<div class="body-selector-part body-selector-part-${position.side}" data-selector-part="${part.partId}"${selected ? ` data-selected="true"` : ""}><a class="body-selector-label-link" href="${bodyGuidePath(guide.slug)}" data-guide-link style="${labelStyle}" aria-label="${htmlEscape(`${part.label}のセルフチェックを見る`)}"${selected ? ` aria-current="page"` : ""}><span>${htmlEscape(part.label)}</span>${selected ? "<small>選択中</small>" : ""}</a><svg class="body-selector-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M ${startX} ${startY} L ${endX} ${endY}" vector-effect="non-scaling-stroke" /></svg>${markers}</div>`;
   }).join("");
 }
@@ -203,7 +203,7 @@ function bodySelector(guides, selectedPartId = "") {
     return `<a href="${bodyGuidePath(guide.slug)}" data-guide-link${selected ? ` aria-current="page"` : ""}>${htmlEscape(guide.label)}${selected ? "（選択中）" : ""}</a>`;
   }).join("");
   const viewPanel = (view) => `<div class="body-selector-view" data-body-view-panel="${view}"${view === initialView ? "" : " hidden"}><div class="body-selector-figure">${selectorImage(view, initialView)}${selectorHotspots(guides, view, selectedPartId)}</div></div>`;
-  return `<section class="body-selector" data-body-selector data-initial-view="${initialView}" aria-labelledby="body-selector-title"><div class="body-selector-toolbar"><strong id="body-selector-title">人体図から部位を選ぶ</strong><div class="body-selector-switch" role="group" aria-label="人体図の向き"><button type="button" data-body-view-button="front" aria-pressed="${initialView === "front"}">正面</button><button type="button" data-body-view-button="back" aria-pressed="${initialView === "back"}">背面</button></div></div><div class="body-selector-canvas">${viewPanel("front")}${viewPanel("back")}</div><p class="body-selector-help">人体の外側にある部位ラベルを選んでください。腰は背面で確認できます。</p><nav class="body-selector-fallback" aria-label="テキストで部位を選ぶ"><span>テキストで選ぶ</span><div>${fallbackLinks}</div></nav></section>`;
+  return `<section class="body-selector" data-body-selector data-initial-view="${initialView}" aria-labelledby="body-selector-title"><div class="body-selector-toolbar"><strong id="body-selector-title">人体図から部位を選ぶ</strong><div class="body-selector-switch" role="group" aria-label="人体図の向き"><button type="button" data-body-view-button="front" aria-pressed="${initialView === "front"}">正面</button><button type="button" data-body-view-button="back" aria-pressed="${initialView === "back"}">背面</button></div></div><div class="body-selector-canvas">${viewPanel("front")}${viewPanel("back")}</div><p class="body-selector-help">緑の点か部位名を選ぶと、部位別のガイドが開きます。腰は背面から選べます。</p><nav class="body-selector-fallback" aria-label="テキストで部位を選ぶ"><span>テキストで選ぶ</span><div>${fallbackLinks}</div></nav></section>`;
 }
 
 function guideCards(guides, currentSlug = "") {

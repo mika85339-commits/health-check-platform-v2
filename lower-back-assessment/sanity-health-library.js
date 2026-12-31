@@ -725,7 +725,7 @@
     updateListSeo({ tag: tagName });
     addJsonLd(collectionSchema(state.articles, `${SITE_URL}/health-library`, "健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。"));
     addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }]));
-    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
+    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `<div class="lab-article-find"><input type="search" id="labArticleFilter" placeholder="キーワードで記事を探す" aria-label="記事のタイトルやテーマで絞り込む" aria-controls="libraryList"><a href="#categoryCardsTitle">カテゴリーへ ↓</a></div>${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
     bindList({ tagSlug, tagName });
   }
 
@@ -738,10 +738,15 @@
     const list = qs("#libraryList");
     const resultCount = qs("#libraryResultCount");
     const moreWrap = qs("#libraryMoreWrap");
+    const field = qs("#labArticleFilter");
+    const fold = value => value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
     let visible = INITIAL_LIMIT;
     const render = () => {
+      const find = fold(field?.value || "");
+      field?.closest(".lab-article-find")?.classList.toggle("is-filtering", Boolean(find));
       const filtered = state.articles.filter((article) => {
         const tagList = tags(article);
+        if (find && !fold([displayTitle(article),article.summary,article.excerpt,...tagList].join(" ")).includes(find)) return false;
         return !tagSlug || tagList.some((tag) => stableSlug(tag) === tagSlug || tag === tagName);
       }).sort((a, b) => (new Date(dateValue(b)).getTime() || 0) - (new Date(dateValue(a)).getTime() || 0));
       const shown = filtered.slice(0, visible);
@@ -753,6 +758,7 @@
       moreWrap.innerHTML = filtered.length > visible ? `<button class="secondary-button" type="button" id="loadMoreArticles">さらに記事を表示</button>` : "";
       qs("#loadMoreArticles")?.addEventListener("click", () => { visible += INITIAL_LIMIT; render(); });
     };
+    field?.addEventListener("input", () => { visible = INITIAL_LIMIT; render(); });
     render();
   }
 
