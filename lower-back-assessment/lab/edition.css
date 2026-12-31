@@ -547,3 +547,440 @@ body #bodyCheckRoot .focus-answer span{display:block;font-size:13px;font-weight:
  #motionPair .pair-controls select{position:absolute;inset:0;opacity:0;margin:0;height:100%}
  #motionPair .pair-controls label:focus-within{outline:2px solid var(--teal);outline-offset:2px}
 }
+
+/* Local check and result screens only */
+body:has(#bodyCheckRoot .review-result) :is(footer,nav) a[href*="clinic-profile"],
+body #bodyCheckRoot .review-result [hidden],
+body #bodyCheckRoot .review-caution:not(:has(p)){display:none!important}
+body.body-check-light #app .body-check-page:has(#bodyCheckRoot){
+  padding:clamp(16px,3.5vw,38px) clamp(14px,4.2vw,58px) var(--section);
+  background:radial-gradient(ellipse at 92% 0%,#d8f2ed99,transparent 46%),linear-gradient(165deg,#f6faf9,#f1f6f5 68%,#f7faf9)
+}
+body #bodyCheckRoot:has(:is(.review-result,.pathway)){
+  --tone:#006f64;--dark:#102f3b;--subtle:#516b72;--line:#d9e6e5;--pale:#ecf8f4;--pad:clamp(17px,3.2vw,32px);
+  --shadow:0 12px 36px -16px #21474824,0 2px 5px -3px #21474817;
+  width:100%;max-width:940px;margin:0 auto;gap:18px;display:grid;grid-template-columns:minmax(0,1fr)
+}
+body #bodyCheckRoot .line-symbol{display:block;flex:none;width:20px;height:20px;vertical-align:middle}
+body #bodyCheckRoot .review-result{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0;background:none;box-shadow:none;border:none;width:100%;max-width:none;margin:0;text-align:left}
+body #bodyCheckRoot .review-report{min-width:0;line-break:strict}
+body #bodyCheckRoot .report-title{margin:0 0 17px;padding:0 2px;background:none;border:none}
+body #bodyCheckRoot .report-line,body #bodyCheckRoot .figure-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 12px}
+body #bodyCheckRoot :is(.report-line,.diagnosis-context) h1{display:flex;align-items:center;gap:10px;font:800 clamp(19px,3vw,25px)/1.4 var(--face);color:var(--dark);letter-spacing:.01em;margin:0}
+body #bodyCheckRoot :is(.report-line,.diagnosis-context) h1 svg{background:var(--tone);color:white;border-radius:12px;padding:8px;width:38px;height:38px;box-shadow:0 4px 10px #0477661c}
+body #bodyCheckRoot .report-line>span{display:flex;align-items:center;gap:5px;font:700 15px/1.6 var(--face);color:#32565a}
+body #bodyCheckRoot .report-line>span svg{width:18px;height:18px;color:var(--tone)}
+body #bodyCheckRoot .report-text{margin:22px 0 0;max-width:42em}
+body #bodyCheckRoot .report-text h2{font:780 clamp(21px,3vw,26px)/1.45 var(--face);color:var(--dark);text-wrap:balance;margin:0}
+body #bodyCheckRoot :is(.report-text p,.report-moves){font:500 15px/1.75 var(--face);margin:6px 0 0;color:#36555b;text-wrap:pretty}
+body #bodyCheckRoot .review-sheet{overflow:hidden;min-width:0;background:white;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);color:var(--dark);--space:var(--pad)}
+body #bodyCheckRoot .figure-tools{flex-wrap:nowrap;padding:calc(var(--pad)*.8) var(--pad);background:#fff}
+body #bodyCheckRoot .figure-tools>div{min-width:0}
+body #bodyCheckRoot .figure-tools :is(.muscle-picker,#compareTitle)>span{display:block;font:700 13px/1.55 var(--face);color:var(--tone);letter-spacing:.035em}
+body #bodyCheckRoot .muscle-name{position:relative;display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;min-height:44px;margin-bottom:-3px}
+body #bodyCheckRoot .figure-tools h2{margin:0;font:800 clamp(24px,3.6vw,32px)/1.35 var(--face);letter-spacing:.015em;color:var(--dark);text-wrap:pretty;word-break:normal}
+body #bodyCheckRoot .figure-tools #compareTitle h2{font-size:clamp(19px,3vw,27px);margin-top:3px}
+body #bodyCheckRoot .muscle-name svg{width:26px;height:26px;color:var(--tone);background:#e9f6f3;border-radius:50%;padding:4px;stroke-width:2.5}
+body #bodyCheckRoot .figure-tools .muscle-name select,body #bodyCheckRoot #motionPair .pair-controls select{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;border:none;font-size:16px;cursor:pointer}
+body #bodyCheckRoot .muscle-name:focus-within,body #bodyCheckRoot #motionPair .pair-controls label:focus-within{outline:3px solid #007a86;outline-offset:3px;border-radius:7px}
+body #bodyCheckRoot .figure-tools .review-toggle{flex:none;align-self:center}
+body #bodyCheckRoot .review-toggle button{display:inline-flex;align-items:center;gap:7px;margin:0;color:var(--tone);background:#f6fcfa;box-shadow:none;border:1px solid #a6cfc6;font:700 14px/1.45 var(--face);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer}
+body #bodyCheckRoot .review-toggle button[aria-pressed=true]{display:none}
+body #bodyCheckRoot .review-toggle button:hover,body #bodyCheckRoot .muscle-name:hover svg{background:#def3ee}
+body #bodyCheckRoot .review-sheet #singleView,body #bodyCheckRoot .review-sheet #motionPair{margin:0;padding:0 var(--pad) var(--pad);background:none;box-shadow:none;border:none;min-width:0}
+body #bodyCheckRoot .review-sheet .review-single{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);gap:calc(var(--pad)*1.18);align-items:start}
+body #bodyCheckRoot .review-sheet #singleView .review-single>*{grid-area:auto!important;min-width:0}
+body #bodyCheckRoot .review-sheet #singleView .review-single>div{display:block}
+body #bodyCheckRoot .review-sheet #muscleVisualDetail{grid-area:auto!important;min-width:0}
+body #bodyCheckRoot .review-single #muscleVisualFigure{margin:0;width:100%;min-width:0;border:none;box-shadow:none;padding:0;background:none;display:flex;flex-direction:column}
+body #bodyCheckRoot #muscleVisualFigure>figcaption{display:none}
+body #bodyCheckRoot #muscleVisualFigure .hc-atlas{display:contents}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate{position:relative;display:contents}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate[hidden]{display:none!important}
+body #bodyCheckRoot .review-single #muscleVisualFigure{position:relative}
+body #bodyCheckRoot #muscleVisualFigure .hc-frame{box-sizing:content-box;display:flex;align-items:center;justify-content:center;width:100%;padding-top:40px;aspect-ratio:auto;background:#faf8f3;border-radius:16px 16px 0 0;overflow:hidden;margin:0}
+body #bodyCheckRoot .review-sheet #muscleVisualFigure .hc-frame img{object-fit:cover;width:min(100%,354px);max-width:100%;height:auto;aspect-ratio:750/840;margin:0 auto;display:block}
+body #bodyCheckRoot #muscleVisualFigure .hc-view-name{display:block;position:absolute;z-index:1;top:0;left:0;max-width:calc(100% - 95px);min-height:44px;line-height:1.4;font-size:13px;letter-spacing:0;text-align:left;color:#425850;padding:13px 6px 8px 16px;word-break:normal}
+body #bodyCheckRoot #muscleVisualFigure .lab-zoom{display:flex;align-items:center;justify-content:center;gap:5px;position:absolute;top:0;right:4px;padding:0 10px;background:none;border:none;box-shadow:none;min-height:44px;color:#28594f;font:700 13px/1.4 var(--face)}
+body #bodyCheckRoot #muscleVisualFigure .lab-zoom:before{content:"";width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/1.7px 10px no-repeat,linear-gradient(currentColor,currentColor) center/10px 1.7px no-repeat;border:1.6px solid currentColor;border-radius:5px}
+body #bodyCheckRoot #muscleVisualFigure .hc-views{order:2;display:flex;margin:0;gap:0;padding:0 8px;border:solid #eeeae3;border-width:1px 0 0;background:#faf8f3;border-radius:0 0 16px 16px;flex-wrap:wrap;overflow:hidden}
+body #bodyCheckRoot #muscleVisualFigure .hc-views button{flex:1 0 auto;max-width:100%;min-height:48px;border:0;border-radius:0;background:none;padding:8px 10px;color:#52615f;letter-spacing:0;font:650 14px/1.5 var(--face);position:relative}
+body #bodyCheckRoot #muscleVisualFigure .hc-views [aria-pressed=true]{color:var(--tone);font-weight:800}
+body #bodyCheckRoot #muscleVisualFigure .hc-views [aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:16%;right:16%;height:3px;background:var(--tone);border-radius:2px}
+body #bodyCheckRoot #muscleVisualFigure .hc-views button:focus-visible{outline-offset:-4px}
+body #bodyCheckRoot #muscleVisualFigure .hc-views button:hover,body #bodyCheckRoot #muscleVisualFigure .lab-zoom:hover{background:#e8eee9}
+body #bodyCheckRoot #muscleVisualFigure .hc-note{order:3;text-align:left;color:#53696b;padding:12px 1px 0;margin:0;background:none;font:500 13px/1.7 var(--face)}
+body #bodyCheckRoot #muscleVisualFigure .hc-note:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#2b8a60}
+body #bodyCheckRoot #muscleVisualFigure .hc-status:not(:empty){padding:10px;color:var(--subtle);font-size:14px}
+body #bodyCheckRoot .motion-detail{margin:0;padding:8px 0 0;text-align:left}
+body #bodyCheckRoot .motion-detail h3{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:var(--dark);font:780 clamp(17px,2.2vw,20px)/1.5 var(--face)}
+body #bodyCheckRoot .motion-detail h3 svg{color:var(--tone);width:24px;height:24px}
+body #bodyCheckRoot .motion-detail dl{margin:0;border-top:1px solid var(--line)}
+body #bodyCheckRoot .motion-detail dl>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-bottom:1px solid var(--line);padding:14px 0}
+body #bodyCheckRoot .motion-detail dt{font:650 15px/1.6 var(--face);color:var(--dark)}
+body #bodyCheckRoot .motion-detail dd{margin:0 0 0 auto;font:700 13px/1.55 var(--face);padding:4px 8px;color:#006354;border-radius:7px;background:#e8f6f2}
+body #bodyCheckRoot .motion-detail .unused dd{background:#f0f3f4;color:#54666c}
+body #bodyCheckRoot .review-result :is(.motion-detail p,.extra-answer,.review-caution p,.review-action p){font:500 14px/1.8 var(--face);text-align:left;color:#486064;padding:0;margin:12px 0 0;background:none;border:none}
+body #bodyCheckRoot .review-sheet #muscleVisualDetail .why-motion{margin:0 0 20px;font:500 16px/1.85 var(--face);color:#213f45;text-wrap:pretty}
+body #bodyCheckRoot .report-note{display:flex;align-items:flex-start;gap:8px;background:#f7faf9;border-top:1px solid #e6efed;color:#49646a;font:500 13px/1.7 var(--face);padding:14px var(--pad)}
+body #bodyCheckRoot .report-note svg{width:17px;height:17px;margin-top:2px}
+body #bodyCheckRoot #motionPair .pair-controls{gap:12px;margin-bottom:10px}
+body #bodyCheckRoot #motionPair .pair-controls label{display:flex;justify-content:center;align-items:center;position:relative;padding:7px 9px;border-radius:12px;border:1px solid #b9d8d1;min-height:46px;font:700 16px/1.48 var(--face);color:#075c52;gap:5px;background:#f7fcfa}
+body #bodyCheckRoot #motionPair .pair-controls label:before,body #bodyCheckRoot #motionPair .pair-controls label:after{display:none}
+body #bodyCheckRoot #motionPair .pair-controls label svg{width:17px;height:17px}
+body #bodyCheckRoot #motionPair .pair-figures{gap:12px;background:none;border-radius:0}
+body #bodyCheckRoot #motionPair .pair-muscle{border-radius:14px;overflow:hidden;background:#faf8f3;padding:10px 0 0}
+body #bodyCheckRoot #motionPair .pair-muscle>span{color:var(--tone);font-size:12px;letter-spacing:.03em}
+body #bodyCheckRoot #motionPair .pair-muscle>strong{font-size:18px;line-height:1.45;padding:0 6px 4px}
+body #bodyCheckRoot #motionPair .pair-controls+.pair-body .pair-muscle>strong{display:none}
+body #bodyCheckRoot #motionPair .pair-controls+.pair-body .pair-muscle{grid-template-rows:auto 1fr auto}
+body #bodyCheckRoot #motionPair .pair-muscle small{padding:6px 4px 10px;color:#50625f}
+body #bodyCheckRoot #motionPair .pair-line>span{padding:5px 4px;border-radius:8px}
+body #bodyCheckRoot #motionPair .pair-line strong{font-size:15px}
+body #bodyCheckRoot #motionPair .pair-note{background:none;font-weight:600;font-size:15px;line-height:1.85;color:var(--dark)}
+body #bodyCheckRoot #motionPair .pair-body>small{font-size:13px}
+body #bodyCheckRoot .review-result .review-caution{padding:2px 6px 2px 16px;border-left:3px solid #d8b16e}
+body #bodyCheckRoot .review-result .review-caution p:first-child{margin-top:0}
+body #bodyCheckRoot .review-action{background:#fff;border:1px solid #dae6e3;border-radius:14px;padding:0 18px;margin:0}
+body #bodyCheckRoot .review-action+details{margin-top:10px}
+body #bodyCheckRoot .review-action[open]{padding-bottom:16px}
+body #bodyCheckRoot .review-action summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;cursor:pointer;color:#1e4542;list-style:none;font:700 15px/1.5 var(--face)}
+body #bodyCheckRoot .review-action summary::-webkit-details-marker{display:none}
+body #bodyCheckRoot .review-action summary:after{content:"＋";font-size:19px;font-weight:500;color:#007862}
+body #bodyCheckRoot .review-action[open] summary:after{content:"−"}
+body #bodyCheckRoot .review-action pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:14px;border-radius:10px;background:#f3f7f6;font:500 14px/1.8 var(--face)}
+body #bodyCheckRoot .review-actions{min-width:0}
+body #bodyCheckRoot .review-action .record-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+body #bodyCheckRoot .review-action summary{justify-content:flex-start;gap:11px;min-height:59px}
+body #bodyCheckRoot .review-action summary:after{margin-left:auto}
+body #bodyCheckRoot .review-action summary svg{color:var(--tone)}
+body #bodyCheckRoot .review-action pre{word-break:normal}
+body #bodyCheckRoot .review-action #aiHandoffText{margin:14px 0;max-height:min(42vh,22rem);overflow:auto;line-height:1.75;color:#233f40;-webkit-user-select:text;user-select:text}
+body #bodyCheckRoot .review-action #copyAiHandoffBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 16px;border:0;background:var(--tone);color:#fff;box-shadow:none;border-radius:12px;font:700 15px/1.55 var(--face);cursor:pointer}
+body #bodyCheckRoot .review-action #copyAiHandoffBtn:hover{background:#075c52}
+body #bodyCheckRoot .review-action :is(#aiHandoffText,#copyAiHandoffBtn):focus-visible{outline:3px solid #288577;outline-offset:3px}
+body #bodyCheckRoot .review-action .handoff-note{margin:10px 0 0;font-size:13px;line-height:1.6;color:#526967}
+body #bodyCheckRoot .review-action #aiHandoffStatus{color:#09584e;font-weight:700}
+@media(max-width:680px){
+  body #bodyCheckRoot .review-sheet .review-single{grid-template-columns:minmax(0,1fr);gap:18px}
+  body #bodyCheckRoot .review-sheet .motion-detail{padding:0}
+  body #bodyCheckRoot .review-single #muscleVisualFigure{max-width:430px;margin-inline:auto}
+  body #bodyCheckRoot .review-sheet #muscleVisualDetail .why-motion{font-size:15px;line-height:1.8;margin-bottom:14px}
+  body #bodyCheckRoot .review-sheet .motion-detail h3{margin-bottom:9px}
+}
+@media(max-width:520px){
+  body #bodyCheckRoot .review-result{gap:14px}
+  body #bodyCheckRoot .report-title{margin-bottom:12px;padding:0}
+  body #bodyCheckRoot .report-line{gap:6px}
+  body #bodyCheckRoot .report-line h1,body #bodyCheckRoot .diagnosis-context h1{gap:7px;font-size:17px}
+  body #bodyCheckRoot :is(.report-line,.diagnosis-context) h1 svg{width:30px;height:30px;padding:6px;border-radius:9px}
+  body #bodyCheckRoot .report-line>span{font-size:13px;gap:2px;margin-left:auto;letter-spacing:0}
+  body #bodyCheckRoot .report-line>span svg{width:16px;height:16px}
+  body #bodyCheckRoot .review-sheet{border-radius:18px}
+  body #bodyCheckRoot .report-text{margin:16px 0}
+  body #bodyCheckRoot .figure-tools{gap:9px;padding:15px var(--pad) 12px}
+  body #bodyCheckRoot .figure-tools #compareTitle h2{font-size:18px}
+  body #bodyCheckRoot .figure-tools :is(.muscle-picker,#compareTitle)>span{font-size:12px;letter-spacing:0}
+  body #bodyCheckRoot .muscle-name{gap:7px}
+  body #bodyCheckRoot .muscle-name h2{font-size:22px}
+  body #bodyCheckRoot .muscle-name svg{width:22px;height:22px}
+  body #bodyCheckRoot .review-toggle button{font-size:13px;gap:5px;padding:8px 10px;border-radius:11px}
+  body #bodyCheckRoot .review-toggle button svg{width:17px;height:17px}
+  body #bodyCheckRoot #muscleVisualFigure .hc-frame img{max-width:293px}
+  body #bodyCheckRoot #muscleVisualFigure .hc-view-name{font-size:12px;padding-left:11px}
+  body #bodyCheckRoot .review-action{padding-inline:13px}
+  body #bodyCheckRoot .review-action summary{font-size:14px;gap:8px}
+  body #bodyCheckRoot #motionPair :is(.pair-controls,.pair-figures,.pair-line){gap:7px}
+  body #bodyCheckRoot #motionPair .pair-controls label{font-size:14px;gap:2px;padding:5px 4px}
+  body #bodyCheckRoot #motionPair .pair-muscle>strong{font-size:15px}
+  body #bodyCheckRoot #motionPair .pair-line>span{font-size:13px}
+  body #bodyCheckRoot .report-note{padding:12px 13px;gap:5px}
+}
+/* Questionnaire */
+body #bodyCheckRoot:has(.pathway){max-width:804px;gap:18px}
+body #bodyCheckRoot .diagnosis-context{gap:6px 10px}
+body #bodyCheckRoot .diagnosis-context .lab-switch{font:700 14px/1.5 var(--face);text-decoration:none;min-height:44px;gap:5px;margin-left:auto}
+body #bodyCheckRoot .lab-switch svg{width:18px;height:18px}
+body #bodyCheckRoot .lab-switch:hover{text-decoration:underline}
+body #bodyCheckRoot .pathway{display:flex;align-items:flex-start;justify-content:center;gap:0;list-style:none;padding:0;margin:3px 0 5px;line-height:1.4}
+body #bodyCheckRoot .pathway li{flex:1;min-width:0;display:grid;justify-items:center;gap:6px;position:relative;isolation:isolate;color:#587178;font:600 13px/1.45 var(--face);text-align:center}
+body #bodyCheckRoot .pathway li+li:before{content:"";position:absolute;top:15px;left:calc(-50% + 23px);width:calc(100% - 46px);height:2px;background:#d4e2e0;z-index:-1}
+body #bodyCheckRoot .pathway b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:white;color:#466568;border:1px solid #c8dcd8;font:700 15px/1 Arial,sans-serif}
+body #bodyCheckRoot .pathway li.answered b{background:#d4efe7;color:var(--tone);border-color:#ace0d0}
+body #bodyCheckRoot .pathway li.answered svg{width:18px;height:18px;stroke-width:2.6}
+body #bodyCheckRoot .pathway li[aria-current]{font-weight:800;color:var(--tone)}
+body #bodyCheckRoot .pathway li[aria-current] b{background:var(--tone);color:#fff;border-color:var(--tone);box-shadow:0 0 0 5px #d4f0e9}
+body #bodyCheckRoot .pathway li.answered+li:before{background:#58ac9a}
+body #bodyCheckRoot .diagnosis-panel:has(.diagnosis-step-head){background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:var(--pad);position:relative;display:block;min-width:0}
+body #bodyCheckRoot .diagnosis-panel .diagnosis-step-head{margin:0 0 20px}
+body #bodyCheckRoot .diagnosis-panel .diagnosis-step-head h2{font:800 clamp(20px,3.2vw,25px)/1.5 var(--face);color:var(--dark);letter-spacing:.01em;text-wrap:pretty}
+body #bodyCheckRoot .diagnosis-panel .diagnosis-step-head p{color:var(--subtle);font:500 15px/1.72 var(--face);margin:7px 0 0;text-wrap:pretty}
+body #bodyCheckRoot .diagnosis-panel .selection-feedback{display:block;padding:0;margin:0;position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+body #bodyCheckRoot .diagnosis-panel .selection-feedback[data-limit="3"]{position:static;clip-path:none;display:flex;align-items:center;width:auto;height:auto;background:none;border:none;gap:8px;padding:0;margin:-4px 0 12px}
+body #bodyCheckRoot .diagnosis-panel .selection-feedback[data-limit="3"] span{font:700 13px/1.6 var(--face);color:var(--tone);background:none;border:0;padding:0;white-space:nowrap;min-width:0}
+body #bodyCheckRoot .diagnosis-panel .selection-feedback[data-limit="3"] strong{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body #bodyCheckRoot .diagnosis-panel .selection-feedback[data-limit="3"]:after{content:"";display:block;height:1px;flex:1;background:#e2edeb}
+body #bodyCheckRoot .diagnosis-panel :is(.diagnosis-option-grid,.body-part-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0}
+body #bodyCheckRoot .diagnosis-panel .body-part-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body #bodyCheckRoot .diagnosis-panel :is(.body-part-grid,.diagnosis-option-grid) button:is(.body-part-card,.diagnosis-option){box-sizing:border-box;width:100%;min-width:0;display:flex;align-items:center;text-align:left;justify-content:start;gap:12px;padding:14px 16px;border-radius:13px;border:1px solid #cedeDE;background:#fff;color:#203e47;box-shadow:0 2px 3px #133e3210;min-height:62px;cursor:pointer;transform:none;transition:background-color .15s,border-color .15s}
+body #bodyCheckRoot .diagnosis-panel button.body-part-card:before,body #bodyCheckRoot .diagnosis-panel button.body-part-card:after{display:none}
+body #bodyCheckRoot .body-part-grid .area-drawing{width:37px;height:37px;flex:none;color:#577b7a}
+body #bodyCheckRoot .diagnosis-panel button:is(.body-part-card,.diagnosis-option) strong{font:650 16px/1.55 var(--face);letter-spacing:.005em;color:inherit;text-align:left;white-space:normal;text-wrap:pretty}
+body #bodyCheckRoot .diagnosis-panel button:is(.body-part-card,.diagnosis-option) .option-check{margin:0;flex:none;display:grid;width:21px;height:21px;place-items:center;border:1.5px solid #a3bcbd;border-radius:6px;background:white;color:white}
+body #bodyCheckRoot .diagnosis-panel button.body-part-card .option-check{margin-left:auto}
+body #bodyCheckRoot .diagnosis-panel button .option-check svg{stroke-width:2.7;width:17px;height:17px}
+body #bodyCheckRoot .diagnosis-panel button.diagnosis-option[data-multi=false] .option-check{border-radius:50%}
+body #bodyCheckRoot .diagnosis-panel :is(.body-part-grid,.diagnosis-option-grid) button:is(.body-part-card,.diagnosis-option)[aria-pressed=true]{background:#eaf8f4;color:#00574d;border-color:#148675;box-shadow:inset 0 0 0 .65px #148675}
+body #bodyCheckRoot .diagnosis-panel button[aria-pressed=true] .option-check{background:#007a6c;border-color:#007a6c}
+body #bodyCheckRoot .diagnosis-panel button[aria-pressed=true][data-multi=false] .option-check{box-shadow:inset 0 0 0 4px #fff}
+body #bodyCheckRoot .diagnosis-panel button[data-multi=false] .option-check svg{display:none}
+body #bodyCheckRoot .diagnosis-panel button[data-choice="movement_unclear"][aria-pressed=false]{border-style:dashed;background:#f8fbfb;color:#4c6469;box-shadow:none}
+@media(hover:hover){
+body #bodyCheckRoot .diagnosis-panel :is(.body-part-grid,.diagnosis-option-grid) button[aria-pressed=false]:enabled:hover{border-color:#60afa1;background:#f5fbf9}
+}
+body #bodyCheckRoot .diagnosis-panel :is(.body-part-grid,.diagnosis-option-grid) button:disabled{cursor:default;opacity:.65;box-shadow:none}
+body #bodyCheckRoot .diagnosis-actions :is(.secondary-button,.primary-button){display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 16px/1.5 var(--face);box-shadow:none}
+body #bodyCheckRoot .diagnosis-actions .secondary-button{background:white;color:#215953;border:1px solid #c5dad7}
+body #bodyCheckRoot .diagnosis-actions.question-actions .primary-button{min-width:200px}
+body #bodyCheckRoot .diagnosis-actions .primary-button:enabled{background:#006f62;box-shadow:0 5px 13px #00766423}
+body #bodyCheckRoot .diagnosis-actions .primary-button:enabled:hover{background:#00564f}
+body #bodyCheckRoot .diagnosis-actions .secondary-button:hover{background:#f4faf8;border-color:#5d968f}
+@media(max-width:720px){
+ body #bodyCheckRoot:has(.pathway){gap:12px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card{gap:7px;padding:12px 10px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card strong{font-size:15px}
+ body #bodyCheckRoot .diagnosis-actions.question-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);position:sticky;bottom:0;z-index:5;border-radius:0;background:#f3f8f7f7;padding:10px 0 max(12px,env(safe-area-inset-bottom));box-shadow:0 -7px 12px #f3f8f7e0}
+ body #bodyCheckRoot .diagnosis-actions.question-actions :is(a,button){width:100%;padding:10px 5px;min-width:0;gap:4px}
+ body #bodyCheckRoot .diagnosis-actions.question-actions .primary-button{min-width:0}
+ body #bodyCheckRoot .diagnosis-panel button{scroll-margin-bottom:90px}
+}
+@media(max-width:560px){
+ body #bodyCheckRoot .diagnosis-panel:has(.diagnosis-step-head){border-radius:18px}
+ body #bodyCheckRoot .diagnosis-panel .diagnosis-step-head{margin-bottom:16px}
+ body #bodyCheckRoot .diagnosis-panel .diagnosis-step-head p{font-size:14px}
+ body #bodyCheckRoot .diagnosis-panel .diagnosis-option-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ body #bodyCheckRoot .diagnosis-panel .diagnosis-option-grid:has([data-name="side"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body #bodyCheckRoot .diagnosis-panel .diagnosis-option-grid button.diagnosis-option{padding:12px 13px;min-height:54px;gap:10px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid{gap:8px}
+ body #bodyCheckRoot .diagnosis-context .lab-switch{font-size:13px;gap:4px}
+ body #bodyCheckRoot .diagnosis-panel .area-drawing{width:29px;height:29px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card .option-check{width:17px;height:17px;border-radius:5px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card .option-check svg{width:14px;height:14px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button[data-part="lowerleg"]{grid-column:span 2}
+ body #bodyCheckRoot .diagnosis-actions.question-actions :is(a,button){font-size:15px}
+ body #bodyCheckRoot .diagnosis-actions.result-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body #bodyCheckRoot .diagnosis-actions.result-actions :is(a,button){font-size:14px;padding:10px 3px;width:100%}
+}
+@media(max-width:359px){
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card{padding:10px 7px;gap:5px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card strong{font-size:14px}
+ body #bodyCheckRoot .diagnosis-panel .body-part-grid button.body-part-card .area-drawing{width:24px}
+ body #bodyCheckRoot .diagnosis-panel .diagnosis-option-grid:has([data-name="side"]){grid-template-columns:1fr}
+}
+@media(max-height:500px){body #bodyCheckRoot .diagnosis-actions.question-actions{position:static}}
+/* A continuous illustration surface and a compact angle switch on phones. */
+body #bodyCheckRoot .diagnosis-actions.question-actions #bodyNextBtn:after{display:none;content:none}
+body #bodyCheckRoot .review-sheet #singleView .review-single #muscleVisualFigure{display:contents}
+body #bodyCheckRoot .review-sheet #singleView .review-single #muscleVisualFigure .hc-frame:has(~.lab-zoom){cursor:zoom-in}
+body #bodyCheckRoot #muscleVisualFigure .angle-thumb{display:none}
+body #bodyCheckRoot #muscleVisualFigure .hc-view-btn{touch-action:manipulation}
+body #bodyCheckRoot .review-sheet #singleView .review-single{position:relative}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-view-name{pointer-events:none}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate .lab-zoom{z-index:1}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-frame{padding-top:43px}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-frame img{max-height:none}
+@media (min-width:681px){
+  body #bodyCheckRoot .review-sheet #singleView .review-single{grid-template-rows:1fr auto;row-gap:24px;align-items:start}
+  body #bodyCheckRoot .review-sheet #singleView .review-single>div{grid-column:2!important;grid-row:1!important}
+  body #bodyCheckRoot .review-sheet #singleView .review-single #muscleVisualFigure .hc-plate:not([hidden]){display:block;position:relative;border:0;background:none;border-radius:0;margin:0;padding:0}
+  body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-frame{border-radius:16px}
+  body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-frame img{width:min(100%,335px)}
+  body #bodyCheckRoot #muscleVisualFigure .hc-views{grid-row:2;grid-column:2;background:none;border:0;padding:0;gap:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(76px,28%),1fr));border-radius:0;align-self:end;overflow:visible}
+  body #bodyCheckRoot #muscleVisualFigure .hc-views button{display:flex;flex-direction:column;align-items:center;justify-content:start;gap:7px;min-width:0;background:none;border:0;padding:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere;text-align:center}
+  body #bodyCheckRoot #muscleVisualFigure .hc-views [aria-pressed=true]:after{display:none}
+  body #bodyCheckRoot #muscleVisualFigure .hc-views button .angle-thumb{width:100%;display:flex;justify-content:center;align-items:center;position:relative;height:clamp(80px,9vw,105px);overflow:hidden;background:#faf8f3;border-radius:12px}
+  body #bodyCheckRoot #muscleVisualFigure .angle-thumb:after{content:"";position:absolute;inset:0;border:1px solid #20393c1c;border-radius:inherit}
+  body #bodyCheckRoot #muscleVisualFigure button:hover .angle-thumb:after{border-color:#61a799}
+  body #bodyCheckRoot #muscleVisualFigure button[aria-pressed=true] .angle-thumb:after{border:2px solid var(--tone)}
+  body #bodyCheckRoot #muscleVisualFigure .angle-thumb img{display:block;width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:750/840;object-fit:cover;flex:none;box-shadow:none;margin:0}
+  body #bodyCheckRoot #muscleVisualFigure .hc-views button:focus-visible{outline-offset:2px;border-radius:10px}
+}
+@media(max-width:680px){
+  body #bodyCheckRoot .review-sheet #singleView .review-single{row-gap:0}
+  body #bodyCheckRoot .review-sheet #singleView .review-single>div{order:3;margin-top:20px}
+  body #bodyCheckRoot .review-sheet #singleView #muscleVisualFigure .hc-note{order:4;padding-top:14px}
+  body #bodyCheckRoot #muscleVisualFigure .hc-views button{padding-inline:7px;flex:1 1 auto}
+  body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-frame img{width:min(100%,303px)}
+}
+@media(max-width:520px){
+  body #bodyCheckRoot #muscleVisualFigure .hc-plate .hc-frame img{width:min(100%,277px)}
+}
+@media(max-width:358px){
+  body #bodyCheckRoot .report-line h1,body #bodyCheckRoot .diagnosis-context h1{font-size:16px}
+  body #bodyCheckRoot .report-line>span{font-size:12px}
+  body #bodyCheckRoot .report-line>span svg{display:none}
+  body #bodyCheckRoot .figure-tools #compareTitle h2{font-size:16px}
+  body #bodyCheckRoot .figure-tools .review-toggle button{padding:8px;font-size:12px}
+}
+/* List reached from the map */
+#app #body-selector[data-view=list] .lab-region-list{gap:16px;padding:2px 3px 12px}
+#app #body-selector[data-view=list] .lab-region-list a{gap:8px;justify-content:start;padding:6px 10px;min-height:50px;text-align:left;line-height:1.45}
+#app #body-selector .lab-region-list a .area-drawing{display:block;flex:none;width:30px;height:30px;color:#456e70}
+#app #body-selector .lab-region-list a span{flex:1;min-width:0}
+#app #body-selector .lab-region-list a:after{margin-left:auto;flex:none}
+#app #body-selector .lab-region-list>div:last-child>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app #body-selector .lab-region-list a[data-region=lowerleg]{grid-column:span 2}
+#app #body-selector .lab-region-list strong{display:flex;align-items:center;gap:10px;font-size:14px;padding:0 2px;line-height:1.5}
+#app #body-selector .lab-region-list strong:after{content:"";height:1px;flex:1;background:#d3e7e3}
+#app #body-selector .lab-region-list a:hover{background:#effaf7}
+#app .home-selector-inner .home-selector-journey li{opacity:1}
+@media(min-width:901px){
+ #app #body-selector[data-view=list] .home-body-selector-canvas{width:min(100%,460px);max-width:460px}
+ #app #body-selector[data-view=list] .lab-region-list a{padding-inline:14px;gap:13px}
+}
+@media(max-width:400px){
+ #app #body-selector[data-view=list] .lab-region-list a{padding-inline:7px;font-size:14px;gap:5px}
+ #app #body-selector .lab-region-list a .area-drawing{width:26px;height:26px}
+}
+/* Preserve tap areas with longer Japanese labels. */
+#app #body-selector[data-view=list] .lab-region-list{width:100%;max-width:460px;margin:0 auto;justify-self:stretch;box-sizing:border-box}
+body #bodyCheckRoot #muscleVisualFigure .hc-views button .angle-thumb img{height:auto;width:min(100%,clamp(71px,8vw,93px));max-height:none;aspect-ratio:750/840;object-fit:cover}
+body #bodyCheckRoot .review-sheet #muscleVisualFigure .hc-frame img,body #bodyCheckRoot #motionPair .pair-muscle button img{clip-path:inset(0 1px)}
+body #bodyCheckRoot .diagnosis-context h1 .long-suffix{margin-left:-10px}
+@media(max-width:520px){
+ body #bodyCheckRoot .diagnosis-context .lab-switch{background:none;padding:0;border:0;box-shadow:none;min-width:0;letter-spacing:0;color:#075c56}
+ body #bodyCheckRoot .diagnosis-context h1 .long-suffix{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ body #bodyCheckRoot .figure-tools .muscle-name[data-length=long] h2{font-size:clamp(16px,4.85vw,21px);letter-spacing:0;line-height:1.55;text-wrap:balance}
+ body #bodyCheckRoot .figure-tools .muscle-name[data-length=long]{gap:4px}
+ body #bodyCheckRoot .figure-tools:has(#singleTitle:not([hidden]) [data-length=long]) .review-toggle button{padding:8px;gap:4px}
+ body #bodyCheckRoot .review-sheet #motionPair .pair-muscle>strong{text-wrap:balance}
+ body #bodyCheckRoot .review-sheet #muscleVisualFigure .hc-view-name{font-size:12px;padding:10px 0 6px 11px;min-height:43px;display:flex;align-items:center}
+ body #bodyCheckRoot .review-sheet #muscleVisualFigure .hc-views button{font-size:clamp(12px,3.7vw,14px);padding-inline:5px}
+}
+@media(max-width:369px){
+ body #bodyCheckRoot .figure-tools:has(#singleTitle:not([hidden]) [data-length=long]) .review-toggle svg{display:none}
+ body #bodyCheckRoot .review-sheet #muscleVisualFigure .hc-views{padding-inline:3px}
+ body #bodyCheckRoot .review-sheet #muscleVisualFigure .hc-views button{padding-inline:3px}
+ body #bodyCheckRoot .diagnosis-context .lab-switch svg{display:none}
+ body #bodyCheckRoot .diagnosis-context h1{font-size:15px}
+ body #bodyCheckRoot .diagnosis-context .lab-switch{font-size:12px}
+}
+
+/* Regional diagrams remain available without a body overview. */
+body #bodyCheckRoot .review-sheet #singleView #muscleVisualFigure[hidden]{display:none!important}
+body #bodyCheckRoot .review-actions .body-history-list .body-history-entry{display:block;grid-template-columns:1fr}
+body #bodyCheckRoot #muscleVisualFigure .hc-status:not(:empty){display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:110px;background:#f8faf9;border-radius:14px}
+body #bodyCheckRoot #muscleVisualFigure .hc-retry{padding:9px 14px;min-height:44px;background:#fff;color:var(--tone);font:700 14px/1.4 var(--face);border:1px solid #b3d3ca;border-radius:12px;cursor:pointer}
+body #bodyCheckRoot #muscleVisualFigure .hc-plate:not([hidden]){grid-column:1;grid-row:1/3}
+body #bodyCheckRoot .review-sheet #singleView .review-single:has(#muscleVisualFigure[hidden]){display:block}
+@media(min-width:681px){
+ body #bodyCheckRoot .review-sheet #singleView .review-single #muscleVisualFigure .hc-status:not(:empty){grid-column:1;grid-row:1}
+ body #bodyCheckRoot .review-sheet #singleView .review-single:has(.hc-plate:not([hidden])) #muscleVisualFigure .hc-status:not(:empty){grid-row:3}
+ body #bodyCheckRoot .review-sheet #singleView .review-single:not(:has(.hc-views)){grid-template-rows:auto;row-gap:0}
+}
+@media(max-width:680px){
+ body #bodyCheckRoot .review-sheet #singleView #muscleVisualFigure:not(:has(.hc-views)) .hc-frame{border-radius:16px}
+}
+
+
+/* Local result advertisement. The text and link remain separate from the artwork. */
+body #bodyCheckRoot .result-panel.review-result .sponsor-banner {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:16px;
+  overflow:hidden;
+  width:100%;
+  margin:0 0 clamp(14px,2.5vw,20px);
+  padding:22px clamp(22px,3vw,38px);
+  border:1px solid #d6dccb;
+  border-radius:18px;
+  background:linear-gradient(110deg,#fffdf6 15%,#faf6e9 65%,#f1f4e8);
+  box-shadow:0 4px 14px rgba(45,70,49,.045);
+  text-align:left;
+  scroll-margin-block:120px;
+}
+body #bodyCheckRoot .sponsor-banner :is(.sponsor-landscape,.sponsor-sprig){
+  position:absolute;right:0;pointer-events:none;z-index:-1;display:block;max-width:none
+}
+body #bodyCheckRoot .sponsor-banner .sponsor-landscape{bottom:0;width:71%;height:100%}
+body #bodyCheckRoot .sponsor-banner .sponsor-sprig{top:-5px;right:clamp(245px,29%,290px);width:175px;height:auto}
+body #bodyCheckRoot .sponsor-banner .sponsor-banner-copy{
+  display:grid;justify-items:start;align-items:start;gap:10px;min-width:0
+}
+body #bodyCheckRoot .sponsor-banner .sponsor-byline{display:flex;gap:12px;align-items:center}
+body #bodyCheckRoot .sponsor-banner .sponsor-disclosure{
+  padding:2px 6px;font:600 12px/1.35 var(--face);letter-spacing:.05em;
+  border:1px solid #b9b59f;border-radius:4px;color:#585642;background:#fffdf7;
+}
+body #bodyCheckRoot .sponsor-banner .sponsor-byline .sponsor-wordmark{
+  display:flex;align-items:center;gap:10px;letter-spacing:.2em;
+  color:#846029;font:600 12px/1.3 Georgia,"Times New Roman",serif;
+}
+body #bodyCheckRoot .sponsor-banner .sponsor-wordmark:after{content:"";width:32px;height:1px;background:#c5a468}
+body #bodyCheckRoot .sponsor-banner .sponsor-practice{display:grid;gap:4px}
+body #bodyCheckRoot .sponsor-banner .sponsor-practice strong{
+  font:700 clamp(22px,2.6vw,27px)/1.35 "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  letter-spacing:.045em;color:#123f36;word-break:keep-all;overflow-wrap:anywhere
+}
+body #bodyCheckRoot .sponsor-banner .sponsor-practice span{
+  color:#435c51;font:500 14px/1.6 var(--face);letter-spacing:.055em;word-break:keep-all
+}
+body #bodyCheckRoot .result-panel .sponsor-banner .sponsor-banner-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;
+  padding:10px 20px;border-radius:100px;border:1px solid #10493f;background:#124f45;
+  color:white;font:700 15px/1.5 var(--face);letter-spacing:.015em;text-decoration:none;
+  box-shadow:0 4px 10px #143e3412;transition:background-color .16s ease;
+}
+body #bodyCheckRoot .sponsor-banner .sponsor-banner-cta span{
+  display:inline-block;transform:rotate(-45deg);font:500 21px/1 Arial,sans-serif;color:#fff7d5
+}
+body #bodyCheckRoot .result-panel .sponsor-banner .sponsor-banner-cta:hover{background:#083d35}
+body #bodyCheckRoot .result-panel .sponsor-banner .sponsor-banner-cta:focus-visible{outline:3px solid #085e58;outline-offset:3px}
+@media(max-width:800px) {
+  body #bodyCheckRoot .sponsor-banner .sponsor-sprig{width:17%;right:238px}
+}
+@media(max-width:640px) {
+  body #bodyCheckRoot .result-panel.review-result .sponsor-banner{
+    display:flex;flex-wrap:wrap;justify-content:space-between;
+    padding:13px clamp(12px,3.5vw,20px);gap:8px
+  }
+  body #bodyCheckRoot .sponsor-banner .sponsor-banner-copy{gap:5px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-byline{gap:8px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-disclosure{padding:1px 5px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-byline .sponsor-wordmark{gap:7px;letter-spacing:.14em}
+  body #bodyCheckRoot .sponsor-banner .sponsor-wordmark:after{width:18px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-practice{gap:2px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-practice strong{font-size:clamp(17px,4.75vw,22px);letter-spacing:.01em}
+  body #bodyCheckRoot .sponsor-banner .sponsor-practice span{font-size:13px;letter-spacing:.025em}
+  body #bodyCheckRoot .sponsor-banner .sponsor-sprig{right:-5px;top:-10px;width:clamp(88px,29%,105px)}
+  body #bodyCheckRoot .sponsor-banner .sponsor-landscape{width:85%;height:100%}
+  body #bodyCheckRoot .result-panel .sponsor-banner .sponsor-banner-cta{
+    align-self:flex-end;min-height:46px;margin-left:auto;padding:8px clamp(9px,5vw - 9px,18px);
+    gap:5px;font-size:clamp(13px,3.4vw,14px);letter-spacing:0
+  }
+  body #bodyCheckRoot .sponsor-banner .sponsor-banner-cta span{font-size:16px}
+}
+@media(max-width:399px){
+  body #bodyCheckRoot .result-panel.review-result .sponsor-banner{padding-inline:12px;gap:6px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-wordmark:after{display:none}
+  body #bodyCheckRoot .result-panel .sponsor-banner .sponsor-banner-cta{padding-inline:8px;gap:4px}
+}
+@media(max-width:359px){
+  body #bodyCheckRoot .result-panel.review-result .sponsor-banner{padding:12px 10px;gap:6px}
+  body #bodyCheckRoot .sponsor-banner .sponsor-practice strong{font-size:16px;letter-spacing:0}
+  body #bodyCheckRoot .sponsor-banner .sponsor-practice span{font-size:12px;letter-spacing:0}
+  body #bodyCheckRoot .sponsor-banner .sponsor-banner-cta span{display:none}
+  body #bodyCheckRoot .result-panel .sponsor-banner .sponsor-banner-cta{padding-inline:7px;font-size:12.5px}
+}
+body #bodyCheckRoot .review-result:has(.sponsor-banner) + .result-actions{
+  width:100%;max-width:900px;margin:8px auto 0;justify-content:center
+}
+@media (max-width:640px) {
+  body #bodyCheckRoot .review-result:has(.sponsor-banner) + .result-actions{margin-top:6px}
+}
+

@@ -149,12 +149,44 @@
   function renderBanner(result = {}) {
     const bodyPart = normalizeBodyPart(result.regionId || result.bodyPart || result.answers?.primaryPart);
     const viewId = resultViewId(result);
-    return `<aside class="sponsor-banner" aria-label="広告" data-sponsor-banner data-result-view-id="${escapeHtml(viewId)}" data-sponsor-id="${SPONSOR.sponsorId}" data-creative-id="${CREATIVE.creativeId}" data-placement-id="${CREATIVE.placementId}" data-body-part="${bodyPart}">
+    return `<aside class="sponsor-banner" id="sponsor" aria-label="広告" data-sponsor-banner data-result-view-id="${escapeHtml(viewId)}" data-sponsor-id="${SPONSOR.sponsorId}" data-creative-id="${CREATIVE.creativeId}" data-placement-id="${CREATIVE.placementId}" data-body-part="${bodyPart}">
+      <svg class="sponsor-landscape" aria-hidden="true" focusable="false" viewBox="0 0 570 160" preserveAspectRatio="none">
+        <path fill="#dbe7d9" d="M0 160C144 153 199 129 291 90S473 91 570 0V160Z"/>
+        <path fill="#bcd6c7" fill-opacity=".66" d="M96 160C228 150 260 58 427 80Q510 92 570 54V160Z"/>
+        <path fill="#639d8e" fill-opacity=".2" d="M230 160C353 119 407 161 570 86V160Z"/>
+        <g fill="none" stroke="#bb9351" stroke-width="1" stroke-opacity=".65" vector-effect="non-scaling-stroke">
+          <path d="M41 160C236 132 222 39 389 54S517 51 588 15"/>
+          <path d="M80 160C257 121 231 46 388 61S521 52 589 24" opacity=".55"/>
+        </g>
+      </svg>
+      <svg class="sponsor-sprig" aria-hidden="true" focusable="false" viewBox="0 0 182 158">
+        <g fill="none" stroke="#557a64" stroke-width="1.45" stroke-linecap="round">
+          <path d="M187 -4Q131 15 104 57T32 115M136 23Q116 40 88 36M109 49Q95 71 104 97M81 86Q58 97 40 87M68 96Q53 106 49 126M158 10Q137 27 141 57"/>
+        </g>
+        <g fill="#447864">
+          <path d="M108 51C100 30 85 9 72 7Q64 26 108 51Z" opacity=".57"/>
+          <path d="M106 38Q92 10 47 25C57 39 78 44 106 38Z" opacity=".85"/>
+          <path d="M85 80C80 54 57 51 43 54Q56 76 85 80Z" opacity=".66"/>
+          <path d="M103 90Q111 101 98 132C85 109 97 88 102 79Z" opacity=".86"/>
+          <path d="M99 72Q103 105 129 107Q125 84 99 72Z" opacity=".54"/>
+          <path d="M57 91C40 73 28 70 13 76Q20 96 57 91Z" opacity=".85"/>
+          <path d="M53 115Q32 121 30 147Q52 142 53 115Z" opacity=".58"/>
+          <path d="M39 112Q13 106 2 124Q24 127 39 112Z" opacity=".7"/>
+          <path d="M140 36Q124 54 130 76Q148 64 140 36Z" opacity=".8"/>
+          <path d="M141 46Q141 79 174 83Q163 57 141 46Z" opacity=".53"/>
+          <path d="M153 16Q165 47 180 46Q179 25 153 16Z" opacity=".85"/>
+          <path d="M132 26C127 9 113 4 93 -4Q95 22 132 26Z" opacity=".7"/>
+        </g>
+        <g stroke="#f7f1dc" fill="none" stroke-width=".9" opacity=".8">
+          <path d="M104 38Q83 30 58 28M101 80L99 120M83 79L52 57M54 90L23 79M140 40L132 68M129 25L100 3M154 17L175 42M51 118L34 141"/>
+        </g>
+        <g fill="#bb873d"><circle cx="75" cy="103" r="3.5"/><circle cx="81" cy="111" r="2.5"/><circle cx="116" cy="63" r="3.3"/></g>
+      </svg>
       <div class="sponsor-banner-copy">
-        <span class="sponsor-disclosure">${CREATIVE.disclosureLabel}</span>
-        <div><strong>${SPONSOR.name}</strong><span>${SPONSOR.descriptor}</span></div>
+        <div class="sponsor-byline"><span class="sponsor-disclosure">${CREATIVE.disclosureLabel}</span><span class="sponsor-wordmark" lang="en" aria-hidden="true">HARIPLUS</span></div>
+        <div class="sponsor-practice"><strong>${SPONSOR.name}</strong><span>${SPONSOR.descriptor}</span></div>
       </div>
-      <a class="sponsor-banner-cta" href="${SPONSOR.href}" target="_blank" rel="noopener noreferrer sponsored" data-sponsor-cta>公式サイトを見る<span aria-hidden="true">→</span></a>
+      <a class="sponsor-banner-cta" href="${SPONSOR.href}" target="_blank" rel="noopener noreferrer sponsored" aria-label="${SPONSOR.name}の公式サイトを見る（新しいタブ）" data-sponsor-cta>公式サイトを見る<span aria-hidden="true">→</span></a>
     </aside>`;
   }
 

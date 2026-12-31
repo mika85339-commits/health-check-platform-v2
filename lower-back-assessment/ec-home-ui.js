@@ -123,8 +123,31 @@
   function renderHomeBodySelector() {
     const initialView = "front";
     const viewPanel = view => `<div class="home-body-selector-view" data-home-body-view-panel="${view}"${view === initialView ? "" : " hidden"}><div class="home-body-selector-figure">${homeSelectorImage(view, initialView)}${homeSelectorHotspots(view)}</div></div>`;
+    function areaIcon(id) {
+      // Local orientation marks for the part picker. Text is the control name.
+      const zone = {
+        neck:[0,21,22],shoulder:[0,34,30],
+        elbow:[1,15,22],wrist:[1,32,31],
+        back:[2,20,14],lowback:[2,20,28],
+        hip:[3,31,18],buttock:[3,27,22],thigh:[3,12,31],
+        knee:[4,25,13],lowerleg:[4,19,23],ankle:[5,15,25],sole:[5,26,32]
+      }[id];
+      if(!zone)return "";
+      const [type,x,y]=zone;
+      const path=[
+        "M3 36v-3q1-4 10-7 4-1 4-8M24 18q0 7 4 8 9 2 10 7v3M16 18q-3-3-3-9a7 7 0 0 1 14 0q0 8-5 11-3 2-6-2M10 30l8 2m12-2-8 2",
+        "M12 3 9 17q-3 9 3 11l16 6 6 4M23 4l-3 13q-1 2 2 3l12 8 5 1M13 25q3 0 5-4M28 33l4-5",
+        "M15 3q0 3-7 5-5 1-5 12M25 3q0 3 7 5 5 1 5 12M8 14q0 6 3 12 1 3-2 11M32 14q0 6-3 12-1 3 2 11M20 9v21M13 30l7 4 7-4M12 12l4 6m12-6-4 6",
+        "M10 3q1 4-2 10-4 9 1 23M30 3q-1 4 2 10 4 9-1 23M18 37l2-14 2 14M8 9q6 0 12 4 6-4 12-4"+(id==="buttock"?"M20 17v6Q15 28 8 24M20 23q5 5 12 1":"M9 15q6 4 11 8 5-4 11-8"),
+        "M10 3l5 10q1 3-1 7-1 4 1 9l2 8M23 3l5 7q3 5 0 9l-4 17M23 10q-1 5 2 8M16 15l3 1",
+        "M12 3q1 13-3 23-3 8 4 8l19 1q7 0 4-5l-11-6q-6-4-4-20M14 21q-2 5 3 6M10 31q4-2 6-1"
+      ][type];
+      return `<svg class="area-drawing" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="${path}"/><circle fill="#42caa0" stroke="none" opacity=".30" cx="${x}" cy="${y}" r="7"/><circle fill="#008271" stroke="#fff" stroke-width="1" cx="${x}" cy="${y}" r="4"/></svg>`;
+    }
+
+
     const regions = [["首・上肢",0,4],["体幹・股関節",4,8],["脚・足",8,13]].map(([group,start,end]) =>
-      `<div><strong>${group}</strong><div>${homeDetailedParts.slice(start,end).map(([key,title])=>`<a href="${homeDiagnosisHref(key)}">${title}</a>`).join("")}</div></div>`).join("");
+      `<div><strong>${group}</strong><div>${homeDetailedParts.slice(start,end).map(([key,title])=>`<a href="${homeDiagnosisHref(key)}" data-region="${key}">${areaIcon(key)}<span>${title}</span></a>`).join("")}</div></div>`).join("");
     return `<section class="home-body-selector" id="body-selector" data-home-body-selector data-initial-view="${initialView}" aria-labelledby="home-body-selector-title">
       <div class="home-body-selector-toolbar">
         <strong id="home-body-selector-title">人体図から選ぶ</strong>
