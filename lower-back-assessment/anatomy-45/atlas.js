@@ -245,5 +245,12 @@
     }
     select(ids[0]);
   }
-  window.HealthCheckAtlas = { mount };
+  function comparisonViews(region, muscle) {
+    if (typeof muscle !== "string" || !muscle.startsWith(region + "_") || !Object.hasOwn(byMuscle,muscle)) return [];
+    return byMuscle[muscle].map(key => {
+      const [title, cell, count] = plates[key];
+      return {title, angle:title.split("｜")[1], id:key.slice(0,2), cell, position:count > 1 ? 100 * cell / (count-1) : 50};
+    });
+  }
+  window.HealthCheckAtlas = { mount, comparisonViews };
 })();

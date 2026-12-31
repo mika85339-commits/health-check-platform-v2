@@ -476,3 +476,61 @@ html body #mainContent .home-screen-device-jump a:is(.is-recommended,:focus-visi
 html body #mainContent .info-page-quick-nav a:focus-visible{color:var(--deep);background:var(--mint);border-color:var(--mint);box-shadow:none}
 html body #mainContent :is(.home-screen-device-jump,.info-page-quick-nav) a:focus-visible{outline:2px solid white;outline-offset:3px}
 
+
+/* Result explorer. The movement rows always follow the left/right illustrations. */
+body #bodyCheckRoot .result-muscle-stage-head.focus-head{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 18px;
+ padding:clamp(20px,3.2vw,34px);text-align:left;color:white;
+ background:repeating-radial-gradient(ellipse at 108% 115%,transparent 0 27px,#9befdf12 28px 29px,transparent 30px 39px),linear-gradient(108deg,#102e39,#0c544e)
+}
+body #bodyCheckRoot .focus-head h2{margin:0;padding:0;color:white;border:none;line-height:1.55;letter-spacing:.02em}
+body #bodyCheckRoot .focus-head h2:before{display:none}
+body #bodyCheckRoot .focus-head p{margin:4px 0 0;color:#9af2d3;font-size:16px;font-weight:700;line-height:1.65}
+body #bodyCheckRoot .focus-head small{display:block;width:100%;color:#e6f6f2;font-size:14px;line-height:1.75}
+body #bodyCheckRoot .focus-jump{display:flex;align-items:center;justify-content:center;gap:14px;border:0;background:var(--mint);color:var(--deep);border-radius:14px;padding:10px 16px;min-height:48px;font:700 16px/1.5 var(--face);cursor:pointer;box-shadow:none}
+body #bodyCheckRoot .focus-jump:hover{background:white}
+body #bodyCheckRoot .focus-jump span{font-size:20px;line-height:1}
+body #bodyCheckRoot .muscle-result-copy{gap:14px;padding:clamp(16px,3vw,28px)}
+body #bodyCheckRoot .muscle-result-copy #resultHeroTitle{font-size:clamp(24px,3vw,32px);line-height:1.45;color:var(--ink);text-wrap:balance}
+body #bodyCheckRoot .muscle-result-copy .result-quick-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+body #bodyCheckRoot .result-quick-facts>div{flex:1 1 120px;gap:4px;border:none;border-radius:12px;padding:12px;background:#f1f6f5}
+body #bodyCheckRoot .result-quick-facts>div:last-child{flex-basis:100%}
+body #bodyCheckRoot .result-quick-facts dt{font-size:13px;color:#4b656a}
+body #bodyCheckRoot .result-quick-facts dd{font-size:16px;line-height:1.7;color:var(--ink);margin:0}
+body #bodyCheckRoot .muscle-match-story{border:0;border-radius:0;background:none;gap:6px;padding:6px 0 0}
+body #bodyCheckRoot .muscle-match-heading{font-size:18px;line-height:1.5;color:var(--ink)}
+body #bodyCheckRoot .muscle-clue-list{gap:0}
+body #bodyCheckRoot .muscle-clue-list>div{padding:12px 0;border:0;border-radius:0;border-bottom:1px solid var(--edge);gap:12px}
+body #bodyCheckRoot .muscle-clue-list span{flex:0 0 52px;font-size:13px;line-height:1.6;background:#ddf5eb;color:#005849}
+body #bodyCheckRoot .muscle-clue-list strong{font-size:15px;font-weight:600;color:var(--ink);line-height:1.7}
+#bodyCheckRoot #motionPair{padding:clamp(16px,3vw,32px);border-radius:var(--round);background:#fff;border:1px solid var(--edge);text-align:left;box-shadow:var(--lift);min-width:0}
+#bodyCheckRoot #motionPair:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#bodyCheckRoot #motionPair h2{margin:0;background:none;color:var(--ink);font-size:clamp(20px,3vw,27px);line-height:1.55;padding:0;border:0;font-weight:750}
+#bodyCheckRoot #motionPair h2+p{font-size:14px;color:var(--muted);margin:4px 0 14px;line-height:1.7}
+#motionPair :is(.pair-controls,.pair-figures,.pair-line){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#motionPair .pair-controls{margin-bottom:16px}
+#motionPair .pair-controls label{min-width:0;font:600 13px/1.6 var(--face);color:var(--muted)}
+#motionPair .pair-controls select{display:block;cursor:pointer;color:var(--ink);background-color:white;width:100%;max-width:100%;min-width:0;height:48px;border-radius:12px;border:1px solid #88aca6;font:600 16px/1.5 var(--face);margin:5px 0 0;padding:4px 6px;text-overflow:ellipsis}
+#motionPair .pair-figures{background:#f0f7f5;border-radius:16px;overflow:hidden;gap:1px}
+#motionPair .pair-muscle{min-width:0;display:grid;grid-template-rows:auto 1fr auto auto;align-items:start;text-align:center;padding:16px 0 12px}
+#motionPair .pair-muscle+.pair-muscle{border-left:1px solid #c4dbd6}
+#motionPair .pair-muscle>span{font-size:13px;font-weight:700;color:#006757}
+#motionPair .pair-muscle strong{font-size:clamp(16px,2.2vw,21px);line-height:1.5;padding:4px 7px 12px;color:var(--ink);text-wrap:balance}
+#motionPair .pair-muscle button{display:block;position:relative;cursor:zoom-in;border-radius:0;padding:0;min-height:0;width:100%;background:#faf8f2;border:0;box-shadow:none;overflow:hidden}
+#motionPair .pair-muscle button:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+#motionPair .pair-muscle img{display:block;width:100%;height:auto;aspect-ratio:750/840;object-fit:cover;max-width:330px;margin:0 auto}
+#motionPair .pair-muscle button span{display:grid;place-items:center;position:absolute;bottom:7px;right:7px;width:27px;height:27px;border-radius:50%;background:#ffffffed;color:var(--deep);font-size:19px;line-height:1;border:1px solid #bdd3cf}
+#motionPair .pair-muscle small{font-size:13px;color:var(--muted);padding:9px 6px 0;line-height:1.6}
+#motionPair .pair-line{border-bottom:1px solid var(--edge);text-align:center;padding:14px 0;gap:8px 12px}
+#motionPair .pair-line strong{grid-column:1/-1;font-size:16px;line-height:1.65;color:var(--ink)}
+#motionPair .pair-line>span{border-radius:10px;padding:8px 4px;background:#f2f5f5;color:#6b8082;font-size:14px;font-weight:700;line-height:1.6}
+#motionPair .pair-line>span.has-link{background:#dff7ee;color:#005a4f}
+#bodyCheckRoot #motionPair .pair-note{font-size:16px;line-height:1.8;margin:18px 0 8px;font-weight:700;color:var(--ink)}
+#motionPair .pair-body>small{display:block;font-size:14px;line-height:1.75;color:var(--muted)}
+@media(max-width:580px){
+ body #bodyCheckRoot .focus-jump{width:100%}
+ #bodyCheckRoot #motionPair{padding:16px 12px}
+ #motionPair .pair-controls{gap:8px}
+ #motionPair .pair-muscle small{font-size:12px}
+}
+
