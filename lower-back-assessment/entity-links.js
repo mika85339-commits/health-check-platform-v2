@@ -21,7 +21,7 @@
         <h3>運営・監修</h3>
         <p>Health Check Labは、${CLINIC_NAME}の鍼灸師が監修する筋肉評価・健康情報サービスです。</p>
         <div class="inline-actions clinic-context-actions">
-          <a class="ghost-link" href="/health-library">関連する健康情報を見る</a>
+          <a class="ghost-link" href="/health-library/">関連する健康情報を見る</a>
           <a class="ghost-link" href="${CLINIC_PATH}">${CLINIC_NAME}について</a>
         </div>
       `

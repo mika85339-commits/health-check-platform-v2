@@ -83,7 +83,7 @@ function jsonLd(data) {
 function topicMarkup(topic) {
   const references = (topic.references || []).map((reference) => `<li><a href="${escapeHtml(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(reference.title)}</a>${reference.publicationYear ? ` (${escapeHtml(reference.publicationYear)})` : ""}</li>`).join("");
   const related = (topic.relatedArticles || []).map((article) => `<li><a href="/health-library/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></li>`).join("");
-  return `<div class="journal-page-shell library-page-shell"><article class="panel article-template sanity-article medical-topic-page" data-prerendered="medical-topic"><header class="article-head"><nav class="article-breadcrumb" aria-label="パンくず"><a href="/">トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library">健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${escapeHtml(topic.title)}</span></nav><p class="eyebrow">医学情報トピック</p><h1>${escapeHtml(topic.title)}</h1><p>${escapeHtml(topic.description)}</p><div class="article-head-meta"><time datetime="${escapeHtml(topic.updatedAt)}">最終更新日 ${escapeHtml(topic.updatedAt)}</time><span>執筆 ${escapeHtml(topic.author)}</span><span>確認 ${escapeHtml(topic.reviewer)}</span></div></header><section class="article-key-takeaway"><h2>結論</h2><p>${escapeHtml(topic.conclusion)}</p></section><div class="sanity-body"><h2>現在分かっていること</h2><p>${escapeHtml(topic.known)}</p><h2>研究結果</h2><p>${escapeHtml(topic.researchResults)}</p><h2>研究の限界</h2><p>${escapeHtml(topic.limitations)}</p><h2>参考文献</h2><ol>${references}</ol>${related ? `<h2>関連する記事</h2><ul>${related}</ul>` : ""}</div></article></div>`;
+  return `<div class="journal-page-shell library-page-shell"><article class="panel article-template sanity-article medical-topic-page" data-prerendered="medical-topic"><header class="article-head"><nav class="article-breadcrumb" aria-label="パンくず"><a href="/">トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library/">健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${escapeHtml(topic.title)}</span></nav><p class="eyebrow">医学情報トピック</p><h1>${escapeHtml(topic.title)}</h1><p>${escapeHtml(topic.description)}</p><div class="article-head-meta"><time datetime="${escapeHtml(topic.updatedAt)}">最終更新日 ${escapeHtml(topic.updatedAt)}</time><span>執筆 ${escapeHtml(topic.author)}</span><span>確認 ${escapeHtml(topic.reviewer)}</span></div></header><section class="article-key-takeaway"><h2>結論</h2><p>${escapeHtml(topic.conclusion)}</p></section><div class="sanity-body"><h2>現在分かっていること</h2><p>${escapeHtml(topic.known)}</p><h2>研究結果</h2><p>${escapeHtml(topic.researchResults)}</p><h2>研究の限界</h2><p>${escapeHtml(topic.limitations)}</p><h2>参考文献</h2><ol>${references}</ol>${related ? `<h2>関連する記事</h2><ul>${related}</ul>` : ""}</div></article></div>`;
 }
 
 function replaceMeta(html, topic) {
@@ -106,7 +106,7 @@ function replaceMeta(html, topic) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "トップ", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "健康情報ライブラリ", item: `${SITE_URL}/health-library` },
+      { "@type": "ListItem", position: 2, name: "健康情報ライブラリ", item: `${SITE_URL}/health-library/` },
       { "@type": "ListItem", position: 3, name: topic.title, item: canonical }
     ]
   };

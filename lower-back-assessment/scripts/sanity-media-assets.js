@@ -112,7 +112,7 @@ function htmlShell({ title, desc, displayTitle = title, displayDesc = desc, url,
   const sortedArticles = [...articles].sort((a, b) => (new Date(dateValue(b)).getTime() || 0) - (new Date(dateValue(a)).getTime() || 0));
   let prerender;
   if (layout === "category" && activeCategory) {
-    prerender = `${hero(displayTitle, displayDesc, "health-library-category")}<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library" data-link>健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${esc(activeCategory.name)}</span></nav><section class="panel library-major-categories" aria-labelledby="categoryNavTitle"><h2 id="categoryNavTitle">カテゴリー</h2>${categoryCards(categoryItems, activeCategory.slug)}</section><section class="library-section"><div class="section-heading-row"><h2>${esc(activeCategory.name)}の記事</h2><span class="library-result-count">${sortedArticles.length}件の記事</span></div><div class="library-list">${sortedArticles.map(articleCard).join("")}</div></section>`;
+    prerender = `${hero(displayTitle, displayDesc, "health-library-category")}<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library/" data-link>健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${esc(activeCategory.name)}</span></nav><section class="panel library-major-categories" aria-labelledby="categoryNavTitle"><h2 id="categoryNavTitle">カテゴリー</h2>${categoryCards(categoryItems, activeCategory.slug)}</section><section class="library-section"><div class="section-heading-row"><h2>${esc(activeCategory.name)}の記事</h2><span class="library-result-count">${sortedArticles.length}件の記事</span></div><div class="library-list">${sortedArticles.map(articleCard).join("")}</div></section>`;
   } else {
     const shown = sortedArticles.slice(0, INITIAL_LIMIT);
     const moreButton = sortedArticles.length > INITIAL_LIMIT ? `<button class="secondary-button" type="button" id="loadMoreArticles">さらに記事を表示</button>` : "";
@@ -152,7 +152,7 @@ function writeRobots(dist) {
 function generateSanityMediaAssets({ dist, articles }) {
   const published = Array.isArray(articles) ? articles : [];
   const cats = buildCategories(published);
-  const libraryUrl = `${SITE_URL}/health-library`;
+  const libraryUrl = `${SITE_URL}/health-library/`;
   const baseHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   fs.mkdirSync(path.join(dist, "health-library"), { recursive: true });
   fs.writeFileSync(path.join(dist, "health-library", "index.html"), htmlShell({
@@ -185,7 +185,9 @@ function generateSanityMediaAssets({ dist, articles }) {
   const linkedByCategory = new Set(cats.flatMap((cat) => cat.articles.map((article) => article.slug)));
   const isolated = published.filter((article) => !linkedByCategory.has(article.slug));
   isolated.forEach((article) => console.warn(`[sanity] Isolated article warning: ${article.slug} - ${article.title}`));
-  writeSitemap(dist, [...readSitemap(dist), { loc: libraryUrl }, ...cats.map((cat) => ({ loc: categoryUrl(cat.name), lastmod: cat.articles.map(latestDate).filter(Boolean).sort().pop() })), ...published.map((article) => ({ loc: articleUrl(article), lastmod: latestDate(article) }))]);
+  // Normalize the library root before deduplication, preserving existing lastmod.
+  const existingUrls = readSitemap(dist).map((entry) => entry.loc === `${SITE_URL}/health-library` ? { ...entry, loc: libraryUrl } : entry);
+  writeSitemap(dist, [...existingUrls, { loc: libraryUrl }, ...cats.map((cat) => ({ loc: categoryUrl(cat.name), lastmod: cat.articles.map(latestDate).filter(Boolean).sort().pop() })), ...published.filter((article) => !article.seo?.noIndex).map((article) => ({ loc: articleUrl(article), lastmod: latestDate(article) }))]);
   writeRobots(dist);
   return { categoryCount: cats.length, isolatedArticleCount: isolated.length };
 }

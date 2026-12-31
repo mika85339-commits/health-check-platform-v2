@@ -299,7 +299,7 @@ assert(styles.includes("min-height: 44px;"), "Category controls must retain a co
 
 const indexMenu = indexHtml.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)?.[0] || "";
 assert(indexMenu.includes('href="/#body-selector" data-nav-section="check">セルフチェック</a>'));
-assert(indexMenu.includes('href="/health-library" data-link data-nav-section="articles">健康記事</a>'));
+assert(indexMenu.includes('href="/health-library/" data-link data-nav-section="articles">健康記事</a>'));
 assert(indexMenu.includes('href="/faq#faq-records" data-nav-section="records">記録・比較について</a>'));
 assert(indexMenu.includes('href="/home-screen/" data-nav-section="home-screen">ホーム画面に追加</a>'));
 assert(!indexMenu.includes("症状をチェック") && !indexMenu.includes("健康記事を読む"), "The header menu must use the current concise labels.");

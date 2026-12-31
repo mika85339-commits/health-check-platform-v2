@@ -208,6 +208,16 @@ if (!sitemap.includes(`<loc>${SITE_URL}/home-screen/</loc>`)) {
   process.exit(1);
 }
 const libraryIndex = fs.readFileSync(path.join(dist, "health-library", "index.html"), "utf8");
+const libraryUrl = `${SITE_URL}/health-library/`;
+if (!libraryIndex.includes(`rel="canonical" href="${libraryUrl}"`) ||
+    !libraryIndex.includes(`property="og:url" content="${libraryUrl}"`) ||
+    !libraryIndex.includes(`"url":"${libraryUrl}"`) ||
+    !libraryIndex.includes(`"item":"${libraryUrl}"`) ||
+    Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)).filter((match) => match[1] === libraryUrl).length !== 1 ||
+    sitemap.includes(`<loc>${SITE_URL}/health-library</loc>`)) {
+  console.error("Health library canonical, Open Graph, structured data and unique sitemap URL must use the same trailing-slash URL.");
+  process.exit(1);
+}
 if (!libraryIndex.includes('data-prerendered="health-library-list"')) {
   console.error("Health library initial HTML is missing its crawlable article list.");
   process.exit(1);
