@@ -168,19 +168,19 @@ assert(
 );
 
 const expectedMarkers = {
-  neckFront: [[50, 16.4]],
-  shoulderFront: [[36.5, 21.4], [63.5, 21.4]],
-  elbowFront: [[31.5, 33], [68.5, 33]],
-  wristFront: [[28.5, 42], [71.5, 42]],
-  hipFront: [[42.5, 47.7], [57.5, 47.7]],
-  kneeFront: [[42.5, 65.7], [57.5, 65.7]],
-  neckBack: [[50, 13.5]],
-  shoulderBack: [[34, 19.7], [66, 19.7]],
-  backBack: [[50, 30.5]],
-  lowbackBack: [[50, 37.6]],
-  buttockBack: [[43.5, 46.2], [56.5, 46.2]],
-  lowerlegBack: [[42, 77], [58, 77]],
-  soleBack: [[41.5, 93], [58.5, 93]]
+  neckFront: [[50, 15.5]],
+  shoulderFront: [[33.5, 21], [66.5, 21]],
+  elbowFront: [[29.5, 33.3], [70.5, 33.3]],
+  wristFront: [[23.7, 45.8], [76.3, 45.8]],
+  hipFront: [[40.8, 44.4], [59.2, 44.4]],
+  kneeFront: [[39.4, 66.2], [60.6, 66.2]],
+  neckBack: [[50, 14.5]],
+  shoulderBack: [[33.5, 21], [66.5, 21]],
+  backBack: [[50, 27.3]],
+  lowbackBack: [[50, 37]],
+  buttockBack: [[42.4, 47.1], [57.6, 47.1]],
+  lowerlegBack: [[38.7, 74.6], [61.3, 74.6]],
+  soleBack: [[37.4, 92.2], [62.6, 92.2]]
 };
 const markerFor = (partId, view) => api.homeSelectorParts.find((part) => part.partId === partId).views[view].markers;
 assert.strictEqual(JSON.stringify(markerFor("neck", "front")), JSON.stringify(expectedMarkers.neckFront));
@@ -197,13 +197,30 @@ assert.strictEqual(JSON.stringify(markerFor("buttock", "back")), JSON.stringify(
 assert.strictEqual(JSON.stringify(markerFor("lowerleg", "back")), JSON.stringify(expectedMarkers.lowerlegBack));
 assert.strictEqual(JSON.stringify(markerFor("sole", "back")), JSON.stringify(expectedMarkers.soleBack));
 assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "back").views.back.labelY, 28.8, "The rear back label must remain separated from the neck label.");
-assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "buttock").views.back.labelY, 50.5, "The rear buttock label must remain separated from the back label.");
-assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "sole").views.back.labelY, 93.2, "The rear sole label must remain inside the mobile canvas.");
+assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "buttock").views.back.labelY, 42, "The rear buttock label must remain separated from the back label.");
+assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "sole").views.back.labelY, 92, "The rear sole label must remain inside the mobile canvas.");
 assert(styles.includes('.home-body-selector-label[data-home-part-choice="lowerleg"]'), "The long lower-leg label must wrap within the mobile canvas.");
-assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "neck").views.front.line[0], 74.5, "Right-side guides must begin at the label edge.");
-assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "shoulder").views.front.line[0], 25.5, "Left-side guides must begin at the label edge.");
-assert.strictEqual(JSON.stringify(api.homeSelectorParts.find((part) => part.partId === "wrist").views.front.line), JSON.stringify([26, 37.5, 28.5, 42]), "The wrist guide must remain visibly connected to its marker.");
+assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "neck").views.front.line[0], 86, "Right-side guides must begin at the label edge.");
+assert.strictEqual(api.homeSelectorParts.find((part) => part.partId === "shoulder").views.front.line[0], 14, "Left-side guides must begin at the label edge.");
+assert.strictEqual(JSON.stringify(api.homeSelectorParts.find((part) => part.partId === "wrist").views.front.line), JSON.stringify([14, 40, 23.7, 45.8]), "The wrist guide must remain visibly connected to its marker.");
 
+for (const view of ["front", "back"]) {
+  const panel = selectorHtml.split('data-home-body-view-panel="' + view + '"')[1].split("data-home-body-view-panel=")[0];
+  const image = panel.match(/<img [^>]+>/)[0];
+  assert(image.includes(' src="/lab/map-' + view + '.webp"') && image.includes('loading="eager"'),
+    "Neither illustration should wait for its button to be tapped.");
+  for (const part of api.homeSelectorParts) {
+    const position = part.views[view];
+    if (!position) continue;
+    const fragment = panel.split('data-home-selector-part="' + part.partId + '"')[1].split("</div>")[0];
+    for (const [x,y] of position.markers) {
+      assert(fragment.includes("--home-marker-x:" + x + "%;--home-marker-y:" + y + "%"), part.partId + " must use its illustrated coordinates");
+    }
+    const [a,b,c,d] = position.line;
+    assert(fragment.includes("H " + a + " L " + c + " " + d) && b === position.labelY);
+    assert(position.markers.some(([x,y]) => c === x && d === y), "A guide must end at a selectable marker");
+  }
+}
 const frontHtml = selectorHtml.split('data-home-body-view-panel="front"')[1].split('data-home-body-view-panel="back"')[0];
 const backHtml = selectorHtml.split('data-home-body-view-panel="back"')[1];
 assert(!frontHtml.includes("part=lowback"), "The front view must not expose the lower-back marker.");

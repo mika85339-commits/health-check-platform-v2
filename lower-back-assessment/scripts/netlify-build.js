@@ -116,6 +116,13 @@ function injectBuildConfiguration(directory) {
     if (entry.name.endsWith(".html") && content.includes('class="site-header"') &&
         !file.startsWith(path.join(dist, "admin") + path.sep)) {
       // Apply the same public navigation and reading styles to static and SPA routes.
+      if (file === path.join(dist, "index.html")) {
+        const maps = ["front", "back"].map(view =>
+          '<link rel="preload" as="image" type="image/webp" href="/lab/map-' + view +
+          '.webp" fetchpriority="' + (view === "front" ? "high" : "auto") + '">'
+        ).join("");
+        content = content.replace("</head>", maps + "</head>");
+      }
       const extras = '<link rel="stylesheet" href="/lab/site.css"><script src="/lab/site.js" defer></script>';
       content = content.replace("</head>", extras + "</head>");
       content = content.replace(/(<nav class="site-nav"[^>]*>)([\s\S]*?)(<\/nav>)/, (all, start, items, end) =>

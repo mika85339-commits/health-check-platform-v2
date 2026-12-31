@@ -47,101 +47,28 @@
     ["鍼灸", "鍼灸", "t15"],
     ["セルフチェック", "セルフチェック", "t16"]
   ];
+  // Percentages on the two matching 884 x 1326 ink illustration frames.
+  // Derive a leader and both tap targets from a single landmark per area.
+  function placement(side, labelY, x, y) {
+    const mirror = Number((100 - x).toFixed(1));
+    const markers = x === 50 ? [[x, y]] : [[x, y], [mirror, y]];
+    const line = side === "left" ? [14, labelY, x, y] : [86, labelY, mirror, y];
+    return { side, labelY, markers, line };
+  }
   const homeSelectorParts = [
-    {
-      partId: "neck",
-      label: "首",
-      views: {
-        front: { side: "right", labelY: 12.3, line: [74.5, 12.3, 50, 16.4], markers: [[50, 16.4]] },
-        back: { side: "right", labelY: 11, line: [74.5, 11, 50, 13.5], markers: [[50, 13.5]] }
-      }
-    },
-    {
-      partId: "shoulder",
-      label: "肩",
-      views: {
-        front: { side: "left", labelY: 17.2, line: [25.5, 17.2, 36.5, 21.4], markers: [[36.5, 21.4], [63.5, 21.4]] },
-        back: { side: "left", labelY: 17, line: [25.5, 17, 34, 19.7], markers: [[34, 19.7], [66, 19.7]] }
-      }
-    },
-    {
-      partId: "elbow",
-      label: "肘",
-      views: {
-        front: { side: "right", labelY: 28.7, line: [74.5, 28.7, 68.5, 33], markers: [[31.5, 33], [68.5, 33]] }
-      }
-    },
-    {
-      partId: "wrist",
-      label: "手首",
-      views: {
-        front: { side: "left", labelY: 37.5, line: [26, 37.5, 28.5, 42], markers: [[28.5, 42], [71.5, 42]] }
-      }
-    },
-    {
-      partId: "back",
-      label: "背中",
-      views: {
-        back: { side: "right", labelY: 28.8, line: [74.5, 28.8, 50, 30.5], markers: [[50, 30.5]] }
-      }
-    },
-    {
-      partId: "lowback",
-      label: "腰",
-      views: {
-        back: { side: "left", labelY: 39.5, line: [25.5, 39.5, 50, 37.6], markers: [[50, 37.6]] }
-      }
-    },
-    {
-      partId: "hip",
-      label: "股関節",
-      views: {
-        front: { side: "right", labelY: 47.7, line: [74.5, 47.7, 57.5, 47.7], markers: [[42.5, 47.7], [57.5, 47.7]] }
-      }
-    },
-    {
-      partId: "buttock",
-      label: "お尻",
-      views: {
-        back: { side: "right", labelY: 50.5, line: [74.5, 50.5, 56.5, 46.2], markers: [[43.5, 46.2], [56.5, 46.2]] }
-      }
-    },
-    {
-      partId: "thigh",
-      label: "太もも",
-      views: {
-        front: { side: "left", labelY: 56.5, line: [25.5, 56.5, 43, 56.5], markers: [[43, 56.5], [57, 56.5]] }
-      }
-    },
-    {
-      partId: "knee",
-      label: "膝",
-      views: {
-        front: { side: "right", labelY: 65.7, line: [74.5, 65.7, 57.5, 65.7], markers: [[42.5, 65.7], [57.5, 65.7]] }
-      }
-    },
-    {
-      partId: "lowerleg",
-      label: "すね・ふくらはぎ",
-      views: {
-        front: { side: "left", labelY: 76.5, line: [25.5, 76.5, 42, 77], markers: [[42, 77], [58, 77]] },
-        back: { side: "left", labelY: 77, line: [25.5, 77, 42, 77], markers: [[42, 77], [58, 77]] }
-      }
-    },
-    {
-      partId: "ankle",
-      label: "足首",
-      views: {
-        front: { side: "right", labelY: 86.6, line: [74.5, 86.6, 58, 86.6], markers: [[42, 86.6], [58, 86.6]] }
-      }
-    },
-    {
-      partId: "sole",
-      label: "足裏",
-      views: {
-        back: { side: "right", labelY: 93.2, line: [74.5, 93.2, 58.5, 93], markers: [[41.5, 93], [58.5, 93]] }
-      }
-    }
+    { partId: "neck", label: "首", views: { front: placement("right", 13, 50, 15.5), back: placement("right", 13, 50, 14.5) } },
+    { partId: "shoulder", label: "肩", views: { front: placement("left", 17, 33.5, 21), back: placement("left", 17, 33.5, 21) } },
+    { partId: "elbow", label: "肘", views: { front: placement("right", 29.2, 29.5, 33.3) } },
+    { partId: "wrist", label: "手首", views: { front: placement("left", 40, 23.7, 45.8) } },
+    { partId: "back", label: "背中", views: { back: placement("right", 28.8, 50, 27.3) } },
+    { partId: "lowback", label: "腰", views: { back: placement("left", 38, 50, 37) } },
+    { partId: "hip", label: "股関節", views: { front: placement("right", 41.8, 40.8, 44.4) } },
+    { partId: "buttock", label: "お尻", views: { back: placement("right", 42, 42.4, 47.1) } },
+    { partId: "thigh", label: "太もも", views: { front: placement("left", 61, 40.6, 58.5) } },
+    { partId: "knee", label: "膝", views: { front: placement("right", 66.4, 39.4, 66.2) } },
+    { partId: "lowerleg", label: "すね・ふくらはぎ", views: { front: placement("left", 76, 37.9, 74.7), back: placement("left", 76, 38.7, 74.6) } },
+    { partId: "ankle", label: "足首", views: { front: placement("right", 87, 36.6, 87) } },
+    { partId: "sole", label: "足裏", views: { back: placement("right", 92, 37.4, 92.2) } }
   ];
   const homeDetailedParts = [
     ["neck", "首"],
@@ -171,32 +98,22 @@
     return `/body-check/?part=${encodeURIComponent(partId)}&from=home-body-selector`;
   }
 
-  // Reference points are percentages of the muscular illustration (2:3).
-  // Keep marker hit targets and the end of each leader on the same point.
-  const landmarks = {
-    front: { neck:[50,15.5], shoulder:[34,20], elbow:[27.6,33.6], wrist:[23,45.8], hip:[42,43.6], thigh:[41,55], knee:[40.4,65.8], lowerleg:[39.4,75.5], ankle:[39,87.3] },
-    back: { neck:[50,13], shoulder:[34.5,19.6], back:[50,27.8], lowback:[50,38.4], buttock:[42.2,46.4], lowerleg:[40,74], sole:[40,93] }
-  };
   function homeSelectorImage(view, initialView) {
-    const alt = view === "front" ? "正面の筋肉図。緑の点や部位名から選べます" : "背面の筋肉図。背中や腰はこちらから選べます";
+    const alt = view === "front" ? "体の正面図。緑の点や部位名から選べます" : "体の背面図。背中や腰はこちらから選べます";
     const source = "/lab/map-" + view + ".webp";
-    return `<img class="home-body-selector-image" data-home-body-image="${view}" alt="${alt}" width="1024" height="1536" decoding="async" ${view === initialView ? `src="${source}" fetchpriority="high"` : `data-src="${source}" loading="lazy"`} />`;
+    return `<img class="home-body-selector-image" data-home-body-image="${view}" alt="${alt}" width="884" height="1326" src="${source}" decoding="async" loading="eager" fetchpriority="${view === initialView ? "high" : "auto"}" />`;
   }
 
   function homeSelectorHotspots(view) {
     return homeSelectorParts.filter(part => part.views[view]).map(part => {
       const position = part.views[view], left = position.side === "left";
-      const [x, y] = landmarks[view][part.partId];
-      const end = left ? x : 100-x;
-      const points = [end]; 
-      if (position.markers.length > 1) points.push(100-end);
+      const [inner, labelY, end, y] = position.line;
+      const points = left ? position.markers : position.markers.slice().reverse();
       const href = homeDiagnosisHref(part.partId);
-      const markers = points.map((x,i) => `<a class="home-body-selector-marker-hit" href="${href}" style="--home-marker-x:${x}%;--home-marker-y:${y}%;" tabindex="-1" aria-hidden="true"><span class="home-body-selector-marker"></span></a>`).join("");
+      const markers = points.map(([x]) => `<a class="home-body-selector-marker-hit" href="${href}" style="--home-marker-x:${x}%;--home-marker-y:${y}%;" tabindex="-1" aria-hidden="true"><span class="home-body-selector-marker"></span></a>`).join("");
       const labelText = part.partId === "lowerleg"
         ? '<span class="home-body-selector-label-text"><span>すね・</span><span>ふくらはぎ</span></span>'
         : `<span class="home-body-selector-label-text">${escapeHtml(part.label)}</span>`;
-      const labelY = view==="front" && part.partId==="wrist" ? 40 : position.labelY;
-      const inner = left ? 13.5 : 86.5;
       return `<div class="home-body-selector-part home-body-selector-part-${position.side}" data-home-selector-part="${part.partId}">
         <a class="home-body-selector-label" href="${href}" data-home-part-choice="${part.partId}" style="--home-label-y:${labelY}%;" aria-label="${escapeHtml(part.label)}のセルフチェックを始める">${labelText}</a>
         <svg class="home-body-selector-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M ${left?-1:101} ${labelY} H ${inner} L ${end} ${y}" vector-effect="non-scaling-stroke"/></svg>${markers}</div>`;
@@ -221,44 +138,120 @@
         <div data-home-body-view-panel="list" class="lab-region-list" hidden>${regions}</div>
         ${viewPanel("front")}${viewPanel("back")}
       </div>
-      <p class="lab-map-help"><span aria-hidden="true"></span>部位をタップしてチェック開始</p>
+      <div class="lab-map-tools">
+        <p class="lab-map-help"><span aria-hidden="true"></span>部位をタップしてチェック開始</p>
+        <button type="button" data-enlarge-map aria-haspopup="dialog" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 7v6M7 10h6m2.5 5.5 6 6"/></svg>人体図を拡大</button>
+      </div>
+      <span role="status" class="lab-map-status"></span>
     </section>`;
   }
 
-  function loadHomeSelectorImage(image) {
-    if (!image || image.getAttribute("src")) return;
-    if (image.dataset.srcset) image.setAttribute("srcset", image.dataset.srcset);
-    if (image.dataset.src) image.setAttribute("src", image.dataset.src);
-    image.hidden = false;
-  }
-
   function showHomeBodyView(selector, view) {
-    const target = selector.querySelector(`[data-home-body-view-panel="${view}"]`);
+    const target = selector.querySelector('[data-home-body-view-panel="' + view + '"]');
     if (!target) return;
-    selector.dataset.view = view;
-    loadHomeSelectorImage(target.querySelector("[data-home-body-image]"));
-    selector.querySelectorAll("[data-home-body-view-panel]").forEach((panel) => {
-      panel.hidden = panel !== target;
-    });
-    selector.querySelectorAll("[data-home-body-view-button]").forEach((button) => {
+    const image = target.querySelector("[data-home-body-image]");
+    const status = selector.querySelector(".lab-map-status");
+    selector.dataset.requestedView = view;
+    selector.querySelectorAll("[data-home-body-view-button]").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.homeBodyViewButton === view));
     });
+    // On a cold connection keep the previous view intact until the requested one is ready.
+    if (image && !image.complete) {
+      status.textContent = (view === "back" ? "背面" : "正面") + "を読み込み中…";
+      return;
+    }
+    if (image && !image.naturalWidth) {
+      showHomeBodyView(selector, "list");
+      status.textContent = "画像を表示できません。部位一覧から選べます。";
+      return;
+    }
+    status.textContent = "";
+    selector.dataset.view = view;
+    selector.querySelectorAll("[data-home-body-view-panel]").forEach(panel => {
+      panel.hidden = panel !== target;
+    });
+  }
+
+  function enableMapDetail(selector) {
+    const open = selector.querySelector("[data-enlarge-map]");
+    const dialog = document.createElement("dialog");
+    if (typeof dialog.showModal !== "function") return;
+    open.hidden = false;
+    dialog.className = "lab-map-detail";
+    dialog.setAttribute("aria-label", "人体図を拡大");
+    dialog.innerHTML = `<header>
+      <button type="button" data-side="front">正面</button>
+      <button type="button" data-side="back">背面</button>
+      <button type="button" data-zoom aria-pressed="false">2倍</button>
+      <button type="button" data-close autofocus>閉じる</button>
+    </header><div class="lab-map-viewport" role="region" aria-label="人体図の表示範囲"><img width="884" height="1326" alt=""></div>`;
+    const viewport = dialog.querySelector(".lab-map-viewport");
+    const large = viewport.querySelector("img");
+    const zoom = dialog.querySelector("[data-zoom]");
+    function select(side) {
+      const source = selector.querySelector('[data-home-body-image="' + side + '"]');
+      if (selector.dataset.view !== side) showHomeBodyView(selector, side);
+      large.src = source.src;
+      large.alt = side === "back" ? "体のイラスト（背面）" : "体のイラスト（正面）";
+      dialog.querySelectorAll("[data-side]").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.side === side));
+      });
+    }
+    function size(twice, x = 0.5, y = 0.5) {
+      zoom.setAttribute("aria-pressed", String(twice));
+      viewport.classList.toggle("is-large", twice);
+      viewport.tabIndex = twice ? 0 : -1;
+      viewport.scrollLeft = twice ? viewport.scrollWidth * x - viewport.clientWidth / 2 : 0;
+      viewport.scrollTop = twice ? viewport.scrollHeight * y - viewport.clientHeight / 2 : 0;
+    }
+    open.onclick = () => {
+      const side = selector.dataset.view;
+      if (side !== "front" && side !== "back") return;
+      selector.append(dialog);
+      dialog.querySelectorAll("[data-side]").forEach(b => {
+        const img = selector.querySelector('[data-home-body-image="' + b.dataset.side + '"]');
+        b.disabled = img.complete && !img.naturalWidth;
+      });
+      select(side);
+      dialog.showModal();
+      size(false);
+    };
+    dialog.querySelectorAll("[data-side]").forEach(b => {
+      b.onclick = () => select(b.dataset.side);
+    });
+    zoom.onclick = () => size(!viewport.classList.contains("is-large"));
+    large.onclick = event => {
+      const box = large.getBoundingClientRect();
+      size(!viewport.classList.contains("is-large"), (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
+    };
+    large.onerror = () => dialog.close();
+    dialog.onclick = event => {
+      if (event.target === dialog || event.target.hasAttribute("data-close")) dialog.close();
+    };
+    dialog.onclose = () => dialog.remove();
   }
 
   function setupHomeBodySelector() {
     const selector = document.querySelector("[data-home-body-selector]");
     if (!selector) return;
-    showHomeBodyView(selector, selector.dataset.initialView || "front");
+    enableMapDetail(selector);
     document.querySelector("[data-lab-list]")?.addEventListener("click", () => {
       showHomeBodyView(selector,"list");
       selector.querySelector('[data-home-body-view-button="list"]').focus({preventScroll:true});
       selector.scrollIntoView({block:"nearest"});
     });
-    selector.querySelectorAll(".home-body-selector-image").forEach(image=>{
-      const fallback=()=>{ if(!image.naturalWidth && !image.closest("[hidden]")) showHomeBodyView(selector,"list"); };
-      image.addEventListener("error",fallback);
-      if(image.getAttribute("src") && image.complete) fallback();
+    selector.querySelectorAll(".home-body-selector-image").forEach(image => {
+      const refresh = () => {
+        if (selector.dataset.requestedView === image.dataset.homeBodyImage) {
+          showHomeBodyView(selector, image.dataset.homeBodyImage);
+        }
+      };
+      image.addEventListener("load", refresh);
+      image.addEventListener("error", refresh);
+      // Pre-decode even the hidden back panel. The load/error handlers also cover Safari.
+      if (typeof image.decode === "function") image.decode().catch(() => {});
     });
+    showHomeBodyView(selector, selector.dataset.initialView || "front");
     selector.querySelectorAll("[data-home-body-view-button]").forEach((button) => {
       button.addEventListener("click", () => showHomeBodyView(selector, button.dataset.homeBodyViewButton));
     });
