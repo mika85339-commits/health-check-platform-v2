@@ -2302,6 +2302,12 @@
     }
 
     function revealRenderedMuscleImage() {
+      const atlasFigure = $("#muscleVisualFigure");
+      if (atlasFigure && window.HealthCheckAtlas && state.latest?.topMuscles) {
+        const selected = $('[data-muscle-candidate][aria-selected="true"]');
+        const row = state.latest.topMuscles[Number(selected?.dataset.muscleCandidate || 0)];
+        window.HealthCheckAtlas.mount(atlasFigure, state.latest.regionId, row?.muscleId);
+      }
       const image = $("#muscleVisualFigure .result-muscle-image");
       if (!image) return;
       const visual = image.closest(".result-muscle-visual");

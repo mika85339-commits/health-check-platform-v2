@@ -1,0 +1,17 @@
+#muscleVisualFigure { grid-template-columns: minmax(0,1fr); }
+#muscleVisualFigure .hc-overview-hidden, #muscleVisualFigure .hc-plate[hidden] { display:none; }
+.hc-atlas { width: min(100%,480px); min-width:0; margin:0 auto; color:#154b39; font-size: .92rem; line-height:1.55; }
+.hc-atlas .hc-views { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0 auto 8px; }
+.hc-atlas button.hc-view-btn {
+  appearance:none; width:auto; min-height:44px; padding:6px 12px; margin:0;
+  border:1px solid #a0bfb0; border-radius:22px; background:#fff; color:#174c3b;
+  font-size:.875rem; font-weight:600; line-height:1.4; box-shadow:none; cursor:pointer;
+}
+.hc-atlas button.hc-view-btn[aria-pressed="true"] { color:#fff; background:#166447; border-color:#166447; }
+.hc-atlas button.hc-view-btn:focus-visible { outline:3px solid #216cbd; outline-offset:2px; }
+.hc-atlas .hc-plate { border:1px solid #d2e4d7; border-radius:12px; overflow:hidden; background:#faf8f4; }
+.hc-atlas .hc-view-name { text-align:center; padding:11px 4px; letter-spacing:.025em; font-size:1rem; font-weight:700; }
+.hc-atlas .hc-frame { width:100%; aspect-ratio:750/840; overflow:hidden; }
+#muscleVisualFigure .hc-frame img { display:block; width:100%; height:100%; max-height:none; object-fit:cover; }
+.hc-atlas p.hc-note { background:#fff; color:#425f55; margin:0; padding:10px 14px; font-size:.81rem; line-height:1.65; }
+.hc-atlas .hc-status:empty { display:none; }
