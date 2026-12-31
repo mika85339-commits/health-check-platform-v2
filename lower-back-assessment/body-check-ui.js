@@ -1134,6 +1134,7 @@
       return `<header class="diagnosis-context">
         <p>Health Check Lab</p>
         <h1>${esc(title)}</h1>
+        ${step !== "result" ? '<a class="lab-switch" href="/#body-selector">部位を変更</a>' : ""}
         <span>${esc(step === "result" ? "回答をもとに結果を整理しました。" : lead)}</span>
       </header>`;
     }
@@ -4118,6 +4119,7 @@
         }
         state.latest = null;
         render();
+        $(".diagnosis-option").find(item => item.dataset.choice === id && item.dataset.name === name)?.focus({preventScroll:true});
       }));
       $("#bodyBackBtn")?.addEventListener("click", goBack);
       $("#bodyNextBtn")?.addEventListener("click", goNext);

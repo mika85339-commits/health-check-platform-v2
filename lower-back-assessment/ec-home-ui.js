@@ -171,33 +171,58 @@
     return `/body-check/?part=${encodeURIComponent(partId)}&from=home-body-selector`;
   }
 
+  // Reference points are percentages of the muscular illustration (2:3).
+  // Keep marker hit targets and the end of each leader on the same point.
+  const landmarks = {
+    front: { neck:[50,15.5], shoulder:[34,20], elbow:[27.6,33.6], wrist:[23,45.8], hip:[42,43.6], thigh:[41,55], knee:[40.4,65.8], lowerleg:[39.4,75.5], ankle:[39,87.3] },
+    back: { neck:[50,13], shoulder:[34.5,19.6], back:[50,27.8], lowback:[50,38.4], buttock:[42.2,46.4], lowerleg:[40,74], sole:[40,93] }
+  };
   function homeSelectorImage(view, initialView) {
-    const alt = view === "front"
-      ? "首、肩、肘、手首、股関節、太もも、膝、すね・ふくらはぎ、足首を選べる正面の人体図"
-      : "首、肩、背中、腰、お尻、すね・ふくらはぎ、足裏を選べる背面の人体図";
-    const source480 = `/assets/body-guide/body-selector-${view}-480.webp`;
-    const source768 = `/assets/body-guide/body-selector-${view}-768.webp`;
-    const visible = view === initialView;
-    return `<img class="home-body-selector-image" data-home-body-image="${view}" alt="${alt}" width="768" height="1152" decoding="async" sizes="(max-width: 620px) calc(100vw - 64px), (max-width: 900px) 340px, 390px" ${visible ? `src="${source480}" srcset="${source480} 480w, ${source768} 768w" fetchpriority="high"` : `data-src="${source480}" data-srcset="${source480} 480w, ${source768} 768w" loading="lazy"`} />`;
+    const alt = view === "front" ? "正面の筋肉図。緑の点や部位名から選べます" : "背面の筋肉図。背中や腰はこちらから選べます";
+    const source = "/lab/map-" + view + ".webp";
+    return `<img class="home-body-selector-image" data-home-body-image="${view}" alt="${alt}" width="1024" height="1536" decoding="async" ${view === initialView ? `src="${source}" fetchpriority="high"` : `data-src="${source}" loading="lazy"`} />`;
   }
 
   function homeSelectorHotspots(view) {
-    return homeSelectorParts.filter((part) => part.views[view]).map((part) => {
-      const position = part.views[view];
-      const [startX, startY, endX, endY] = position.line;
+    return homeSelectorParts.filter(part => part.views[view]).map(part => {
+      const position = part.views[view], left = position.side === "left";
+      const [x, y] = landmarks[view][part.partId];
+      const end = left ? x : 100-x;
+      const points = [end]; 
+      if (position.markers.length > 1) points.push(100-end);
       const href = homeDiagnosisHref(part.partId);
-      const markers = position.markers.map(([x, y]) => `<a class="home-body-selector-marker-hit" href="${href}" style="--home-marker-x:${x}%;--home-marker-y:${y}%;" tabindex="-1" aria-hidden="true"><span class="home-body-selector-marker"></span></a>`).join("");
+      const markers = points.map((x,i) => `<a class="home-body-selector-marker-hit" href="${href}" style="--home-marker-x:${x}%;--home-marker-y:${y}%;" tabindex="-1" aria-hidden="true"><span class="home-body-selector-marker"></span></a>`).join("");
       const labelText = part.partId === "lowerleg"
         ? '<span class="home-body-selector-label-text"><span>すね・</span><span>ふくらはぎ</span></span>'
         : `<span class="home-body-selector-label-text">${escapeHtml(part.label)}</span>`;
-      return `<div class="home-body-selector-part home-body-selector-part-${position.side}" data-home-selector-part="${part.partId}"><a class="home-body-selector-label" href="${href}" data-home-part-choice="${part.partId}" style="--home-label-y:${position.labelY}%;" aria-label="${escapeHtml(`${part.label}のセルフチェックを始める`)}">${labelText}</a><svg class="home-body-selector-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M ${startX} ${startY} L ${endX} ${endY}" vector-effect="non-scaling-stroke" /></svg>${markers}</div>`;
+      const labelY = view==="front" && part.partId==="wrist" ? 40 : position.labelY;
+      const inner = left ? 13.5 : 86.5;
+      return `<div class="home-body-selector-part home-body-selector-part-${position.side}" data-home-selector-part="${part.partId}">
+        <a class="home-body-selector-label" href="${href}" data-home-part-choice="${part.partId}" style="--home-label-y:${labelY}%;" aria-label="${escapeHtml(part.label)}のセルフチェックを始める">${labelText}</a>
+        <svg class="home-body-selector-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M ${left?-1:101} ${labelY} H ${inner} L ${end} ${y}" vector-effect="non-scaling-stroke"/></svg>${markers}</div>`;
     }).join("");
   }
 
   function renderHomeBodySelector() {
     const initialView = "front";
-    const viewPanel = (view) => `<div class="home-body-selector-view" data-home-body-view-panel="${view}"${view === initialView ? "" : " hidden"}><div class="home-body-selector-figure">${homeSelectorImage(view, initialView)}${homeSelectorHotspots(view)}</div></div>`;
-    return `<section class="home-body-selector" id="body-selector" data-home-body-selector data-initial-view="${initialView}" aria-labelledby="home-body-selector-title"><div class="home-body-selector-toolbar"><div><strong id="home-body-selector-title">人体図から選ぶ</strong><span>部位をタップしてチェック開始</span></div><div class="home-body-selector-switch" role="group" aria-label="人体図の向き"><button type="button" data-home-body-view-button="front" aria-pressed="true">正面</button><button type="button" data-home-body-view-button="back" aria-pressed="false">背面</button></div></div><div class="home-body-selector-canvas">${viewPanel("front")}${viewPanel("back")}</div></section>`;
+    const viewPanel = view => `<div class="home-body-selector-view" data-home-body-view-panel="${view}"${view === initialView ? "" : " hidden"}><div class="home-body-selector-figure">${homeSelectorImage(view, initialView)}${homeSelectorHotspots(view)}</div></div>`;
+    const regions = [["首・上肢",0,4],["体幹・股関節",4,8],["脚・足",8,13]].map(([group,start,end]) =>
+      `<div><strong>${group}</strong><div>${homeDetailedParts.slice(start,end).map(([key,title])=>`<a href="${homeDiagnosisHref(key)}">${title}</a>`).join("")}</div></div>`).join("");
+    return `<section class="home-body-selector" id="body-selector" data-home-body-selector data-initial-view="${initialView}" aria-labelledby="home-body-selector-title">
+      <div class="home-body-selector-toolbar">
+        <strong id="home-body-selector-title">人体図から選ぶ</strong>
+        <div class="home-body-selector-switch" role="group" aria-label="人体図の向きと表示方法">
+          <button type="button" data-home-body-view-button="front" aria-pressed="true">正面</button><button type="button" data-home-body-view-button="back" aria-pressed="false">背面</button>
+          <button type="button" data-home-body-view-button="list" aria-pressed="false"><svg width="17" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg>部位一覧</button>
+        </div>
+      </div>
+      <div class="home-body-selector-canvas">
+        <div class="lab-orbit" aria-hidden="true"><i></i></div>
+        <div data-home-body-view-panel="list" class="lab-region-list" hidden>${regions}</div>
+        ${viewPanel("front")}${viewPanel("back")}
+      </div>
+      <p class="lab-map-help"><span aria-hidden="true"></span>部位をタップしてチェック開始</p>
+    </section>`;
   }
 
   function loadHomeSelectorImage(image) {
@@ -210,6 +235,7 @@
   function showHomeBodyView(selector, view) {
     const target = selector.querySelector(`[data-home-body-view-panel="${view}"]`);
     if (!target) return;
+    selector.dataset.view = view;
     loadHomeSelectorImage(target.querySelector("[data-home-body-image]"));
     selector.querySelectorAll("[data-home-body-view-panel]").forEach((panel) => {
       panel.hidden = panel !== target;
@@ -223,6 +249,16 @@
     const selector = document.querySelector("[data-home-body-selector]");
     if (!selector) return;
     showHomeBodyView(selector, selector.dataset.initialView || "front");
+    document.querySelector("[data-lab-list]")?.addEventListener("click", () => {
+      showHomeBodyView(selector,"list");
+      selector.querySelector('[data-home-body-view-button="list"]').focus({preventScroll:true});
+      selector.scrollIntoView({block:"nearest"});
+    });
+    selector.querySelectorAll(".home-body-selector-image").forEach(image=>{
+      const fallback=()=>{ if(!image.naturalWidth && !image.closest("[hidden]")) showHomeBodyView(selector,"list"); };
+      image.addEventListener("error",fallback);
+      if(image.getAttribute("src") && image.complete) fallback();
+    });
     selector.querySelectorAll("[data-home-body-view-button]").forEach((button) => {
       button.addEventListener("click", () => showHomeBodyView(selector, button.dataset.homeBodyViewButton));
     });
@@ -418,7 +454,37 @@
   }
 
   function homeMarkup() {
-    return `<main class="home-light-shell" aria-label="Health Check Lab"><section class="home-selector-section"><div class="home-selector-inner"><div class="home-selector-intro"><div class="home-selector-intro-copy"><p class="home-selector-kicker">Health Check Labの身体セルフチェック</p><h1>動きから、<span class="home-selector-emphasis">気になる筋肉</span>を<br class="home-selector-title-break" />セルフチェック</h1><p class="home-selector-lead">気になる場所を選び、いくつかの動きに答えると、関係する可能性のある筋肉を人体図で確認できます。</p></div><ol class="home-selector-journey" aria-label="セルフチェックの流れ"><li><span aria-hidden="true">1</span><div><strong>場所を選ぶ</strong><small>人体図をタップ</small></div></li><li><span aria-hidden="true">2</span><div><strong>動きに答える</strong><small>気になる場面を整理</small></div></li><li><span aria-hidden="true">3</span><div><strong>筋肉を確認</strong><small>人体で分かりやすく表示</small></div></li></ol></div>${renderHomeBodySelector()}</div></section><section class="home-articles-section" aria-labelledby="home-articles-title"><div class="home-articles-inner"><div class="home-articles-heading"><div><h2 id="home-articles-title">身体の悩みについて読む</h2><p>腰と首・肩の最新記事を1本ずつ紹介しています。ほかの記事はカテゴリーから選べます。</p></div></div><div id="homeArticleGroups"><p class="home-article-empty" role="status">公開記事を読み込んでいます。</p></div></div></section></main>`;
+    return `<div class="home-light-shell">
+      <section class="home-selector-section"><div class="home-selector-inner">
+        <div class="home-selector-intro">
+          <div class="home-selector-intro-copy">
+            <p class="home-selector-kicker"><svg aria-hidden="true" viewBox="0 0 42 20" width="38" height="20"><path d="M1 11h10l4-8 7 15 5-10 3 3h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg> <span>BODY CHECK</span><span class="lab-sr">Health Check Labの身体セルフチェック</span></p>
+            <h1>動きから、<br class="lab-desk"><span class="home-selector-emphasis">気になる筋肉</span>を<br class="home-selector-title-break" />セルフチェック</h1>
+            <p class="home-selector-lead">気になる場所と動きを選ぶと、<br>関係する筋肉の候補を図で確認できます。</p>
+          </div>
+          <ol class="home-selector-journey" aria-label="セルフチェックの流れ">
+            <li><span aria-hidden="true">1</span><div><strong>場所を選ぶ</strong><small>人体図をタップ</small></div></li>
+            <li><span aria-hidden="true">2</span><div><strong>動きに答える</strong><small>気になる場面を整理</small></div></li>
+            <li><span aria-hidden="true">3</span><div><strong>筋肉を確認</strong><small>人体で分かりやすく表示</small></div></li>
+          </ol>
+          <div class="lab-quick"><h2>部位名から選ぶ</h2><div>${["neck","shoulder","lowback","knee"].map(key=>`<a href="${homeDiagnosisHref(key)}"><span class="lab-part-icon icon-${key}" aria-hidden="true"></span>${homeDetailedParts.find(p=>p[0]===key)[1]}<i></i></a>`).join("")}</div>
+            <button type="button" data-lab-list>全13部位を見る <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        ${renderHomeBodySelector()}
+      </div></section>
+      <section class="lab-shelf" id="muscle-atlas" aria-labelledby="lab-shelf-title"><div class="lab-head">
+        <div><p class="lab-kicker">MUSCLE ATLAS</p><h2 id="lab-shelf-title">筋肉図鑑</h2></div>
+        <button type="button" data-open-atlas="">全45項目を見る <span aria-hidden="true">→</span></button>
+      </div><div class="lab-samples">
+        ${[["01","首","胸鎖乳突筋"],["09","肩","三角筋"],["19","背中","広背筋"],["25","股関節","腸腰筋"],["32","太もも","大腿四頭筋"],["34","ふくらはぎ","腓腹筋・ヒラメ筋"]].map(([id,part,name])=>`
+        <button type="button" data-open-atlas="${id}"><img src="/anatomy-45/im${id}.webp" alt="" loading="lazy" width="750" height="840"><span>${part}</span><strong>${name}</strong></button>`).join("")}
+      </div></section>
+      <section class="home-articles-section" aria-labelledby="home-articles-title"><div class="home-articles-inner">
+        <div class="home-articles-heading lab-head"><div><p class="lab-kicker">JOURNAL</p><h2 id="home-articles-title">身体の悩みについて読む</h2><p class="lab-sr">腰と首・肩の最新記事を1本ずつ紹介しています。</p></div><a href="/health-library/">記事を探す <span aria-hidden="true">→</span></a></div>
+        <div id="homeArticleGroups"><p class="home-article-empty" role="status">公開記事を読み込んでいます。</p></div>
+      </div></section>
+    </div>`;
   }
 
   function normalizeKana(value) {

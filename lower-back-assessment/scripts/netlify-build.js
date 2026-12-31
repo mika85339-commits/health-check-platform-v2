@@ -65,7 +65,7 @@ const files = [
   "supabase-sponsor-phase1.sql"
 ];
 
-const folders = ["anatomy-45", "clinic-profile", "faq", "health-library", "home-screen"];
+const folders = ["lab", "anatomy-45", "clinic-profile", "faq", "health-library", "home-screen"];
 
 function copyFile(name) {
   const from = path.join(root, name);
@@ -113,6 +113,15 @@ function injectBuildConfiguration(directory) {
     }
     if (!entry.isFile() || !textExtensions.has(path.extname(entry.name))) return;
     let content = fs.readFileSync(file, "utf8");
+    if (entry.name.endsWith(".html") && content.includes('class="site-header"') &&
+        !file.startsWith(path.join(dist, "admin") + path.sep)) {
+      // Apply the same public navigation and reading styles to static and SPA routes.
+      const extras = '<link rel="stylesheet" href="/lab/site.css"><script src="/lab/site.js" defer></script>';
+      content = content.replace("</head>", extras + "</head>");
+      content = content.replace(/(<nav class="site-nav"[^>]*>)([\s\S]*?)(<\/nav>)/, (all, start, items, end) =>
+        start + items.replace(/<a [^>]*data-nav-section="articles"/, prefix =>
+          '<button class="lab-nav-atlas" type="button" data-open-atlas="">筋肉図鑑</button>' + prefix) + end);
+    }
     if (content.includes(SITE_URL_TOKEN)) content = injectSiteUrl(content);
     if (content.includes(GA_MEASUREMENT_ID_TOKEN)) content = injectGaMeasurementId(content);
     fs.writeFileSync(file, content, "utf8");
