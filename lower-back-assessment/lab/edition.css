@@ -534,3 +534,16 @@ body #bodyCheckRoot .muscle-clue-list strong{font-size:15px;font-weight:600;colo
  #motionPair .pair-muscle small{font-size:12px}
 }
 
+
+body #bodyCheckRoot .focus-head>div{flex:1 1 330px;min-width:0}
+body #bodyCheckRoot .focus-head .focus-answer{margin:14px 0 0;border-top:1px solid #ffffff35;padding:12px 0 0;font:600 16px/1.65 var(--face);color:white;text-wrap:pretty}
+body #bodyCheckRoot .focus-answer strong{display:block;font-size:clamp(21px,3vw,28px);line-height:1.45;color:white;text-wrap:balance}
+body #bodyCheckRoot .focus-answer span{display:block;font-size:13px;font-weight:600;color:#9af2d3;margin:6px 0 2px}
+@media(max-width:580px){
+ #motionPair .pair-controls label{position:relative;font-size:0;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #88aca6;color:var(--deep)}
+ #motionPair .pair-controls label:before{content:"左を変更";font-size:15px}
+ #motionPair .pair-controls label+label:before{content:"右を変更"}
+ #motionPair .pair-controls label:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 10px}
+ #motionPair .pair-controls select{position:absolute;inset:0;opacity:0;margin:0;height:100%}
+ #motionPair .pair-controls label:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+}

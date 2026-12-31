@@ -2217,11 +2217,14 @@
       const row = pool?.find(entry => entry.muscleId === item.muscleId);
       const evidence = (row?.positiveEvidence || row?.evidence)?.find(entry => entry.motion === id);
       if (evidence?.relation === "stretch") return "伸ばされる方向";
+      if (evidence?.confidence === "REVIEW") return "参考の動き";
       if (evidence?.relation === "secondary") return "補助的な関係";
       if (evidence?.relation === "primary") return "主な働き";
       if (result.regionId === "knee") {
         const axis = KneePrecisionV1?.MOVEMENT_AXIS?.[id];
-        const level = fixed?.evidence?.[item.muscleId]?.vector?.[axis];
+        const detail = fixed?.evidence?.[item.muscleId];
+        if (detail?.confidence === "REVIEW") return "参考の動き";
+        const level = detail?.vector?.[axis];
         if (level === 2) return "主な働き";
         if (level === 1) return "補助的な関係";
       }
@@ -2265,9 +2268,13 @@
       const side = sideOptions.find(([id]) => id === result.answers?.side)?.[1];
       const context = [side, part].filter(Boolean).join("　");
       const compare = comparableRows(result).length >= 2;
+      const lead = !result.hasDanger && result.candidateStatus === "ranked" &&
+        result.answers?.painLocation !== UNCLEAR_LOCATION && result.topMuscles[initialCandidateIndex(result)];
+      const clues = lead ? motionRows(result).filter(([id]) => motionLink(result, lead, id)) : [];
       return `<header class="result-muscle-stage-head focus-head">
         <div><h2 id="resultMuscleStageTitle">${esc(result.regionLabel)}のセルフチェック結果</h2>
-        ${context ? `<p>${esc(context)}</p>` : ""}</div>
+        ${context ? `<p>${esc(context)}</p>` : ""}
+        ${clues.length ? `<div class="focus-answer"><strong>${esc(lead.name)}</strong><span>手がかりになった動き</span>${esc(clues.map(([,text])=>text).join(" ／ "))}</div>` : ""}</div>
         ${compare ? '<button type="button" class="focus-jump" data-show-pair aria-controls="motionPair">筋肉を図で見比べる <span aria-hidden="true">↓</span></button>' : ""}
         <small>回答から動きに関わる筋肉を整理したものです。痛みの原因は特定できません。</small>
       </header>`;
@@ -2291,25 +2298,46 @@
           <small>${esc(view.title)}</small></div>`;
       }).join("");
       const lines = movements.map(([id, label]) => ({label, links: pair.map(({item}) => motionLink(result,item,id))}));
-      const different = lines.find(line => line.links[0] !== line.links[1]);
-      const same = lines.find(line => line.links[0] && line.links[0] === line.links[1]);
-      const message = different
-        ? `「${different.label}」に注目すると、2つの候補の違いが見えます。`
-        : same ? `「${same.label}」は両方に共通する手がかりです。緑色の部分が体のどこにあるか、見比べてみましょう。`
-        : "緑色で示した部分が体のどこにあるか、見比べてみましょう。";
+      // Lead with the motions that distinguish the two choices. An unused motion
+      // stays in the answer summary and is not presented as negative evidence.
+      const active = lines.filter(line => line.links.some(Boolean));
+      const unused = lines.filter(line => !line.links.some(Boolean)).map(line => "「" + line.label + "」");
+      const different = active.find(line => line.links[0] !== line.links[1]);
+      const same = active.find(line => line.links[0] === line.links[1]);
+      const names = pair.map(row => row.item.name);
+      let message = "図の緑色の部分を見比べてみましょう。";
+      if (different) {
+        const {label, links} = different;
+        if (links.includes("参考の動き")) {
+          message = `「${different.label}」について、${names[links.indexOf("参考の動き")]}との関係は参考情報です。`;
+        } else if (links.includes("")) {
+          const i = links[0] ? 0 : 1;
+          message = `「${label}」を手がかりにしたのは、この2つのうち${names[i]}です。`;
+        } else if (links.includes("主な働き") && links.includes("補助的な関係")) {
+          const i = links.indexOf("主な働き");
+          message = `「${label}」では、${names[i]}が主に働き、${names[1-i]}がその動きを助けます。`;
+        } else if (links.includes("伸ばされる方向")) {
+          const i = links.indexOf("伸ばされる方向");
+          message = `「${label}」では、${names[i]}は伸ばされる側、${names[1-i]}は動きに関わる側として示しています。`;
+        } else {
+          message = `「${label}」は両方の手がかりです。表はそれぞれの動きとの関係を示しています。`;
+        }
+      } else if (same) {
+        message = `「${same.label}」は両方に共通する手がかりです。緑色の部分が体のどこにあるか、見比べてみましょう。`;
+      }
       return `<div class="pair-figures">${figures}</div>
-        <div class="pair-lines">${lines.map(({label,links})=>`<div class="pair-line">
+        <div class="pair-lines">${active.map(({label,links})=>`<div class="pair-line">
           <strong>${esc(label)}</strong>
           ${links.map((link,i)=>`<span class="${link ? "has-link" : ""}"><span class="lab-sr">${esc(pair[i].item.name)}　</span>${link || "—"}</span>`).join("")}
         </div>`).join("")}</div>
         <p class="pair-note">${esc(message)}</p>
-        <small>図は代表例で、向きや縮尺は異なる場合があります。${lines.some(line => line.links.includes("")) ? "「—」は今回の判定で手がかりに使わなかった動きです。" : ""}</small>`;
+        <small>図は代表例です。向きや縮尺が異なる場合があります。${unused.length ? esc(unused.join("・") + "は、この2つの比較には使っていません。") : ""}${active.some(line => line.links.includes("")) ? "「—」は今回の判定で手がかりに使わなかった動きです。" : ""}</small>`;
     }
 
     function renderComparison(result) {
       const rows = comparableRows(result);
       if (rows.length < 2) return "";
-      const select = i => `<label>${i ? "右の図" : "左の図"}<select data-pair-side="${i}">${rows.map(({item},index)=>
+      const select = i => `<label>${i ? "右の図" : "左の図"}<select aria-label="${i ? "右の図" : "左の図"}" data-pair-side="${i}">${rows.map(({item},index)=>
         `<option value="${index}"${index === i ? " selected" : ""}>${esc(item.name)}</option>`).join("")}</select></label>`;
       return `<section id="motionPair" tabindex="-1" aria-labelledby="pairTitle">
         <h2 id="pairTitle">動きと筋肉を見比べる</h2>
@@ -2548,7 +2576,12 @@
           isSolePrecisionV1Result(result) || isElbowPrecisionV1Result(result) ||
           isWristPrecisionV1Result(result);
         const candidateButton = (item, index) => `<button type="button" role="tab" class="result-candidate-card ${index === initialIndex ? "active" : ""} ${item.displayGroup !== "Main" ? "is-additional" : ""} ${hasRelatedPresentation && item.displayGroup === "Related" ? "is-related" : ""} is-unranked" data-muscle-candidate="${index}" aria-selected="${index === initialIndex}" aria-controls="muscleVisualFigure muscleVisualDetail" aria-label="${esc(item.name)}を人体で見る"><div><strong>${esc(item.name)}</strong>${hasRelatedPresentation && item.displayGroup === "Related" ? "<small>順位なし・参考</small>" : ""}</div></button>`;
-        const buttons = (predicate) => result.topMuscles.map((item, index) =>
+        const ordered = result.topMuscles.map((item, index) => ({item,index}));
+        if (initialIndex > 0) {
+          // Keep the original indexes for the atlas, saved records and tab clicks.
+          ordered.unshift(ordered.splice(initialIndex, 1)[0]);
+        }
+        const buttons = (predicate) => ordered.map(({item, index}) =>
           predicate(item) ? candidateButton(item, index) : "").join("");
         const main = buttons((item) => item.displayGroup === "Main");
         const additional = buttons((item) => item.displayGroup === "Additional" && !item.folded);

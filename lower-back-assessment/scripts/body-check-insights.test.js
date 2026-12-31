@@ -49,9 +49,12 @@ for (const { id, questions, painLocations } of parts()) {
     if(result.candidateStatus === "ranked"){
       assert.equal(top.length,1,key);
       assert.equal(rows[initial].muscleId,top[0],key);
+      assert(html.includes('<div class="focus-answer"><strong>'+rows[initial].name+'</strong>'),key);
+      assert.equal(html.match(/data-muscle-candidate="(\d+)"/)?.[1], String(initial),key);
       ranked++;
       if(rows[0].muscleId!==top[0])changed++;
     }
+    if(result.candidateStatus!=="ranked") assert(!html.includes('class="focus-answer"'),key);
     if(result.candidateStatus === "tied" && rows.some(r=>r.displayGroup==="Main"&&top.includes(r.muscleId))){
       assert(top.includes(rows[initial].muscleId), key);
       if(!top.includes(rows[0].muscleId))ties++;
@@ -79,6 +82,10 @@ const knee = choose("knee","knee_back",["extend","flex"]);
 assert.equal(knee.topMuscles[app.initialCandidateIndex(knee)].muscleId,"knee_hamstrings");
 const pair = app.renderComparison(knee);
 assert(pair.includes("主な働き") && pair.includes("補助的な関係"));
+assert(pair.includes("ハムストリングスが主に働き、腓腹筋がその動きを助けます"));
+assert(pair.includes("「膝を伸ばす時」は、この2つの比較には使っていません。"));
+assert.equal(app.motionLink(knee,knee.topMuscles.find(m=>m.muscleId==="knee_popliteus"),"flex"),"参考の動き");
+assert.equal(app.renderComparison(choose("knee","knee_back",["flex","extend"])),pair);
 const neck = choose("neck","neck_front",["look_down","look_up"]);
 assert.equal(app.motionLink(neck, neck.topMuscles[0], "look_up"),"伸ばされる方向");
 const shoulder = choose("shoulder","shoulder_front",["front_raise","side_raise"]);
