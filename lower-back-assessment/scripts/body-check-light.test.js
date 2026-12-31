@@ -765,9 +765,9 @@ assert(styles.includes(".clinic-context-actions") && styles.includes("flex-direc
 const discoveryStart = bodyCheckSource.indexOf("function renderBodyDiscovery(result)");
 const explorerBindStart = bodyCheckSource.indexOf("function bindMuscleExplorer()", discoveryStart);
 const discoveryBlock = bodyCheckSource.slice(discoveryStart, explorerBindStart);
-const figurePosition = discoveryBlock.indexOf("renderMuscleFigure(result, 0)");
-const rankingPosition = discoveryBlock.indexOf("renderCandidateRanking(result)");
-const copyPosition = discoveryBlock.indexOf("renderMuscleCopy(result, 0)");
+const figurePosition = discoveryBlock.indexOf("renderMuscleFigure(result, initialIndex)");
+const rankingPosition = discoveryBlock.indexOf("renderCandidateRanking(result, initialIndex)");
+const copyPosition = discoveryBlock.indexOf("renderMuscleCopy(result, initialIndex)");
 assert(figurePosition >= 0 && figurePosition < rankingPosition && rankingPosition < copyPosition, "The responsive reading order must be muscle body, selected-part ranking, then its explanation.");
 
 const ruleBlock = bodyCheckSource.match(/const muscleRules = \[([\s\S]*?)\n  \];/);
