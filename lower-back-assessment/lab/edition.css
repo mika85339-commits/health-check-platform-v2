@@ -984,3 +984,55 @@ body #bodyCheckRoot .review-result:has(.sponsor-banner) + .result-actions{
   body #bodyCheckRoot .review-result:has(.sponsor-banner) + .result-actions{margin-top:6px}
 }
 
+
+/* Reading and navigation in the health library */
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero.page-hero{
+ padding-block:clamp(18px,3vw,32px);
+ background:repeating-radial-gradient(ellipse at 105% 155%,transparent 0 28px,#629e8b20 29px 30px,transparent 31px 40px),linear-gradient(105deg,#f1faf6,#d4eee4)
+}
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero h1{color:#123e36;font-size:clamp(25px,3vw,34px)}
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero p{display:none}
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero h1:before{content:none}
+body #app>.lab-article-find{margin-top:18px;min-height:52px;border-radius:14px}
+body #app>.journal-topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:var(--content);max-width:1080px;margin:14px auto 0;gap:10px}
+body #app>.journal-topics a{display:flex;align-items:center;justify-content:center;padding:6px;min-height:46px;border:1px solid #badbd1;border-radius:12px;background:white;color:#125749;text-decoration:none;font-size:15px;font-weight:650;line-height:1.55}
+body #app>.journal-topics a:is(:hover,:focus-visible){background:#e2f6ec;border-color:#247462}
+body #app>.lab-article-find.is-filtering~.journal-topics,body #app #libraryList>.library-card[hidden]{display:none}
+body #app>.library-section.library-featured-section{margin-top:24px}
+html body #app>.library-featured-section .section-heading-row{margin-bottom:12px}
+body #app .library-featured-section .library-featured-card:has(.library-card-placeholder){
+ grid-template-columns:1fr;border:1px solid #cee4dc;
+ background:radial-gradient(ellipse at 100% 0,#d5f2e6,transparent 56%),white
+}
+body #app .library-featured-section .library-featured-card .library-card-placeholder{display:none}
+body #app .library-featured-section .library-featured-content{max-width: 50rem;background:none}
+body #app .library-featured-content :is(h2,h3){color:#103831;text-wrap:pretty}
+body #app .library-featured-content p{max-width:44em;color:#385752}
+body #app .library-list .library-card:has(.library-card-placeholder){border-top:4px solid #88c7b1}
+body #app .library-list .library-card .library-card-placeholder{display:none}
+body #app article.article-template header.article-head>h1+p{
+ width:100%;box-sizing:border-box;margin:0;padding:1em 1.1em;background:#edf8f3;color:#244b44;line-height:1.9;
+ font-size:var(--copy);border-left:4px solid #489981;border-radius:0 14px 14px 0
+}
+body #app article.article-template .article-toc summary{display:list-item;cursor:pointer;padding-block:12px;font-weight:700;color:#115649}
+body #app article.article-template .article-toc a{display:inline-block;padding:7px 0;line-height:1.7}
+body #app article.article-template .sanity-body h2{background:#edf7f3;border:0;border-left:5px solid #27816b;padding:.65em .8em;line-height:1.6;border-radius:0 12px 12px 0;scroll-margin-top:100px}
+body #app article.article-template .sanity-body p{line-height:1.95;overflow-wrap:anywhere}
+body #app article.article-template .clinic-reservation-cta,body #bodyCheckRoot .journal-booking{
+ display:grid;gap:14px;margin:28px auto 0;padding:clamp(16px,3vw,26px);box-sizing:border-box;
+ width:100%;background:#eef8f3;color:#153f37;border:1px solid #c4e2d5;border-radius:18px;text-align:center
+}
+body #app article.article-template .clinic-line-button,body #bodyCheckRoot .journal-booking a{
+ display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 12px;box-sizing:border-box;
+ line-height:1.55;font-size:16px;font-weight:700;color:white;background:#086448;text-decoration:none;border-radius:12px
+}
+@media(max-width:900px){
+ body #app>.journal-topics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ body #app>.journal-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body #app>.journal-topics a{font-size:14px}
+ body #app .library-list .library-card:has(.library-card-placeholder){grid-template-columns:1fr;border:1px solid #d8e8e1;border-left:4px solid #82bea9;padding:16px}
+ body #app .library-list .library-card-content :is(h2,h3){font-size:17px;line-height:1.6}
+ body #app article.article-template .article-head{gap:12px;margin-bottom:18px;padding-bottom:18px}
+}

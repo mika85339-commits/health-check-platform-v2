@@ -19,6 +19,10 @@
     return pathname.replace(/\/$/, "") || "/";
   }
 
+  function isLibraryArticle() {
+    return /^\/health-library\/(?!(?:category|topic|tag)(?:\/|$))[^/]+\/?$/.test(location.pathname);
+  }
+
   function isArticleDiagnosisDestination(url) {
     return Boolean(articleDiagnosisPart(url));
   }
@@ -330,10 +334,18 @@
       if (href.hostname === "hariplus-nagoya.com") trackJourney("clinic_site_click", linkData);
       if (href.hostname === "hariplus-nagoya.com" && ["/chronic-pain", "/autonomic", "/eyes", "/ears", "/beauty"].includes(href.pathname.replace(/\/$/, ""))) trackJourney("symptom_page_click", linkData);
       if (href.hostname === "line.me" || href.hostname === "lin.ee") {
-        trackMeasurement("line_click", { ...linkData, reservation_type: "line" });
-        trackMeasurement("reservation_click", { ...linkData, reservation_type: "line" });
+        const path = isBodyCheck() ? BODY_CHECK_PATH : location.pathname;
+        const line = {
+          link_url: href.origin + href.pathname, reservation_type: "line",
+          cta_location: link.closest(".journal-booking") ? "result" : isLibraryArticle() ? "article" :
+            path.startsWith("/health-library") ? "library" : "other",
+          page_path: path, page_location: location.origin + path,
+          landing_page: path, page_referrer: "", transport_type: "beacon"
+        };
+        trackMeasurement("line_click", line);
+        trackMeasurement("reservation_click", line);
       }
-      const isArticle = location.pathname.startsWith("/health-library/") && location.pathname !== "/health-library/";
+      const isArticle = isLibraryArticle();
       if (isArticle && href.hostname === "hariplus-nagoya.com") {
         trackMeasurement("article_to_hariplus", { ...linkData, article_slug: decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "") });
       }
@@ -366,7 +378,7 @@
     if (event.target.closest("a[data-link]")) setTimeout(watchBodyCheck, 0);
   });
   document.addEventListener("DOMContentLoaded", () => {
-    if (location.pathname.startsWith("/health-library/") && location.pathname !== "/health-library/") trackJourney("article_view");
+    if (isLibraryArticle()) trackJourney("article_view");
     const params = new URLSearchParams(location.search);
     let source = params.get("utm_source") || "";
     try {

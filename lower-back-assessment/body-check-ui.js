@@ -2782,6 +2782,14 @@
           ${renderRecordExperience(result)}
           ${renderAiHandoff(result)}
         </div>
+        ${result.candidateStatus === "ranked" && !result.hasDanger && !result.dangerSigns?.length &&
+          !["unclear", "safety", "breathing"].includes(result.assessment?.rule) &&
+          result.answers?.spread !== "limb" && !result.answers?.situations?.includes("deep_breath") &&
+          !["chest", "back"].includes(result.regionId) ?
+          `<aside class="journal-booking" aria-label="施術の予約">
+            <strong>ハリプラス鍼灸院（名古屋）</strong>
+            <a href="https://lin.ee/zjL9tPK" referrerpolicy="no-referrer" rel="noreferrer">LINEで空き状況・予約を見る</a>
+          </aside>` : ""}
       </section>`;
     }
 

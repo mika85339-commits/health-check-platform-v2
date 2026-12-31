@@ -248,7 +248,16 @@
     return `<details class="library-archive"><summary>残り${links.length}件をタイトルで見る</summary><ul>${links.join("")}</ul></details>`;
   }
 
+  function symptomLinks(rows) {
+    const choices = [["肩こり・首こりの原因と日常での工夫-鍼灸の可能性","首・肩のこり"],["朝起きると腰が痛い-寝返りと起き上がりを整理する","朝の腰痛"],["膝痛の予防と生活習慣の見直し-原因と鍼灸","階段で膝が痛い"],["横向きで寝ると肩が痛い-夜間の痛みと動きを整理する","寝ると肩が痛い"],["股関節の痛みはどこ-脚の付け根と気になる動きを整理する","脚の付け根"],["tennis-elbow-duration","テニス肘"]];
+    const published = new Set(rows.filter(row => !row.seo?.noIndex).map(row => row.slug));
+    const links = choices.filter(([slug]) => published.has(slug))
+      .map(([slug, label]) => `<a href="/health-library/${encodeURIComponent(slug)}/">${label}</a>`).join("");
+    return links ? `<nav class="journal-topics" aria-label="症状から記事を探す">${links}</nav>` : "";
+  }
+
   return {
+    symptomLinks,
     remainingArticleLinks,
     ARTICLE_BODY_PART_IDS: Object.freeze([...BODY_PART_LABELS.keys()]),
     articleDiagnosisUrl,
