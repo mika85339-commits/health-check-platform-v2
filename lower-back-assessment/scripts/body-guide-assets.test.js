@@ -99,8 +99,11 @@ assert(hubHtml.includes("data-body-view-button=\"back\""));
 assert(hubHtml.includes("body-selector-label-link"));
 assert(hubHtml.includes("body-selector-guide"));
 assert(hubHtml.includes("body-selector-marker"));
-assert(hubHtml.includes("body-selector-front-480.webp"));
-assert(hubHtml.includes("data-src=\"/assets/body-guide/body-selector-back-480.webp\""));
+for (const side of ["front", "back"]) {
+  const tag = hubHtml.match(new RegExp('<img [^>]*data-body-image="' + side + '"[^>]*>'))[0];
+  assert(tag.includes(' src="/lab/map-' + side + '.webp"'));
+  assert(tag.includes('loading="eager"'));
+}
 assert(!hubHtml.includes("body-map-overview.svg"));
 assert(!hubHtml.includes("--selector-width"));
 assert(!hubHtml.includes("--selector-height"));

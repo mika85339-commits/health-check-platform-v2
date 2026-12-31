@@ -35,8 +35,8 @@ const bodySelectorParts = [
     slug: "neck",
     label: "首",
     views: {
-      front: { side: "right", labelY: 14.8, line: [72, 14.8, 50, 14.8], markers: [[50, 14.8]] },
-      back: { side: "right", labelY: 14.6, line: [72, 14.6, 50, 14.6], markers: [[50, 14.6]] }
+      front: { side: "right", labelY: 16, line: [85, 16, 50, 16], markers: [[50, 16]] },
+      back: { side: "right", labelY: 16, line: [85, 16, 50, 16], markers: [[50, 16]] }
     }
   },
   {
@@ -44,8 +44,8 @@ const bodySelectorParts = [
     slug: "shoulder",
     label: "肩",
     views: {
-      front: { side: "left", labelY: 20, line: [28, 20, 35, 20], markers: [[35, 20], [65, 20]] },
-      back: { side: "left", labelY: 19.6, line: [28, 19.6, 35, 19.6], markers: [[35, 19.6], [65, 19.6]] }
+      front: { side: "left", labelY: 21, line: [15, 21, 35, 21], markers: [[35, 21], [65, 21]] },
+      back: { side: "left", labelY: 21, line: [15, 21, 35, 21], markers: [[35, 21], [65, 21]] }
     }
   },
   {
@@ -53,7 +53,7 @@ const bodySelectorParts = [
     slug: "lower-back",
     label: "腰",
     views: {
-      back: { side: "right", labelY: 38.4, line: [72, 38.4, 50, 38.4], markers: [[50, 38.4]] }
+      back: { side: "right", labelY: 38.4, line: [85, 38.4, 50, 38.4], markers: [[50, 38.4]] }
     }
   },
   {
@@ -61,8 +61,8 @@ const bodySelectorParts = [
     slug: "hip",
     label: "股関節",
     views: {
-      front: { side: "left", labelY: 45, line: [28, 45, 42, 45], markers: [[42, 45], [58, 45]] },
-      back: { side: "left", labelY: 46.4, line: [28, 46.4, 42, 46.4], markers: [[42, 46.4], [58, 46.4]] }
+      front: { side: "left", labelY: 45, line: [15, 45, 42, 45], markers: [[42, 45], [58, 45]] },
+      back: { side: "left", labelY: 46.4, line: [15, 46.4, 42, 46.4], markers: [[42, 46.4], [58, 46.4]] }
     }
   },
   {
@@ -70,8 +70,8 @@ const bodySelectorParts = [
     slug: "knee",
     label: "膝",
     views: {
-      front: { side: "right", labelY: 65.8, line: [72, 65.8, 59, 65.8], markers: [[41, 65.8], [59, 65.8]] },
-      back: { side: "right", labelY: 65.4, line: [72, 65.4, 59, 65.4], markers: [[41, 65.4], [59, 65.4]] }
+      front: { side: "right", labelY: 66.2, line: [85, 66.2, 59, 66.2], markers: [[41, 66.2], [59, 66.2]] },
+      back: { side: "right", labelY: 66.2, line: [85, 66.2, 59, 66.2], markers: [[41, 66.2], [59, 66.2]] }
     }
   }
 ];
@@ -177,10 +177,8 @@ function selectorImage(view, initialView) {
   const alt = view === "front"
     ? "首、肩、股関節、膝を選べる正面の人体図"
     : "首、肩、腰、股関節、膝を選べる背面の人体図";
-  const source480 = `/assets/body-guide/body-selector-${view}-480.webp`;
   const fullView = `/lab/map-${view}.webp`;
-  const visible = view === initialView;
-  return `<img class="body-selector-image" data-body-image="${view}" alt="${alt}" width="768" height="1152" decoding="async" sizes="(max-width: 620px) 250px, (max-width: 900px) 290px, 340px" ${visible ? `src="${source480}" srcset="${fullView} 1024w" fetchpriority="high"` : `data-src="${source480}" data-srcset="${fullView} 1024w" loading="lazy"`} />`;
+  return `<img class="body-selector-image" data-body-image="${view}" alt="${alt}" width="884" height="1326" src="${fullView}" decoding="async" loading="eager" fetchpriority="${view === initialView ? "high" : "auto"}" />`;
 }
 
 function selectorHotspots(guides, view, selectedPartId) {
@@ -203,7 +201,7 @@ function bodySelector(guides, selectedPartId = "") {
     return `<a href="${bodyGuidePath(guide.slug)}" data-guide-link${selected ? ` aria-current="page"` : ""}>${htmlEscape(guide.label)}${selected ? "（選択中）" : ""}</a>`;
   }).join("");
   const viewPanel = (view) => `<div class="body-selector-view" data-body-view-panel="${view}"${view === initialView ? "" : " hidden"}><div class="body-selector-figure">${selectorImage(view, initialView)}${selectorHotspots(guides, view, selectedPartId)}</div></div>`;
-  return `<section class="body-selector" data-body-selector data-initial-view="${initialView}" aria-labelledby="body-selector-title"><div class="body-selector-toolbar"><strong id="body-selector-title">人体図から部位を選ぶ</strong><div class="body-selector-switch" role="group" aria-label="人体図の向き"><button type="button" data-body-view-button="front" aria-pressed="${initialView === "front"}">正面</button><button type="button" data-body-view-button="back" aria-pressed="${initialView === "back"}">背面</button></div></div><div class="body-selector-canvas">${viewPanel("front")}${viewPanel("back")}</div><p class="body-selector-help">緑の点か部位名を選ぶと、部位別のガイドが開きます。腰は背面から選べます。</p><nav class="body-selector-fallback" aria-label="テキストで部位を選ぶ"><span>テキストで選ぶ</span><div>${fallbackLinks}</div></nav></section>`;
+  return `<section class="body-selector" data-body-selector data-initial-view="${initialView}" aria-labelledby="body-selector-title"><div class="body-selector-toolbar"><strong id="body-selector-title">人体図から部位を選ぶ</strong><div class="body-selector-switch" role="group" aria-label="人体図の向き"><button type="button" data-body-view-button="front" aria-pressed="${initialView === "front"}">正面</button><button type="button" data-body-view-button="back" aria-pressed="${initialView === "back"}">背面</button></div></div><div class="body-selector-canvas">${viewPanel("front")}${viewPanel("back")}</div><div role="status" class="body-selector-status"></div><p class="body-selector-help">緑の点か部位名を選ぶと、部位別のガイドが開きます。腰は背面から選べます。</p><nav class="body-selector-fallback" aria-label="テキストで部位を選ぶ"><span>テキストで選ぶ</span><div>${fallbackLinks}</div></nav></section>`;
 }
 
 function guideCards(guides, currentSlug = "") {
@@ -262,7 +260,7 @@ function guidePage(guide, guides, articles) {
     ${relatedSection}
     <section class="body-guide-band"><div class="body-guide-inner"><h2>${htmlEscape(guide.label)}のセルフチェック よくある質問</h2><dl class="body-guide-faq">${faqItems}</dl></div></section>
     <section class="body-guide-band"><div class="body-guide-inner"><h2>ほかの部位から探す</h2><div class="body-guide-grid compact-grid">${guideCards(guides, guide.slug)}</div><aside class="body-guide-disclaimer"><strong>医療診断ではありません</strong><p>このセルフチェックは、回答から身体の状態を整理するための参考情報です。強い痛み、しびれ、麻痺、発熱、外傷後の症状、急な悪化がある場合は医療機関へ相談してください。</p></aside></div></section>
-  </main>${siteFooter()}<script src="/analytics.js?v=analytics-1" defer></script><script src="/site-menu.js?v=mobile-nav-1" defer></script><script src="/body-guide.js?v=body-selector-2" defer></script></body></html>`;
+  </main>${siteFooter()}<script src="/analytics.js?v=analytics-1" defer></script><script src="/site-menu.js?v=mobile-nav-1" defer></script><script src="/body-guide.js?v=body-selector-3" defer></script></body></html>`;
 }
 
 function hubPage(guides) {
@@ -273,7 +271,7 @@ function hubPage(guides) {
     { "@context": "https://schema.org", "@type": "CollectionPage", name: "身体から探す", description, url: `${SITE_URL}${pathname}` },
     breadcrumb([{ name: "トップ", path: "/" }, { name: "身体から探す", path: pathname }])
   ];
-  return `<!doctype html><html lang="ja"><head>${pageHead({ title: "身体から探す｜部位別セルフチェック | Health Check Lab", description, pathname, jsonLd: schema, image: imagePath })}</head><body class="home-light" data-body-guide>${siteHeader()}<main><section class="body-guide-hero"><div class="body-guide-inner body-guide-hero-layout"><nav class="body-guide-breadcrumb" aria-label="パンくず"><a href="/">トップ</a><span>›</span><span>身体から探す</span></nav><div class="body-guide-copy"><div class="body-guide-intro"><p class="body-guide-kicker">身体の場所からセルフチェックへ</p><h1>身体のどこが気になりますか？</h1><p>気になる部位を選ぶと、左右や動作から関連する可能性がある筋肉を確認できます。</p></div><div class="body-guide-actions"><a class="body-guide-primary" href="/#body-selector">人体図から選ぶ</a><small>図を操作できない場合も、下のテキストリンクから部位を選べます。</small></div></div>${bodySelector(guides)}</div></section><section class="body-guide-band body-guide-band-light"><div class="body-guide-inner"><h2>部位を選ぶ</h2><p>まずは、いちばん気になる場所から選んでください。</p><div class="body-guide-grid">${guideCards(guides)}</div></div></section><section class="body-guide-band"><div class="body-guide-inner body-guide-two-column"><div><h2>入力は診断結果の前に完了</h2><p>部位、気になる動作、感じ方、左右などを順番に選びます。同じ情報を入口ページで入力し直す必要はありません。</p></div><div><h2>結果を次回と比較</h2><p>結果を端末へ記録すると、同じ部位の前回結果と比較できます。ログインは不要です。</p></div></div></section></main>${siteFooter()}<script src="/analytics.js?v=analytics-1" defer></script><script src="/site-menu.js?v=mobile-nav-1" defer></script><script src="/body-guide.js?v=body-selector-2" defer></script></body></html>`;
+  return `<!doctype html><html lang="ja"><head>${pageHead({ title: "身体から探す｜部位別セルフチェック | Health Check Lab", description, pathname, jsonLd: schema, image: imagePath })}</head><body class="home-light" data-body-guide>${siteHeader()}<main><section class="body-guide-hero"><div class="body-guide-inner body-guide-hero-layout"><nav class="body-guide-breadcrumb" aria-label="パンくず"><a href="/">トップ</a><span>›</span><span>身体から探す</span></nav><div class="body-guide-copy"><div class="body-guide-intro"><p class="body-guide-kicker">身体の場所からセルフチェックへ</p><h1>身体のどこが気になりますか？</h1><p>気になる部位を選ぶと、左右や動作から関連する可能性がある筋肉を確認できます。</p></div><div class="body-guide-actions"><a class="body-guide-primary" href="/#body-selector">人体図から選ぶ</a><small>図を操作できない場合も、下のテキストリンクから部位を選べます。</small></div></div>${bodySelector(guides)}</div></section><section class="body-guide-band body-guide-band-light"><div class="body-guide-inner"><h2>部位を選ぶ</h2><p>まずは、いちばん気になる場所から選んでください。</p><div class="body-guide-grid">${guideCards(guides)}</div></div></section><section class="body-guide-band"><div class="body-guide-inner body-guide-two-column"><div><h2>入力は診断結果の前に完了</h2><p>部位、気になる動作、感じ方、左右などを順番に選びます。同じ情報を入口ページで入力し直す必要はありません。</p></div><div><h2>結果を次回と比較</h2><p>結果を端末へ記録すると、同じ部位の前回結果と比較できます。ログインは不要です。</p></div></div></section></main>${siteFooter()}<script src="/analytics.js?v=analytics-1" defer></script><script src="/site-menu.js?v=mobile-nav-1" defer></script><script src="/body-guide.js?v=body-selector-3" defer></script></body></html>`;
 }
 
 function readSitemap(dist) {

@@ -13,22 +13,24 @@
     window.dataLayer.push({ event: eventName, landing_type: "body-check-entry", ...params });
   }
 
-  function loadSelectorImage(image) {
-    if (!image || image.getAttribute("src")) return;
-    const source = image.dataset.src;
-    const sourceSet = image.dataset.srcset;
-    if (sourceSet) image.setAttribute("srcset", sourceSet);
-    if (source) image.setAttribute("src", source);
-    image.hidden = false;
-  }
-
   function showBodyView(selector, view) {
     const panels = selector.querySelectorAll("[data-body-view-panel]");
     const buttons = selector.querySelectorAll("[data-body-view-button]");
     const target = selector.querySelector(`[data-body-view-panel="${view}"]`);
     if (!target) return;
 
-    loadSelectorImage(target.querySelector("[data-body-image]"));
+    const image = target.querySelector("[data-body-image]");
+    selector.dataset.requestedView = view;
+    const status = selector.querySelector(".body-selector-status");
+    if (image && !image.complete && selector.dataset.currentView) {
+      if (status) status.textContent = (view === "back" ? "背面" : "正面") + "を読み込み中…";
+      return;
+    }
+    if (image && image.complete && !image.naturalWidth) {
+      if (status) status.textContent = "図を表示できません。下の部位名から選べます。";
+      return;
+    }
+    if (status) status.textContent = "";
     panels.forEach((panel) => {
       panel.hidden = panel !== target;
     });
@@ -39,6 +41,16 @@
   }
 
   function setupBodySelector(selector) {
+    selector.querySelectorAll("[data-body-image]").forEach(image => {
+      const refresh = () => {
+        if (selector.dataset.requestedView === image.dataset.bodyImage) {
+          showBodyView(selector, image.dataset.bodyImage);
+        }
+      };
+      image.addEventListener("load", refresh);
+      image.addEventListener("error", refresh);
+      if (typeof image.decode === "function") image.decode().catch(() => {});
+    });
     showBodyView(selector, selector.dataset.initialView || "front");
     selector.querySelectorAll("[data-body-view-button]").forEach((button) => {
       button.addEventListener("click", () => showBodyView(selector, button.dataset.bodyViewButton));
