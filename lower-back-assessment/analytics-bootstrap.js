@@ -1,6 +1,13 @@
 (function () {
   const localHosts = new Set(["localhost", "127.0.0.1", "::1"]);
-  const localPreview = localHosts.has(location.hostname);
+  // Explicit, tab-scoped QA mode. The fragment is never sent to the server.
+  let qa = location.hash === "#hcl-qa";
+  try {
+    if (qa) sessionStorage.setItem("hcl-qa", "1");
+    if (location.hash === "#hcl-qa-off") sessionStorage.removeItem("hcl-qa");
+    qa = qa || sessionStorage.getItem("hcl-qa") === "1";
+  } catch { /* Storage may be blocked. Keep the explicit flag for this page. */ }
+  const localPreview = localHosts.has(location.hostname) || qa || /^\/admin(?:\/|$)/.test(location.pathname);
 
   window.__HCL_LOCAL_PREVIEW__ = localPreview;
   window.__HCL_LOCAL_EVENTS__ = window.__HCL_LOCAL_EVENTS__ || [];

@@ -445,6 +445,22 @@ function normalizeSanityArticles(posts, options = {}) {
   });
 
   const articles = Array.from(bySlug.values()).sort((a, b) => publishedTimestamp(b) - publishedTimestamp(a));
+  // Only apply reviewed display labels to the matching original title and slug.
+  // A later CMS edit or an automated article always takes precedence.
+  const labels = new Map(require("./library-headlines.json").map(([slug, original, label]) => [slug, {original, label}]));
+  const changed = new Map();
+  for (const article of articles) {
+    const entry = labels.get(article.slug);
+    if (!entry || article.title !== entry.original || article.authorship?.method === "ai-automated") continue;
+    article.title = entry.label;
+    article.seo = {...article.seo, title: entry.label, ogTitle: entry.label};
+    changed.set(article.slug, article.title);
+  }
+  for (const article of articles) {
+    for (const link of article.relatedPosts || []) {
+      if (changed.has(link.slug)) link.title = changed.get(link.slug);
+    }
+  }
   return { articles, excluded, duplicateSlugs };
 }
 

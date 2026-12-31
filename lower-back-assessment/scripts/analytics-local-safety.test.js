@@ -18,12 +18,12 @@ function storageStub() {
   };
 }
 
-function runBootstrap(hostname) {
+function runBootstrap(hostname, hash = "", sessionStorage = storageStub()) {
   const scripts = [];
   const window = {};
   const context = {
     window,
-    location: { hostname },
+    location: { hostname, hash }, sessionStorage,
     document: {
       createElement() { return {}; },
       head: { appendChild(script) { scripts.push(script); } }
@@ -196,3 +196,15 @@ assert.strictEqual(articleGtag.filter(args => args[0] === "event" && args[1] ===
 console.log("Local analytics safety, tag switch and diagnosis/article event checks passed.");
 
 module.exports = { analyticsContext, clickLink, dispatchDiagnosisEvent };
+
+clickLink(migratedArticle, "https://lin.ee/zjL9tPK", "LINE");
+for (const name of ["line_click", "reservation_click"]) {
+  const clicks = articleGtag.filter(args => args[0] === "event" && args[1] === name);
+  assert.strictEqual(clicks.length, 1);
+  assert.strictEqual(clicks[0][2].cta_location, "article");
+  assert(!clicks[0][2].page_location.includes("?"));
+}
+const qaTab = storageStub();
+assert.strictEqual(runBootstrap("health-check-platform-v2.netlify.app", "#hcl-qa", qaTab).scripts.length, 0);
+assert.strictEqual(runBootstrap("health-check-platform-v2.netlify.app", "", qaTab).scripts.length, 0);
+assert.strictEqual(runBootstrap("health-check-platform-v2.netlify.app", "#hcl-qa-off", qaTab).scripts.length, 1);
