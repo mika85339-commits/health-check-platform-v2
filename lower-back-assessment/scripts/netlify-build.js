@@ -103,6 +103,20 @@ function copyLocalHealthLibraryPreview() {
   return JSON.parse(fs.readFileSync(from, "utf8")).articles || {};
 }
 
+// Static and app-rendered pages share the same shortcuts, even before hydration.
+function enhancePublicLayout(html) {
+  const book = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+  return html
+    .replace('<div class="site-header-tools">', '<div class="site-header-tools"><button type="button" class="edition-book" data-open-atlas="">' + book + '筋肉図鑑</button>')
+    .replace('data-nav-section="articles">健康記事</a>', 'data-nav-section="articles">健康記事</a><a class="edition-guides" href="/body-guide/">部位別ガイド</a>')
+
+    .replace(/(<nav class="site-nav"[^>]*>)([\s\S]*?)(<\/nav>)/, (_, open, links, close) =>
+      open + links + '<a class="edition-mobile" href="/faq/">よくある質問</a><a class="edition-mobile" href="/clinic-profile/">運営・監修について</a>' + close)
+    .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, '<footer class="site-footer">' +
+      '<div class="edition-brand"><a href="/"><strong>Health Check Lab</strong></a><p>からだの動きと筋肉を、図と記事でわかりやすく。</p></div>' +
+      '<nav class="footer-links" aria-label="サイト案内"><a href="/#body-selector">セルフチェック</a><a href="/body-guide/">部位別ガイド</a><button type="button" data-open-atlas="">筋肉図鑑</button><a href="/health-library/">健康記事</a><a href="/faq/">よくある質問</a><a href="/clinic-profile/">運営・監修について</a><a href="/home-screen/">ホーム画面に追加</a><a href="/faq#faq-records">記録・比較について</a></nav></footer>');
+}
+
 function injectBuildConfiguration(directory) {
   const textExtensions = new Set([".html", ".js", ".json", ".xml", ".txt"]);
   fs.readdirSync(directory, { withFileTypes: true }).forEach((entry) => {
@@ -123,11 +137,12 @@ function injectBuildConfiguration(directory) {
         ).join("");
         content = content.replace("</head>", maps + "</head>");
       }
-      const extras = '<link rel="stylesheet" href="/lab/site.css"><script src="/lab/site.js" defer></script>';
+      const extras = '<link rel="stylesheet" href="/lab/site.css"><link rel="stylesheet" href="/lab/edition.css"><script src="/lab/site.js" defer></script>';
       content = content.replace("</head>", extras + "</head>");
       content = content.replace(/(<nav class="site-nav"[^>]*>)([\s\S]*?)(<\/nav>)/, (all, start, items, end) =>
         start + items.replace(/<a [^>]*data-nav-section="articles"/, prefix =>
           '<button class="lab-nav-atlas" type="button" data-open-atlas="">筋肉図鑑</button>' + prefix) + end);
+      content = enhancePublicLayout(content);
     }
     if (content.includes(SITE_URL_TOKEN)) content = injectSiteUrl(content);
     if (content.includes(GA_MEASUREMENT_ID_TOKEN)) content = injectGaMeasurementId(content);

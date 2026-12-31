@@ -453,7 +453,7 @@
           <div class="home-selector-intro-copy">
             <p class="home-selector-kicker"><svg aria-hidden="true" viewBox="0 0 42 20" width="38" height="20"><path d="M1 11h10l4-8 7 15 5-10 3 3h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg> <span>BODY CHECK</span><span class="lab-sr">Health Check Labの身体セルフチェック</span></p>
             <h1>動きから、<br class="lab-desk"><span class="home-selector-emphasis">気になる筋肉</span>を<br class="home-selector-title-break" />セルフチェック</h1>
-            <p class="home-selector-lead">気になる場所と動きを選ぶと、<br>関係する筋肉の候補を図で確認できます。</p>
+            <p class="home-selector-lead">人体図で部位を選び、動きに答えると、<br>関係する筋肉の候補がわかります。</p>
           </div>
           <ol class="home-selector-journey" aria-label="セルフチェックの流れ">
             <li><span aria-hidden="true">1</span><div><strong>場所を選ぶ</strong><small>人体図をタップ</small></div></li>

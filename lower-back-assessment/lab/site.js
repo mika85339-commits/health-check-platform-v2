@@ -107,9 +107,64 @@
     if(id){savedTop=dialog.querySelector(".lab-browse").scrollTop; detail(id,Number(open.dataset.view)||0);}
     else browse();
   });
+  // Keep reading size within the current tab. Do not store article names or answers.
+  function readerTools(){
+    const article=document.querySelector("main .article-template");
+    const head=article?.querySelector(".article-head");
+    if(!head || head.querySelector(".edition-size"))return;
+    const toggle=document.createElement("button");
+    toggle.className="edition-size";
+    toggle.type="button";
+    function sync(large){
+      article.classList.toggle("edition-large",large);
+      toggle.setAttribute("aria-pressed",String(large));
+      toggle.textContent=large?"標準に戻す":"文字を大きく";
+    }
+    let large=false;
+    try {large=sessionStorage.getItem("hcl-reading-size")==="large";}catch{}
+    sync(large);
+    toggle.onclick=()=>{
+      large=!large;
+      sync(large);
+      try {sessionStorage.setItem("hcl-reading-size",large?"large":"standard");}catch{}
+    };
+    const crumb=head.querySelector(".article-breadcrumb");
+    const row=document.createElement("div");
+    row.className="edition-reading";
+    head.prepend(row);
+    if(crumb)row.append(crumb);
+    row.append(toggle);
+  }
+  // Keep article results near the search field. Full lists still work without JS.
+  function arrangeLibrary(){
+    const categories=document.querySelector("#app > .library-major-categories");
+    const heading=categories?.querySelector("h2");
+    const links=categories?.querySelector(".library-category-grid");
+    if(heading && links && !categories.querySelector("details")){
+      const details=document.createElement("details");
+      const summary=document.createElement("summary");
+      summary.textContent="別のカテゴリーを選ぶ";
+      details.append(summary,links);
+      heading.classList.add("lab-sr");
+      categories.append(details);
+    }
+    const banner=document.querySelector("#app > .library-check-banner-top");
+    const results=document.querySelector("#app > .library-section:has(#libraryList)");
+    if(banner && results && results.nextElementSibling!==banner) results.after(banner);
+  }
+  const guideTitle=document.querySelector(".body-guide-intro h1");
+  if(guideTitle?.textContent.includes("｜")){
+    const [title,sub]=guideTitle.textContent.split("｜");
+    const subtitle=document.createElement("span");
+    subtitle.className="edition-subtitle";
+    subtitle.textContent=sub;
+    guideTitle.replaceChildren(title,subtitle);
+  }
   const root=document.getElementById("app")||document.getElementById("bodyCheckRoot");
   if(root){
     const update=()=>{
+      readerTools();
+      arrangeLibrary();
       const frame=root.querySelector(".hc-frame img");
       const plate=frame?.closest(".hc-plate");
       if(!plate || plate.hidden)return;
