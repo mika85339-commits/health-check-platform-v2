@@ -399,7 +399,7 @@ html body .body-guide-hero .body-guide-breadcrumb,html body :is(.info-page-hero,
 html body :is(.info-breadcrumb,.body-guide-breadcrumb) :is(a,span){color:#d2ebe7}
 html body :is(.info-breadcrumb,.body-guide-breadcrumb) a{text-decoration:underline}
 html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-kicker,html body #mainContent .home-screen-guide-hero .home-screen-guide-copy .home-screen-guide-kicker{color:var(--mint);margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.06em}
-html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-copy{min-width:0;display:block}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-copy{min-width:0}
 html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-actions small,html body #mainContent .home-screen-guide-hero .home-screen-detected-guide{font-size:14px;line-height:1.8;color:#d6e7e5;margin:0}
 html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-primary{color:#073c35;background:var(--mint);min-height:54px;font-size:17px;padding:14px 22px;border:0;border-radius:14px;line-height:1.5}
