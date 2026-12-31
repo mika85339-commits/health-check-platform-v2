@@ -20,7 +20,15 @@ html body .site-header .brand strong{font-size:21px;letter-spacing:-.8px}
 html body .site-header .site-nav :is(a,button.lab-nav-atlas){font-size:14px;min-height:44px;padding:10px 12px;font-weight:700;color:var(--ink);border-radius:12px}
 html body .site-header .site-nav [data-nav-section=home-screen]{margin-left:5px;background:var(--deep);color:white}
 html body .site-header .site-nav [data-nav-section=home-screen]:hover{color:white;background:var(--teal)}
-html body .site-header .site-nav :is(.edition-mobile,.edition-guides),html body .site-header .edition-book{display:none}
+html body .site-header .edition-book{display:none}
+@media(min-width:1100px){
+ html body .site-header #siteNav a.edition-mobile{display:none}
+ html body .site-header #siteNav a[data-nav-section=home-screen]{background:var(--deep);color:white}
+ html body .site-header #siteNav a[data-nav-section=home-screen]:hover{background:var(--teal)}
+}
+@media(min-width:1100px) and (max-width:1210px){
+ html body .site-header #siteNav :is(a,button.lab-nav-atlas){padding-inline:7px;letter-spacing:0}
+}
 html body .site-footer:has(.footer-links){display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:clamp(24px,5vw,60px);background:#0c3038;border:0;padding:clamp(36px,5vw,64px) max(var(--gutter),calc((100% - var(--measure))/2)) max(36px,env(safe-area-inset-bottom));text-align:left;margin:0;max-width:none;width:100%}
 html body .site-footer .edition-brand a{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 html body .site-footer .edition-brand a:before{content:"";display:block;width:35px;height:35px;background:url(mark.svg) center/contain no-repeat}
@@ -73,6 +81,9 @@ html body .site-footer nav.footer-links :is(a,button):hover{color:var(--mint)}
 #app #body-selector .home-body-selector-switch button{flex:1 1 auto;padding:0 12px;min-width:0;border-radius:13px;line-height:1.4;color:#3a515a;font-size:15px}
 #app #body-selector .home-body-selector-switch button[aria-pressed=true]{color:white;background:#006f63;box-shadow:0 2px 6px #0a4c4230}
 #app #body-selector .home-body-selector-canvas{height:min(110cqw,clamp(436px,59svh,550px))}
+#app #body-selector .home-body-selector-label[data-home-part-choice=lowerleg]{padding-inline:2px;justify-content:center;font-size:13px}
+#app #body-selector .home-body-selector-label[data-home-part-choice=lowerleg]:after{display:none}
+#app #body-selector .home-body-selector-label[data-home-part-choice=lowerleg] .home-body-selector-label-text{line-height:1.34;white-space:nowrap;text-align:center;letter-spacing:0}
 #app #body-selector .home-body-selector-label{border:1px solid #bdd9d4;box-shadow:0 3px 8px #1272610d;border-radius:12px}
 #app #body-selector .lab-map-tools{margin-top:0;padding:4px 0 0;border-top:1px solid #144d421a;column-gap:18px}
 #app #body-selector .lab-map-help{margin:0;font-size:13px;color:#3b585b}
@@ -98,7 +109,7 @@ html body .site-footer nav.footer-links :is(a,button):hover{color:var(--mint)}
  #app #body-selector .home-body-selector-switch{width:94%}
  #app #body-selector .home-body-selector-canvas{height:clamp(386px,126cqw,546px)}
  #app #body-selector .home-body-selector-label{font-size:14px;padding:6px;justify-content:center;gap:4px}
- #app #body-selector .home-body-selector-label[data-home-part-choice=lowerleg]{font-size:12px;padding:3px}
+ #app #body-selector .home-body-selector-label[data-home-part-choice=lowerleg]{font-size:12px;padding:3px 0}
  #app #body-selector .lab-map-tools{column-gap:12px}
  #app #body-selector .lab-map-help{font-size:12px}
  #app #body-selector[data-view=list] .home-body-selector-canvas{height:490px}
@@ -234,15 +245,15 @@ body #bodyCheckRoot .result-tie-notice{padding:14px 18px;font-size:15px;line-hei
 /* Library index, categories and related reading */
 html.health-library-light body:has(.site-header){background:#f6f9f8}
 body #app:has(>.journal-page-hero){display:block;width:100%;max-width:none;padding:0 0 var(--section);margin:0;min-width:0}
-html body #app .journal-page-hero.page-hero,html body .info-page-hero,html body .home-screen-guide-hero,html body.body-guide-modern .body-guide-hero{
+html body #app .journal-page-hero.page-hero,html body #mainContent .info-page-hero,html body #mainContent .home-screen-guide-hero,html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero{
  color:white;position:relative;isolation:isolate;border:0;box-shadow:none;border-radius:0;
  background:repeating-radial-gradient(ellipse at 108% 150%,transparent 0 33px,#90edcc16 34px 35px,transparent 36px 44px),linear-gradient(115deg,#102e39 5%,#0d4145 65%,#135b54);
 }
 html body #app .journal-page-hero.page-hero{display:block;text-align:left;width:100%;max-width:none;min-height:0;margin:0 auto;padding:clamp(36px,5vw,62px) max(var(--gutter),calc((100% - 1080px)/2))}
 html body #app .journal-page-hero.page-hero:before,html body #app .journal-page-hero.page-hero:after{display:none}
-html body #app .journal-page-hero.page-hero h1,html body .info-page-hero h1,html body .home-screen-guide-hero h1,html body.body-guide-modern .body-guide-hero .body-guide-copy h1{color:white;font-size:var(--h1);font-weight:750;line-height:1.45;margin:0;text-align:left;max-width:none;text-wrap:balance;letter-spacing:.02em}
+html body #app .journal-page-hero.page-hero h1,html body #mainContent .info-page-hero h1,html body #mainContent .home-screen-guide-hero h1,html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-copy h1{color:white;font-size:var(--h1);font-weight:750;line-height:1.45;margin:0;text-align:left;max-width:none;text-wrap:balance;letter-spacing:.02em}
 html body #app .journal-page-hero.page-hero h1:before{content:"HEALTH JOURNAL";display:block;color:var(--mint);font:700 12px/1.6 Arial;letter-spacing:.17em;margin-bottom:10px}
-html body #app .journal-page-hero.page-hero p:not(.eyebrow),html body .info-page-hero .info-page-lead,html body .home-screen-guide-hero .home-screen-guide-copy>p,html body.body-guide-modern .body-guide-hero .body-guide-intro p:not(.body-guide-kicker){color:#e0eeed;max-width:40em;margin:14px 0 0;font-size:clamp(15px,1.5vw,17px);line-height:1.85;text-align:left;letter-spacing:.02em}
+html body #app .journal-page-hero.page-hero p:not(.eyebrow),html body #mainContent .info-page-hero .info-page-lead,html body #mainContent .home-screen-guide-hero .home-screen-guide-copy>p,html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-intro p:not(.body-guide-kicker){color:#e0eeed;max-width:40em;margin:14px 0 0;font-size:clamp(15px,1.5vw,17px);line-height:1.85;text-align:left;letter-spacing:.02em}
 body #app>.journal-page-hero .journal-hero-actions a{color:white;border-color:#69a69f}
 body #app>.journal-page-hero .eyebrow{display:none}
 body #app>:is(.lab-article-find,.library-check-banner,.library-section,.library-major-categories,.article-breadcrumb,.library-clinic-cta,.medical-topic-links){max-width:1080px;width:var(--content);margin:36px auto 0;padding:0;min-width:0}
@@ -254,7 +265,8 @@ body #app>.lab-article-find input:focus-visible{outline:none!important}
 body #app>.lab-article-find a{align-items:center;padding-left:16px;border-left:1px solid var(--edge);color:var(--teal);font-size:14px;font-weight:700;text-decoration:none;line-height:1.6}
 body #app>.library-section,body #app>.library-major-categories{background:none;border:0;box-shadow:none;display:block;margin-top:var(--section);border-radius:0}
 body #app>.library-section.library-featured-section,body #app>.lab-article-find.is-filtering~.library-section:has(#libraryList),body #app>.library-major-categories+.library-section{margin-top:32px}
-body #app>.library-section .section-heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+html body #app>.library-section .section-heading-row :is(h2,div){text-align:left;width:auto}
+html body #app>.library-section .section-heading-row{padding:0;background:none;text-align:left;display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 body #app>.library-section .section-heading-row h2,body #app>.library-clinic-cta h2{margin:0;padding:0;color:var(--ink);font-size:var(--h2);line-height:1.5;letter-spacing:.015em}
 body #app>.library-section .section-heading-row p{margin:6px 0 0;font-size:15px;line-height:1.8;color:var(--muted)}
 body #app>.library-section .library-result-count{color:var(--teal);font-size:14px;font-weight:650}
@@ -313,12 +325,14 @@ body #app .library-more-wrap button{min-height:50px;border-radius:13px;backgroun
  body #app .library-list{grid-template-columns:1fr;gap:14px}
  body #app .library-list .library-card{display:grid;grid-template-columns:25% 1fr;align-items:center;gap:14px;padding:14px}
  body #app .library-list .library-card .library-card-image{aspect-ratio:1;border-radius:12px}
- body #app .library-list .library-card .library-card-placeholder:before{width:65%;height:65%}
+ body #app .library-list .library-card .library-card-placeholder{position:relative;padding:0;height:auto;align-self:center;min-height:0}
+ body #app .library-list .library-card .library-card-placeholder:before{position:absolute;inset:0;margin:auto;width:64%;height:64%;display:block;background:var(--art,url(/lab/mark.svg)) center/contain no-repeat}
  body #app .library-list .library-card .library-card-placeholder span{display:none}
  body #app .library-list .library-card .library-card-content{padding:0;gap:8px}
  body #app .library-list .library-card-content :is(h2,h3){font-size:16px}
  body #app .library-list .library-card-content :is(p,.library-read-more){display:none}
- body #app .library-list .library-card-meta{font-size:12px;gap:6px}
+ body #app .library-list .library-card .library-card-meta{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;padding:0;gap:5px 8px;font-size:12px}
+ body #app .library-list .library-card .library-card-meta time{width:auto;min-width:0;margin:0;font-size:12px}
  body #app .library-list .library-category{font-size:12px;padding:3px 7px}
  body #app>.library-check-banner,body #app>.library-clinic-cta{display:grid;grid-template-columns:1fr;gap:16px}
  body #app>.library-check-banner a{width:100%;min-height:50px;font-size:16px}
@@ -326,6 +340,7 @@ body #app .library-more-wrap button{min-height:50px;border-radius:13px;backgroun
 
 
 /* Article typography. Reading measure is independent of the wider discovery grids. */
+html.health-library-light body:has(.article-template),html body #app:has(article.article-template){background:white}
 body #app:has(.article-template),body #app .journal-page-shell:has(.article-template){padding:0;width:100%;max-width:none;margin:0;background:white}
 body #app article.article-template{--copy:clamp(16px,1.45vw,18px);width:min(var(--content),760px);max-width:none;border:0;box-shadow:none;display:block;background:white;border-radius:0;padding:clamp(20px,3vw,40px) 0 var(--section);margin:auto;text-align:left}
 body #app article.article-template.edition-large{--copy:clamp(19px,1.7vw,21px)}
@@ -377,44 +392,47 @@ body #app article.article-template :is(.article-diagnosis-cta,.article-support-s
 
 /* Guides, editorial information and device instructions */
 body:is(.body-guide-modern,:has(.info-page-shell),:has(.home-screen-guide-page)){--guide-green-dark:#12353b;--guide-muted:var(--muted);--guide-border:var(--edge);--guide-green:var(--teal);--guide-ink:var(--ink)}
-html body :is(.info-page-inner,.home-screen-guide-inner),html body.body-guide-modern .body-guide-inner{width:var(--content);max-width:1080px;padding-inline:0;margin-inline:auto}
+html body :is(.info-page-inner,.home-screen-guide-inner),html body:is(.body-guide-modern,[data-body-guide]) .body-guide-inner{width:var(--content);max-width:1080px;padding-inline:0;margin-inline:auto}
 html body .info-page-inner{max-width:900px}
-html body .info-page-hero,html body .home-screen-guide-hero,html body.body-guide-modern .body-guide-hero{padding-block:clamp(28px,4.5vw,58px)}
+html body #mainContent .info-page-hero,html body #mainContent .home-screen-guide-hero,html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero{padding-block:clamp(28px,4.5vw,58px)}
 html body .body-guide-hero .body-guide-breadcrumb,html body :is(.info-page-hero,.home-screen-guide-hero) .info-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;line-height:1.65;gap:6px 12px;font-size:14px;color:#cae5de;margin:0 0 20px;padding:0;background:none}
 html body :is(.info-breadcrumb,.body-guide-breadcrumb) :is(a,span){color:#d2ebe7}
 html body :is(.info-breadcrumb,.body-guide-breadcrumb) a{text-decoration:underline}
-html body.body-guide-modern .body-guide-hero .body-guide-kicker,html body .home-screen-guide-hero .home-screen-guide-copy .home-screen-guide-kicker{color:var(--mint);margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.06em}
-html body.body-guide-modern .body-guide-hero .body-guide-copy{min-width:0;display:block}
-html body.body-guide-modern .body-guide-hero .body-guide-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-html body.body-guide-modern .body-guide-hero .body-guide-actions small,html body .home-screen-guide-hero .home-screen-detected-guide{font-size:14px;line-height:1.8;color:#d6e7e5;margin:0}
-html body.body-guide-modern .body-guide-hero .body-guide-primary{color:#073c35;background:var(--mint);min-height:54px;font-size:17px;padding:14px 22px;border:0;border-radius:14px;line-height:1.5}
-html body.body-guide-modern .body-guide-hero .body-guide-primary:hover{background:white}
-html body.body-guide-modern .body-guide-hero .body-selector{background:white;color:var(--ink);border:0;box-shadow:none;border-radius:22px;padding:18px}
-html body.body-guide-modern .body-selector .body-selector-help{color:var(--muted);font-size:14px;line-height:1.7;margin-block:12px 0}
-html body.body-guide-modern .body-selector-switch button{min-height:44px;min-width:54px;font-size:14px}
-html body.body-guide-modern .body-guide-hero-layout{row-gap:0;align-items:center}
-html body.body-guide-modern .body-guide-hero-layout:has(.body-selector){row-gap:18px}
-html body.body-guide-modern .body-guide-hero-layout:has(.body-selector) .body-guide-breadcrumb{margin-bottom:0}
-html body.body-guide-modern .body-guide-hero-layout:not(:has(.body-selector)){display:block}
-html body.body-guide-modern .body-guide-hero .edition-subtitle{display:block;color:#b5f2e1;font-size:clamp(16px,2vw,22px);line-height:1.65;margin-top:8px;letter-spacing:.04em;text-indent:-1em;padding-left:1em}
-html body.body-guide-modern .body-guide-band,html body .home-screen-device-section,html body .home-screen-guide-finish{padding-block:var(--section);border:0;border-bottom:1px solid var(--edge);background:white}
-html body.body-guide-modern .body-guide-band-light,html body .home-screen-device-section.is-tinted{background:var(--fog)}
-html body.body-guide-modern .body-guide-band h2,html body :is(.home-screen-device-heading,.info-section-heading,.info-action-band,.home-screen-guide-finish) h2{font-size:var(--h2);line-height:1.55;letter-spacing:.01em;color:var(--ink);margin:0 0 12px}
-html body.body-guide-modern .body-guide-band h2+p,html body :is(.info-section-heading,.info-section,.home-screen-guide-page) p{line-height:1.9;font-size:16px;color:var(--muted);max-width:43em;margin:0 0 18px;letter-spacing:.02em}
-html body.body-guide-modern .body-guide-band :is(.body-guide-examples,.body-guide-grid,.body-guide-scope,.body-guide-articles,.body-guide-two-column){margin-top:24px;gap:18px}
-html body.body-guide-modern .body-guide-band :is(.body-guide-article,.body-guide-card,.body-guide-example,.body-guide-scope>div),body .info-principle-item{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:16px;background:white;color:var(--ink);border:1px solid var(--edge);padding:22px;box-shadow:var(--lift);min-height:0}
-html body.body-guide-modern .body-guide-band :is(.body-guide-card,.body-guide-example,.body-guide-article,.body-guide-scope) :is(strong,h3){font-size:18px;line-height:1.6;margin:0}
-html body.body-guide-modern .body-guide-band :is(.body-guide-card,.body-guide-article,.body-guide-example,.body-guide-scope) :is(span,p,li,small){font-size:15px;line-height:1.85;color:var(--muted);margin:0}
-html body.body-guide-modern .body-guide-band .body-guide-card b{color:var(--teal);margin-top:auto;padding-top:8px}
-html body.body-guide-modern .body-guide-faq-item{padding:24px 0}
-html body.body-guide-modern .body-guide-faq-item dt{font-size:18px;line-height:1.65}
-html body.body-guide-modern .body-guide-faq-item dd{font-size:16px;line-height:1.9;margin-top:12px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-kicker,html body #mainContent .home-screen-guide-hero .home-screen-guide-copy .home-screen-guide-kicker{color:var(--mint);margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.06em}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-copy{min-width:0;display:block}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-actions small,html body #mainContent .home-screen-guide-hero .home-screen-detected-guide{font-size:14px;line-height:1.8;color:#d6e7e5;margin:0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-primary{color:#073c35;background:var(--mint);min-height:54px;font-size:17px;padding:14px 22px;border:0;border-radius:14px;line-height:1.5}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-primary:hover{background:white}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-selector{background:white;color:var(--ink);border:0;box-shadow:none;border-radius:22px;padding:18px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-selector .body-selector-help{color:var(--muted);font-size:14px;line-height:1.7;margin-block:12px 0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-selector-switch button{min-height:44px;min-width:54px;font-size:14px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero-layout{row-gap:0;align-items:center}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero-layout:has(.body-selector){row-gap:18px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero-layout:has(.body-selector) .body-guide-breadcrumb{margin-bottom:0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero-layout:not(:has(.body-selector)){display:block}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .edition-subtitle{display:block;color:#b5f2e1;font-size:clamp(16px,2vw,22px);line-height:1.65;margin-top:8px;letter-spacing:.04em;text-indent:-1em;padding-left:1em}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band,html body .home-screen-device-section,html body .home-screen-guide-finish{padding-block:var(--section);border:0;border-bottom:1px solid var(--edge);background:white}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band-light,html body .home-screen-device-section.is-tinted{background:var(--fog)}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band h2,html body :is(.home-screen-device-heading,.info-section-heading,.info-action-band,.home-screen-guide-finish) h2{font-size:var(--h2);line-height:1.55;letter-spacing:.01em;color:var(--ink);margin:0 0 12px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band h2+p,html body :is(.info-section-heading,.info-section,.home-screen-guide-page) p{line-height:1.9;font-size:16px;color:var(--muted);max-width:43em;margin:0 0 18px;letter-spacing:.02em}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band :is(.body-guide-examples,.body-guide-grid,.body-guide-scope,.body-guide-articles,.body-guide-two-column){margin-top:24px;gap:18px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band :is(.body-guide-article,.body-guide-card,.body-guide-example,.body-guide-scope>div),body .info-principle-item{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:16px;background:white;color:var(--ink);border:1px solid var(--edge);padding:22px;box-shadow:var(--lift);min-height:0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band :is(.body-guide-card,.body-guide-example,.body-guide-article,.body-guide-scope) :is(strong,h3){font-size:18px;line-height:1.6;margin:0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band :is(.body-guide-card,.body-guide-article,.body-guide-example,.body-guide-scope) :is(span,p,li,small){font-size:15px;line-height:1.85;color:var(--muted);margin:0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band .body-guide-card b{color:var(--teal);margin-top:auto;padding-top:8px}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-faq-item{padding:24px 0}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-faq-item dt{font-size:18px;line-height:1.65}
+html body:is(.body-guide-modern,[data-body-guide]) .body-guide-faq-item dd{font-size:16px;line-height:1.9;margin-top:12px}
 html body .info-page-content{display:block;padding-block:0 var(--section)}
 html body .info-page-content .info-section{background:none;border:0;border-radius:0;box-shadow:none;padding:var(--section) 0 0;margin:0}
 html body .info-page-content .info-section-heading{display:block;margin:0 0 22px;max-width:none}
 html body :is(.info-page-quick-nav,.home-screen-device-jump){display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 html body :is(.info-page-quick-nav,.home-screen-device-jump) a{border-radius:12px;background:#ffffff12;border:1px solid #7fada8;padding:12px 16px;min-height:48px;font-size:15px;color:white;text-decoration:none}
 html body :is(.info-page-quick-nav,.home-screen-device-jump) a:hover{background:white;color:var(--teal)}
+html body #mainContent .home-screen-device-jump a{display:inline-flex;align-items:center;gap:8px}
+html body #mainContent .home-screen-device-jump a :is(small,span){color:inherit}
+html body #mainContent .info-breadcrumb [aria-current]:before{color:inherit}
 html body .info-faq-list{display:grid;gap:12px}
 html body .info-faq-list details{margin:0;border-radius:15px;box-shadow:var(--lift);border:1px solid var(--edge)}
 html body .info-faq-list details summary{padding:18px 54px 18px 20px;font-size:17px;line-height:1.65;text-align:left;font-weight:700;letter-spacing:.02em;position:relative;display:block;list-style:none}
@@ -440,16 +458,21 @@ html body .home-screen-device-section .home-screen-help-note{padding:16px 18px;l
  html body .info-page-quick-nav a:after{content:"↓"}
  html body .info-faq-list details summary{font-size:16px;padding:16px 50px 16px 16px}
  html body .info-faq-list details p{padding-inline:16px}
- html body.body-guide-modern .body-guide-hero .body-guide-actions{gap:10px;flex-direction:column;align-items:stretch}
- html body.body-guide-modern .body-guide-hero .body-guide-primary{width:100%;font-size:16px}
- html body.body-guide-modern .body-guide-hero .body-selector{padding:12px}
- html body.body-guide-modern .body-guide-band :is(.body-guide-grid,.body-guide-articles,.body-guide-examples,.body-guide-scope,.body-guide-two-column){grid-template-columns:1fr;gap:14px}
+ html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-actions{gap:10px;flex-direction:column;align-items:stretch}
+ html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-guide-primary{width:100%;font-size:16px}
+ html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero .body-selector{padding:12px}
+ html body:is(.body-guide-modern,[data-body-guide]) .body-guide-band :is(.body-guide-grid,.body-guide-articles,.body-guide-examples,.body-guide-scope,.body-guide-two-column){grid-template-columns:1fr;gap:14px}
  html body .home-screen-device-section ol.home-screen-step-list li{padding:17px;column-gap:12px}
  html body .info-meta-list div{grid-template-columns:1fr;gap:4px}
 }
 @media print{
  html body .site-header:has(.brand),html body .site-footer:has(.footer-links),.edition-size{display:none}
- html body #app .journal-page-hero.page-hero,html body .info-page-hero,html body .home-screen-guide-hero,html body.body-guide-modern .body-guide-hero{background:none}
+ html body #app .journal-page-hero.page-hero,html body #mainContent .info-page-hero,html body #mainContent .home-screen-guide-hero,html body:is(.body-guide-modern,[data-body-guide]) .body-guide-hero{background:none}
  body:has(.site-header) main :is(p,h1,h2,h3){color:black!important}
 }
+
+
+html body #mainContent .home-screen-device-jump a:is(.is-recommended,:focus-visible),
+html body #mainContent .info-page-quick-nav a:focus-visible{color:var(--deep);background:var(--mint);border-color:var(--mint);box-shadow:none}
+html body #mainContent :is(.home-screen-device-jump,.info-page-quick-nav) a:focus-visible{outline:2px solid white;outline-offset:3px}
 
