@@ -56,7 +56,7 @@ async function run() {
   const checks = [];
   const siteConfig = await discoverSiteUrl();
   checks.push(`/site-config.json: ${siteConfig.siteUrl}`);
-  for (const pathname of ["/", "/health-library", "/clinic-profile/", "/body-check/", "/sitemap.xml", "/robots.txt"]) {
+  for (const pathname of ["/", "/health-library/", "/clinic-profile/", "/body-check/", "/sitemap.xml", "/robots.txt"]) {
     const result = await request(pathname);
     checks.push(`${pathname}: ${result.response.status}`);
     assert(result.response.ok, `${pathname} returned ${result.response.status}`, errors);
@@ -98,10 +98,11 @@ async function run() {
   assert(home.text.includes(`property="og:url" content="${EXPECTED_SITE_URL}/"`), "Homepage Open Graph URL does not match SITE_URL", errors);
   assert(home.text.includes(`"url": "${EXPECTED_SITE_URL}/"`), "Homepage JSON-LD does not match SITE_URL", errors);
 
-  const library = await request("/health-library");
-  assert(library.text.includes(`rel="canonical" href="${EXPECTED_SITE_URL}/health-library"`), "Health library canonical does not match SITE_URL", errors);
-  assert(library.text.includes(`property="og:url" content="${EXPECTED_SITE_URL}/health-library"`), "Health library Open Graph URL does not match SITE_URL", errors);
-  assert(library.text.includes(`"url":"${EXPECTED_SITE_URL}/health-library"`), "Health library JSON-LD does not match SITE_URL", errors);
+  const library = await request("/health-library/");
+  assert(library.response.ok && new URL(library.response.url).pathname === "/health-library/" && !library.response.redirected, "Health library canonical URL must respond directly", errors);
+  assert(library.text.includes(`rel="canonical" href="${EXPECTED_SITE_URL}/health-library/"`), "Health library canonical does not match SITE_URL", errors);
+  assert(library.text.includes(`property="og:url" content="${EXPECTED_SITE_URL}/health-library/"`), "Health library Open Graph URL does not match SITE_URL", errors);
+  assert(library.text.includes(`"url":"${EXPECTED_SITE_URL}/health-library/"`), "Health library JSON-LD does not match SITE_URL", errors);
 
   const articleIndex = await request("/data/sanity-articles/index.json");
   assert(articleIndex.response.ok, "Sanity article index is unavailable", errors);
@@ -146,6 +147,7 @@ async function run() {
   assert((sitemap.text.match(/<lastmod>/g) || []).length > 0, "sitemap.xml has no lastmod values", errors);
   const sitemapUrls = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert(sitemapUrls.every((url) => url === EXPECTED_SITE_URL || url.startsWith(`${EXPECTED_SITE_URL}/`)), "sitemap.xml contains URLs outside SITE_URL", errors);
+  assert(sitemapUrls.filter((url) => url === `${EXPECTED_SITE_URL}/health-library/`).length === 1 && !sitemapUrls.includes(`${EXPECTED_SITE_URL}/health-library`), "Health library sitemap URL must be unique and match canonical", errors);
   BODY_GUIDE_ROUTES.forEach((pathname) => assert(sitemapUrls.includes(`${EXPECTED_SITE_URL}${pathname}`), `${pathname} is missing from sitemap.xml`, errors));
   for (const removedRoute of ["body-check", "about", "health-check", "community"]) {
     assert(!sitemapUrls.includes(`${EXPECTED_SITE_URL}/${removedRoute}`) && !sitemapUrls.includes(`${EXPECTED_SITE_URL}/${removedRoute}/`), `/${removedRoute}/ is still in sitemap.xml`, errors);

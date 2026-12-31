@@ -814,7 +814,7 @@ async function renderHealthLibraryArticle(slug) {
     $("#app").innerHTML = pageShell(
       "記事を読み込めません",
       "記事データの取得に失敗しました。",
-      `<section class="panel"><a class="primary-button" href="/health-library" data-link>ライブラリへ戻る</a></section>`,
+      `<section class="panel"><a class="primary-button" href="/health-library/" data-link>ライブラリへ戻る</a></section>`,
       "/health-library"
     );
     return;
@@ -824,7 +824,7 @@ async function renderHealthLibraryArticle(slug) {
     $("#app").innerHTML = pageShell(
       "記事が見つかりません",
       "指定された記事はまだ作成されていません。",
-      `<section class="panel"><a class="primary-button" href="/health-library" data-link>ライブラリへ戻る</a></section>`,
+      `<section class="panel"><a class="primary-button" href="/health-library/" data-link>ライブラリへ戻る</a></section>`,
       "/health-library"
     );
     return;
@@ -949,7 +949,7 @@ function renderFaq() {
         <section class="info-section">
           <div class="info-action-band">
             <div><h2>次に確認したいことへ</h2><p>身体の状態を整理したい方は人体図から、一般的な情報を読みたい方は健康記事から進めます。</p></div>
-            <div class="info-action-links"><a href="/#body-selector">身体の場所からチェック</a><a href="/health-library">健康記事を読む</a></div>
+            <div class="info-action-links"><a href="/#body-selector">身体の場所からチェック</a><a href="/health-library/">健康記事を読む</a></div>
           </div>
         </section>
       </div>

@@ -232,7 +232,7 @@
   }
 
   function tagUrl(tag) {
-    return `/health-library?tag=${encodeURIComponent(stableSlug(tag))}`;
+    return `/health-library/?tag=${encodeURIComponent(stableSlug(tag))}`;
   }
 
   function merge(existing, sanity) {
@@ -324,7 +324,7 @@
     const search = options.search || "";
     const title = categoryItem ? `${categoryItem.name}の記事一覧｜健康情報ライブラリ` : tag ? `${tag}の記事一覧｜健康情報ライブラリ` : "健康情報ライブラリ｜痛み・体の不調を分かりやすく解説";
     const description = categoryItem ? categoryItem.description : tag ? `${tag}に関連する健康情報記事をまとめています。` : "慢性痛、肩こり、腰痛、自律神経など、体の不調に関する健康情報を、医学的な情報と鍼灸師の視点から分かりやすく解説します。";
-    const path = categoryItem ? categoryUrl(categoryItem.name) : "/health-library";
+    const path = categoryItem ? categoryUrl(categoryItem.name) : "/health-library/";
     const canonical = `${SITE_URL}${path}`;
     document.title = `${title} | ${SITE_NAME}`;
     addMeta('meta[name="description"]', { name: "description" }, description);
@@ -365,7 +365,7 @@
     const dateModified = shouldShowUpdated(article) ? article.updatedAt || article._updatedAt : article.publishedAt || dateValue(article);
     const evidenceCitations = arr(article.evidenceClaims).flatMap((claim) => arr(claim.evidence).map((item) => item.sourceUrl || item.doi || item.pubmedId || item.title));
     addJsonLd({ "@context": "https://schema.org", "@type": "Article", headline: displayTitle(article), description, datePublished: article.publishedAt || dateValue(article), dateModified, image: img ? [img] : undefined, author: { "@type": !isAutomatedArticle(article) && article.author?.name && article.author.name !== "ハリプラス鍼灸院" ? "Person" : "Organization", name: article.author?.name || "ハリプラス鍼灸院" }, reviewedBy: !isAutomatedArticle(article) && article.reviewer?.name ? { "@type": "Person", name: article.reviewer.name } : undefined, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL }, mainEntityOfPage: url, articleSection: primaryCategory, keywords: tags(article).join(", "), citation: [...arr(article.references).map((item) => item.url || item.pubMedUrl || item.journalUrl || item.doi || item.title), ...evidenceCitations].filter(Boolean) });
-    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }, { name: primaryCategory, url: `${SITE_URL}${categoryUrl(primaryCategory)}` }, { name: displayTitle(article), url }]));
+    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library/` }, { name: primaryCategory, url: `${SITE_URL}${categoryUrl(primaryCategory)}` }, { name: displayTitle(article), url }]));
     if (arr(article.faqs).length) addJsonLd({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: arr(article.faqs).map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
   }
 
@@ -698,7 +698,7 @@
   function pageShell(title, lead, body, activePath = "/health-library", variant = "") {
     const listHero = variant === "library-list" ? " journal-list-hero" : "";
     const eyebrow = variant === "library-list" ? "" : `<p class="eyebrow">BODY KNOWLEDGE ARCHIVE</p>`;
-    const actions = variant === "library-list" ? "" : `<div class="journal-hero-actions"><a href="/#body-selector" data-link>人体図から選ぶ</a><a href="/health-library" data-link${activePath === "/health-library" ? ' aria-current="page"' : ""}>記事を探索する</a></div>`;
+    const actions = variant === "library-list" ? "" : `<div class="journal-hero-actions"><a href="/#body-selector" data-link>人体図から選ぶ</a><a href="/health-library/" data-link${activePath === "/health-library" ? ' aria-current="page"' : ""}>記事を探索する</a></div>`;
     return `<section class="page-hero compact journal-page-hero${listHero}"><div class="bio-field" aria-hidden="true"><span class="cell c1"></span><span class="fiber f1"></span><span class="nerve n2"></span></div>${eyebrow}<h1>${esc(title)}</h1><p>${esc(lead)}</p>${actions}</section>${body}`;
   }
 
@@ -720,11 +720,11 @@
     if (params.has("search")) {
       params.delete("search");
       const query = params.toString();
-      history.replaceState({}, "", `/health-library${query ? `?${query}` : ""}`);
+      history.replaceState({}, "", `/health-library/${query ? `?${query}` : ""}`);
     }
     updateListSeo({ tag: tagName });
-    addJsonLd(collectionSchema(state.articles, `${SITE_URL}/health-library`, "健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。"));
-    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }]));
+    addJsonLd(collectionSchema(state.articles, `${SITE_URL}/health-library/`, "健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。"));
+    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library/` }]));
     qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `<div class="lab-article-find"><input type="search" id="labArticleFilter" placeholder="記事を検索" aria-label="記事のタイトルやテーマで絞り込む" aria-controls="libraryList"><a href="#categoryCardsTitle">分類で探す ↓</a></div>${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
     bindList({ tagSlug, tagName });
   }
@@ -775,8 +775,8 @@
     const articles = state.articles.filter((article) => categories(article).includes(categoryItem.name));
     updateListSeo({ category: categoryItem });
     addJsonLd(collectionSchema(articles, `${SITE_URL}${categoryUrl(categoryItem.name)}`, `${categoryItem.name}の記事一覧`, categoryItem.description));
-    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }, { name: categoryItem.name, url: `${SITE_URL}${categoryUrl(categoryItem.name)}` }]));
-    qs("#app").innerHTML = pageShell(`${categoryItem.name}の記事一覧`, categoryItem.description, `<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library" data-link>健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${esc(categoryItem.name)}</span></nav><section class="panel library-major-categories" aria-labelledby="categoryNavTitle"><h2 id="categoryNavTitle">カテゴリー</h2>${categoryCards(state.categories, categoryItem.slug)}</section><section class="library-section"><div class="section-heading-row"><h2>${esc(categoryItem.name)}の記事</h2><span class="library-result-count">${articles.length}件の記事</span></div><div class="library-list">${articles.length ? articles.map(card).join("") : `<p class="empty-state">該当する記事は見つかりませんでした。</p>`}</div></section>`, "/health-library", "library-list");
+    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library/` }, { name: categoryItem.name, url: `${SITE_URL}${categoryUrl(categoryItem.name)}` }]));
+    qs("#app").innerHTML = pageShell(`${categoryItem.name}の記事一覧`, categoryItem.description, `<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library/" data-link>健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${esc(categoryItem.name)}</span></nav><section class="panel library-major-categories" aria-labelledby="categoryNavTitle"><h2 id="categoryNavTitle">カテゴリー</h2>${categoryCards(state.categories, categoryItem.slug)}</section><section class="library-section"><div class="section-heading-row"><h2>${esc(categoryItem.name)}の記事</h2><span class="library-result-count">${articles.length}件の記事</span></div><div class="library-list">${articles.length ? articles.map(card).join("") : `<p class="empty-state">該当する記事は見つかりませんでした。</p>`}</div></section>`, "/health-library", "library-list");
   }
 
   function relatedList(article) {
@@ -801,7 +801,7 @@
     setRobots(false);
     clearDynamicSchema();
     addJsonLd({ "@context": "https://schema.org", "@type": "Article", headline: topic.title, description: topic.description, dateModified: topic.updatedAt, author: { "@type": "Organization", name: topic.author }, reviewedBy: { "@type": "Organization", name: topic.reviewer }, publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL }, mainEntityOfPage: url, citation: arr(topic.references).map((reference) => reference.sourceUrl).filter(Boolean) });
-    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library` }, { name: topic.title, url }]));
+    addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library/` }, { name: topic.title, url }]));
   }
 
   async function renderMedicalTopicBySlug(slug) {
@@ -813,7 +813,7 @@
     const referencesHtml = arr(topic.references).map((reference) => `<li><a href="${attr(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(reference.title)}</a>${reference.publicationYear ? ` (${esc(reference.publicationYear)})` : ""}</li>`).join("");
     const relatedHtml = arr(topic.relatedArticles).map((article) => card(article)).join("");
     const relatedTopics = arr(topic.relatedTopicSlugs).map((relatedSlug) => state.medicalTopics.find((item) => item.slug === relatedSlug)).filter(Boolean);
-    const content = `<article class="panel article-template sanity-article medical-topic-page"><header class="article-head">${`<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library" data-link>健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${esc(topic.title)}</span></nav>`}<p class="eyebrow">医学情報トピック</p><h2>${esc(topic.title)}</h2><p>${esc(topic.description)}</p><div class="article-head-meta"><time datetime="${attr(topic.updatedAt)}">最終更新日 ${esc(formatDate(topic.updatedAt))}</time><span>執筆 ${esc(topic.author)}</span><span>確認 ${esc(topic.reviewer)}</span></div></header><section class="article-key-takeaway"><h2>結論</h2><p>${esc(topic.conclusion)}</p></section><div class="sanity-body"><h2>現在分かっていること</h2><p>${esc(topic.known)}</p><h2>研究結果</h2><p>${esc(topic.researchResults)}</p><h2>研究の限界</h2><p>${esc(topic.limitations)}</p><h2>参考文献</h2><ol>${referencesHtml}</ol></div>${relatedHtml ? `<section class="article-support-section related-section"><h2>関連する記事</h2><div class="library-list related-article-list">${relatedHtml}</div></section>` : ""}${relatedTopics.length ? `<section class="article-support-section"><h2>関連トピック</h2>${medicalTopicLinks(relatedTopics, "medical-topic-links article-topic-links")}</section>` : ""}${libraryBackLink()}${reservationCta(topic)}</article>`;
+    const content = `<article class="panel article-template sanity-article medical-topic-page"><header class="article-head">${`<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library/" data-link>健康情報ライブラリ</a><span aria-hidden="true">&gt;</span><span aria-current="page">${esc(topic.title)}</span></nav>`}<p class="eyebrow">医学情報トピック</p><h2>${esc(topic.title)}</h2><p>${esc(topic.description)}</p><div class="article-head-meta"><time datetime="${attr(topic.updatedAt)}">最終更新日 ${esc(formatDate(topic.updatedAt))}</time><span>執筆 ${esc(topic.author)}</span><span>確認 ${esc(topic.reviewer)}</span></div></header><section class="article-key-takeaway"><h2>結論</h2><p>${esc(topic.conclusion)}</p></section><div class="sanity-body"><h2>現在分かっていること</h2><p>${esc(topic.known)}</p><h2>研究結果</h2><p>${esc(topic.researchResults)}</p><h2>研究の限界</h2><p>${esc(topic.limitations)}</p><h2>参考文献</h2><ol>${referencesHtml}</ol></div>${relatedHtml ? `<section class="article-support-section related-section"><h2>関連する記事</h2><div class="library-list related-article-list">${relatedHtml}</div></section>` : ""}${relatedTopics.length ? `<section class="article-support-section"><h2>関連トピック</h2>${medicalTopicLinks(relatedTopics, "medical-topic-links article-topic-links")}</section>` : ""}${libraryBackLink()}${reservationCta(topic)}</article>`;
     qs("#app").innerHTML = pageShell(topic.title, topic.description, content, "/health-library", "library-list");
   }
 
@@ -935,7 +935,7 @@
 
   function breadcrumb(article) {
     const primaryCategory = category(article);
-    return `<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library" data-link>健康情報ライブラリ</a>${primaryCategory ? `<span aria-hidden="true">&gt;</span><a href="${attr(categoryUrl(primaryCategory))}" data-link>${esc(primaryCategory)}</a>` : ""}<span aria-hidden="true">&gt;</span><span aria-current="page">${esc(displayTitle(article))}</span></nav>`;
+    return `<nav class="article-breadcrumb" aria-label="パンくず"><a href="/" data-link>トップ</a><span aria-hidden="true">&gt;</span><a href="/health-library/" data-link>健康情報ライブラリ</a>${primaryCategory ? `<span aria-hidden="true">&gt;</span><a href="${attr(categoryUrl(primaryCategory))}" data-link>${esc(primaryCategory)}</a>` : ""}<span aria-hidden="true">&gt;</span><span aria-current="page">${esc(displayTitle(article))}</span></nav>`;
   }
 
   function isAutomatedArticle(article) {
@@ -1033,7 +1033,7 @@
   }
 
   function libraryBackLink() {
-    return `<nav class="article-support-section article-library-back" aria-label="ブログ一覧へ戻る"><a class="secondary-button" href="/health-library" data-link>ブログ一覧へ戻る</a></nav>`;
+    return `<nav class="article-support-section article-library-back" aria-label="ブログ一覧へ戻る"><a class="secondary-button" href="/health-library/" data-link>ブログ一覧へ戻る</a></nav>`;
   }
 
   function enhanceDetails() {
@@ -1058,7 +1058,7 @@
   function renderNotFound(title = "記事が見つかりません", lead = "指定されたページはまだ作成されていません。") {
     document.title = `${title} | ${SITE_NAME}`;
     addMeta('meta[name="robots"]', { name: "robots" }, "noindex,follow");
-    qs("#app").innerHTML = pageShell(title, lead, `<section class="panel not-found-panel"><p>${esc(lead)}</p><div class="button-row"><a class="primary-button" href="/health-library" data-link>ライブラリへ戻る</a><a class="secondary-button" href="/#body-selector" data-link>人体図から選ぶ</a></div></section>`, "/health-library");
+    qs("#app").innerHTML = pageShell(title, lead, `<section class="panel not-found-panel"><p>${esc(lead)}</p><div class="button-row"><a class="primary-button" href="/health-library/" data-link>ライブラリへ戻る</a><a class="secondary-button" href="/#body-selector" data-link>人体図から選ぶ</a></div></section>`, "/health-library");
   }
 
   async function renderArticle(slug) {

@@ -20,3 +20,48 @@ assert.equal(loading.contentPresent, false);
 assert.match(loading.reason, /article要素/);
 
 console.log("Health library indexability unit checks passed.");
+
+// Exercise both asset generators with the production shell and a synthetic
+// article, keeping existing route identity, lastmod and noindex exclusions.
+const fs = require("fs");
+const os = require("os");
+const { SITE_URL } = require("./site-url");
+const { generateSanitySiteAssets } = require("./sanity-site-assets");
+const { generateSanityMediaAssets } = require("./sanity-media-assets");
+
+for (const rootSuffix of ["", "/"]) {
+  const fixtureDist = fs.mkdtempSync(path.join(os.tmpdir(), "hcl-canonical-"));
+  try {
+    fs.copyFileSync(path.join(__dirname, "..", "index.html"), path.join(fixtureDist, "index.html"));
+    fs.writeFileSync(path.join(fixtureDist, "sitemap.xml"), `<urlset><url><loc>${SITE_URL}/health-library${rootSuffix}</loc><lastmod>2026-12-26</lastmod></url><url><loc>${SITE_URL}/faq</loc></url></urlset>`);
+    const articles = [
+      { slug: "fixture", title: "テスト記事", publishedAt: "2026-12-29", categories: [{title: "腰"}] },
+      { slug: "no-index", title: "非インデックス試験", publishedAt: "2026-12-29", categories: [{title: "腰"}], seo: {noIndex: true} }
+    ];
+    generateSanitySiteAssets({ dist: fixtureDist, articles });
+    generateSanityMediaAssets({ dist: fixtureDist, articles });
+    const libraryUrl = `${SITE_URL}/health-library/`;
+    const list = fs.readFileSync(path.join(fixtureDist, "health-library", "index.html"), "utf8");
+    const article = fs.readFileSync(path.join(fixtureDist, "health-library", "fixture", "index.html"), "utf8");
+    const category = fs.readFileSync(path.join(fixtureDist, "health-library", "category", "low-back", "index.html"), "utf8");
+    const sitemap = fs.readFileSync(path.join(fixtureDist, "sitemap.xml"), "utf8");
+    assert(list.includes(`rel="canonical" href="${libraryUrl}"`));
+    assert(list.includes(`property="og:url" content="${libraryUrl}"`));
+    assert(list.includes(`"url":"${libraryUrl}"`));
+    assert(list.includes(`"item":"${libraryUrl}"`));
+    for (const html of [article, category]) {
+      assert(html.includes(`"item":"${libraryUrl}"`));
+      assert(html.includes('href="/health-library/"'));
+    }
+    assert(article.includes(`rel="canonical" href="${libraryUrl}fixture/"`));
+    assert.equal([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].filter(m => m[1] === libraryUrl).length, 1);
+    assert(sitemap.includes(`<loc>${libraryUrl}</loc><lastmod>2026-12-26</lastmod>`));
+    assert(!sitemap.includes(`<loc>${SITE_URL}/health-library</loc>`));
+    assert(sitemap.includes(`<loc>${libraryUrl}fixture/</loc>`));
+    assert(!sitemap.includes(`<loc>${libraryUrl}no-index/</loc>`));
+    assert(sitemap.includes(`<loc>${SITE_URL}/faq</loc>`));
+  } finally {
+    fs.rmSync(fixtureDist, { recursive: true, force: true });
+  }
+}
+console.log("Health library canonical and sitemap generation checks passed (2 input variants).");

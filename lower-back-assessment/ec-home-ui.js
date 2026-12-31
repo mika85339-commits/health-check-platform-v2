@@ -442,7 +442,7 @@
       root.innerHTML = renderHomeArticleExperience(articles);
       setupHomeArticleCategories(root, articles);
     } catch (_) {
-      root.innerHTML = `<p class="home-article-empty">記事を読み込めませんでした。<a href="/health-library" data-link>健康情報ライブラリを見る</a></p>`;
+      root.innerHTML = `<p class="home-article-empty">記事を読み込めませんでした。<a href="/health-library/" data-link>健康情報ライブラリを見る</a></p>`;
     }
   }
 
@@ -521,11 +521,11 @@
   }
 
   function topicCard(topic) {
-    return `<article class="market-article-card compact"><div class="article-thumb theme" aria-hidden="true"><span>判定</span></div><div class="market-article-body"><div class="article-card-meta"><span class="library-category">${escapeHtml(topic.category || "真偽判定")}</span><span class="judgement-label muted-label">テーマ</span></div><h3>${escapeHtml(topic.title)}</h3><p>このテーマは記事化候補です。関連する公開記事を優先して表示します。</p><div class="article-card-foot"><span>${escapeHtml(topic.status || "unused")}</span><a href="/health-library?search=${encodeURIComponent(topic.title)}">関連を探す</a></div></div></article>`;
+    return `<article class="market-article-card compact"><div class="article-thumb theme" aria-hidden="true"><span>判定</span></div><div class="market-article-body"><div class="article-card-meta"><span class="library-category">${escapeHtml(topic.category || "真偽判定")}</span><span class="judgement-label muted-label">テーマ</span></div><h3>${escapeHtml(topic.title)}</h3><p>このテーマは記事化候補です。関連する公開記事を優先して表示します。</p><div class="article-card-foot"><span>${escapeHtml(topic.status || "unused")}</span><a href="/health-library/?search=${encodeURIComponent(topic.title)}">関連を探す</a></div></div></article>`;
   }
 
   function emptyArticleState() {
-    return `<article class="market-empty-card"><h3>記事を準備しています</h3><p>健康情報ライブラリの記事は順次追加されます。</p><div><a href="/health-library" data-link>記事を探索する</a><a href="/#body-selector" data-link>人体図から選ぶ</a></div></article>`;
+    return `<article class="market-empty-card"><h3>記事を準備しています</h3><p>健康情報ライブラリの記事は順次追加されます。</p><div><a href="/health-library/" data-link>記事を探索する</a><a href="/#body-selector" data-link>人体図から選ぶ</a></div></article>`;
   }
 
   function searchItems(query, articles, topics, limit = 12) {
@@ -550,14 +550,14 @@
   }
 
   function termChip(term, className = "search-chip") {
-    return `<a class="${className}" href="/health-library?search=${encodeURIComponent(term)}">${escapeHtml(term)}</a>`;
+    return `<a class="${className}" href="/health-library/?search=${encodeURIComponent(term)}">${escapeHtml(term)}</a>`;
   }
 
   function submitSearch(form) {
     const input = form.querySelector("input[type='search'], input[name='search']");
     const query = input?.value.trim();
     if (!query) return;
-    history.pushState({}, "", `/health-library?search=${encodeURIComponent(query)}`);
+    history.pushState({}, "", `/health-library/?search=${encodeURIComponent(query)}`);
     window.dispatchEvent(new PopStateEvent("popstate"));
   }
 
@@ -590,11 +590,11 @@
   }
 
   function bodyAreaCard(area) {
-    return `<article class="body-area-card"><h3>${escapeHtml(area.name)}</h3><p>${escapeHtml(area.description)}</p><div><a href="/#body-selector" data-link>人体図から選ぶ</a><a href="/health-library?search=${encodeURIComponent(area.name)}">関連記事</a></div></article>`;
+    return `<article class="body-area-card"><h3>${escapeHtml(area.name)}</h3><p>${escapeHtml(area.description)}</p><div><a href="/#body-selector" data-link>人体図から選ぶ</a><a href="/health-library/?search=${encodeURIComponent(area.name)}">関連記事</a></div></article>`;
   }
 
   function renderAmbientTerms() {
-    return ambientTerms.map(([label, query, className]) => `<a class="floating-term ${className}" href="/health-library?search=${encodeURIComponent(query)}">${escapeHtml(label)}</a>`).join("");
+    return ambientTerms.map(([label, query, className]) => `<a class="floating-term ${className}" href="/health-library/?search=${encodeURIComponent(query)}">${escapeHtml(label)}</a>`).join("");
   }
 
   function bindExperienceStart() {
