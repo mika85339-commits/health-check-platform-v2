@@ -1,63 +1,61 @@
 "use strict";
-
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const source = fs.readFileSync(path.join(__dirname, "..", "body-check-ui.js"), "utf8");
-const start = source.indexOf("function revealRenderedMuscleImage() {");
-const end = source.indexOf("function renderMuscleFigure(", start);
-assert(start >= 0 && end > start);
-
-function classList(initial = []) {
-  const values = new Set(initial);
-  return {
-    add(value) { values.add(value); },
-    remove(value) { values.delete(value); },
-    toggle(value, force) { if (force) values.add(value); else values.delete(value); },
-    contains(value) { return values.has(value); }
-  };
+class Element {
+  constructor(){ this.children=[]; this.style={}; this.handlers={}; }
+  setAttribute(k,v){ this[k]=v; }
+  addEventListener(k,fn){ this.handlers[k]=fn; }
+  append(...nodes){ this.children.push(...nodes); }
+  prepend(node){ this.children.unshift(node); }
+  replaceChildren(...nodes){ this.children=nodes; }
+  querySelector(selector){
+    for(const node of this.children){
+      if("."+node.className===selector) return node;
+      const nested=node.querySelector(selector);
+      if(nested) return nested;
+    }
+    return null;
+  }
 }
-
-function imageFixture({ complete, naturalWidth }) {
-  const listeners = {};
-  const retry = { addEventListener(type, callback) { listeners[`retry-${type}`] = callback; } };
-  const visual = { classList: classList(["is-loading"]), querySelector() { return retry; } };
-  const image = {
-    complete, naturalWidth,
-    src: "https://example.test/assets/body-guide/body-muscles-back-1536.png",
-    classList: classList(),
-    closest() { return visual; },
-    addEventListener(type, callback) { listeners[type] = callback; }
-  };
-  const context = { $, URL, Date, location: { href: "https://example.test/body-check/?part=lowback" } };
-  function $(selector) { return selector === "#muscleVisualFigure .result-muscle-image" ? image : null; }
-  vm.runInNewContext(`${source.slice(start, end)}\nrevealRenderedMuscleImage();`, context);
-  return { image, visual, listeners };
+const pending=[];
+class Image extends Element {
+  set src(url){ this.url=url; if(this.onload)pending.push(this); }
+  load(width=1500){ this.naturalWidth=width; this.naturalHeight=840; this.onload(); }
 }
-
-const cached = imageFixture({ complete: true, naturalWidth: 1024 });
-assert(cached.image.classList.contains("is-ready"));
-assert(!cached.visual.classList.contains("is-loading"));
-
-const pending = imageFixture({ complete: false, naturalWidth: 0 });
-assert(pending.visual.classList.contains("is-loading"));
-pending.image.complete = true;
-pending.image.naturalWidth = 1024;
-pending.listeners.load();
-assert(pending.image.classList.contains("is-ready"));
-
-const failed = imageFixture({ complete: true, naturalWidth: 0 });
-assert(failed.visual.classList.contains("is-error"));
-failed.listeners["retry-click"]();
-assert(failed.visual.classList.contains("is-loading"));
-assert(!failed.visual.classList.contains("is-error"));
-assert(failed.image.src.includes("retry="));
-failed.image.complete = true;
-failed.image.naturalWidth = 1024;
-failed.listeners.load();
-assert(failed.image.classList.contains("is-ready"));
-assert(!failed.visual.classList.contains("is-loading"));
-
-console.log("Result image reveal, failure and retry checks passed.");
+const host={};
+const atlas=fs.readFileSync(path.join(__dirname,"../anatomy-45/atlas.js"),"utf8");
+vm.runInNewContext(atlas,{window:host,document:{createElement:()=>new Element()},Image});
+const {mount}=host.HealthCheckAtlas;
+const root=new Element();
+mount(root,"shoulder","shoulder_deltoid");
+const panel=root.querySelector(".hc-plate"), frame=root.querySelector(".hc-frame");
+const controls=root.querySelector(".hc-views").children;
+assert.equal(controls.length,2);
+assert.equal(pending[0].url,"/anatomy-45/im09.webp");
+assert(panel.hidden);
+pending[0].onerror();
+assert(root.querySelector(".hc-retry"));
+root.querySelector(".hc-retry").handlers.click();
+pending[1].load(0);
+assert(panel.hidden);
+root.querySelector(".hc-retry").handlers.click();
+pending[2].load();
+assert.equal(panel.hidden,false);
+assert.equal(frame.children[0],pending[2]);
+assert.equal(controls[0]["aria-pressed"],"true");
+controls[0].handlers.click();
+controls[1].handlers.click();
+pending[4].load();
+pending[3].load();
+pending[3].onerror();
+assert.equal(frame.children[0],pending[4]);
+assert.equal(controls[1]["aria-pressed"],"true");
+assert(!root.querySelector(".hc-retry"));
+const wrong=new Element();
+mount(wrong,"knee","shoulder_deltoid");
+assert(wrong.hidden);
+assert.equal(pending.length,5);
+console.log("Regional plates, retry, dimensions, stale events and part boundaries passed.");

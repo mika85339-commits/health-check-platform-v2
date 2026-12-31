@@ -31,7 +31,7 @@ const scriptPaths = [...fs.readFileSync(path.join(root, "index.html"), "utf8")
   .map((match) => match[1]);
 const uiSource = fs.readFileSync(path.join(root, "body-check-ui.js"), "utf8").replace(
   "return { init, localRecords, getPartMeta };",
-  "return { init, localRecords, getPartMeta, __setState(values) { Object.assign(state, values); }, __locations: painLocationOptionsForPart, __movements: situationOptionsForPart, __calculate: calculate, __normalize: normalizedRecord, __steps: currentSteps };"
+  "return { init, localRecords, getPartMeta, __setState(values) { Object.assign(state, values); }, __locations: painLocationOptionsForPart, __movements: situationOptionsForPart, __calculate: calculateByPart, __steps: currentSteps };"
 );
 
 function snapshot(part, hostname = "health-check-platform-v2.netlify.app") {
@@ -57,7 +57,13 @@ function snapshot(part, hostname = "health-check-platform-v2.netlify.app") {
   instance.__setState({ painLocation: locationId, side: "right", situations: [movementId],
     symptoms: [], timing: "", spread: "", adaptiveQuestion: null, adaptiveAnswer: "" });
   const result = instance.__calculate();
-  const record = instance.__normalize(result);
+  // Pin the 13 base engines and the historical DTO projection independently
+  // of the new result-level assessment and opt-in local record.
+  const legacyOrder = ["lowerleg", "ankle", "elbow", "wrist"].includes(part);
+  const topMuscles = legacyOrder ? ["Related","Main","Additional","Reference"].flatMap(
+    group => result.topMuscles.filter(m => m.displayGroup === group)) : result.topMuscles;
+  const record = platform.normalizeRecord({...result, topMuscles}, {diagnosisId:result.diagnosisId,
+    anonymousDeviceId:"device-test",anonymousSessionId:"session-test",profile:{}});
   const projection = JSON.parse(JSON.stringify({
     status: result.candidateStatus,
     reason: result.candidateStatusReason,

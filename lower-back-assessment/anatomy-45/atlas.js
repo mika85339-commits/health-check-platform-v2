@@ -178,11 +178,14 @@
     if (text) node.textContent = text;
     return node;
   }
+  // The result viewer uses regional plates exclusively.
   function mount(figure, region, muscle) {
-    const ids = Object.hasOwn(byMuscle, muscle) && byMuscle[muscle];
-    if (!ids || typeof muscle !== "string" || !muscle.startsWith(region + "_") || !figure || figure.querySelector(".hc-atlas")) return;
-    const overview = figure.querySelector(".result-muscle-visual");
-    if (!overview) return;
+    if (!figure || figure.querySelector(".hc-atlas")) return;
+    const views = comparisonViews(region, muscle);
+    if (!views.length) {
+      figure.hidden = true;
+      return;
+    }
     const section = create("section", "hc-atlas");
     section.setAttribute("aria-label", "筋肉の位置を図で確認");
     const choices = create("div", "hc-views");
@@ -192,59 +195,75 @@
     const heading = create("div", "hc-view-name");
     heading.setAttribute("aria-live", "polite");
     const frame = create("div", "hc-frame");
-    const note = create("p", "hc-note", "緑は対象の筋肉や腱です。左右は一例で、周囲の組織や付着部を簡略化した模式図です。症状の原因を示すものではありません。");
-    const feedback = create("span", "hc-status");
+    const note = create("p", "hc-note", "緑は対象の筋肉や腱です。左右は一例で、周囲の組織や付着部を簡略化しています。");
+    const feedback = create("div", "hc-status");
     feedback.setAttribute("role", "status");
     panel.append(heading, frame, note);
+    frame.addEventListener("click", () => panel.querySelector(".lab-zoom")?.click());
     panel.hidden = true;
-    section.append(choices, feedback, panel);
-    overview.before(section);
-    const buttons = new Map();
-    const labels = ids.map(id => plates[id][0].split("｜")[0]);
+    if (views.length > 1) section.append(choices);
+    section.append(feedback, panel);
+    figure.prepend(section);
+
+    const labels = views.map(view => view.title.split("｜")[0]);
+    const controls = [];
+    const src = view => `/anatomy-45/im${view.id}.webp`;
     let request = 0;
-    function select(id) {
+    function select(index) {
       const ticket = ++request;
-      function activate(key) {
-        for (const [name, button] of buttons) button.setAttribute("aria-pressed", String(name === key));
-        panel.hidden = !key;
-        overview.classList.toggle("hc-overview-hidden", Boolean(key));
-        feedback.textContent = "";
-      }
-      if (!id) { activate(""); return; }
-      const [name, cell, count] = plates[id];
+      const view = views[index];
       const image = new Image();
-      image.alt = name.replace("｜", "、") + "の位置を緑で示す模式図";
+      image.alt = view.title.replace("｜", "、") + "の位置を緑で示す模式図";
       image.width = 750;
       image.height = 840;
-      image.style.objectPosition = (count > 1 ? 100 * cell / (count - 1) : 50) + "% 50%";
+      image.style.objectPosition = view.position + "% 50%";
       image.onload = () => {
         if (ticket !== request) return;
-        if (image.naturalWidth !== count * 750 || image.naturalHeight !== 840) { image.onerror(); return; }
+        if (image.naturalWidth !== plates[byMuscle[muscle][index]][2] * 750 || image.naturalHeight !== 840) {
+          image.onerror();
+          return;
+        }
         frame.replaceChildren(image);
-        heading.textContent = name;
-        activate(id);
+        const [name,angle] = view.title.split("｜");
+        heading.textContent = angle && name === figure.querySelector("figcaption strong")?.textContent
+          ? "見る方向　" + angle : view.title;
+        controls.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+        panel.hidden = false;
+        feedback.replaceChildren();
       };
       image.onerror = () => {
         if (ticket !== request) return;
-        activate("");
-        feedback.textContent = "筋肉図を読み込めなかったため、全身図を表示しています。";
+        const retry = create("button", "hc-retry", "再読み込み");
+        retry.type = "button";
+        retry.addEventListener("click", () => select(index));
+        feedback.replaceChildren(create("span", "", "筋肉図を読み込めませんでした。"), retry);
       };
       feedback.textContent = "筋肉図を読み込んでいます";
-      image.src = "/anatomy-45/im" + id.slice(0, 2) + ".webp";
+      image.src = src(view);
     }
-    for (const id of [...ids, ""]) {
-      const name = id ? plates[id][0].split("｜") : [];
-      const caption = !id ? "全身図" : ids.length === 1 ? "筋肉図"
-        : labels.indexOf(name[0]) !== labels.lastIndexOf(name[0]) ? name[1] : name[0];
+    if (views.length > 1) views.forEach((view, i) => {
+      const name = labels[i];
+      const caption = labels.indexOf(name) !== labels.lastIndexOf(name) ? view.angle : name;
       const button = create("button", "hc-view-btn", caption);
       button.type = "button";
-      button.setAttribute("aria-pressed", String(!id));
-      button.addEventListener("click", () => select(id));
-      buttons.set(id, button);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => select(i));
+      const preview = create("span", "angle-thumb");
+      preview.setAttribute("aria-hidden", "true");
+      const thumb = new Image();
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.decoding = "async";
+      thumb.style.objectPosition = view.position + "% 50%";
+      thumb.src = src(view);
+      preview.append(thumb);
+      button.prepend(preview);
+      controls.push(button);
       choices.append(button);
-    }
-    select(ids[0]);
+    });
+    select(0);
   }
+
   function comparisonViews(region, muscle) {
     if (typeof muscle !== "string" || !muscle.startsWith(region + "_") || !Object.hasOwn(byMuscle,muscle)) return [];
     return byMuscle[muscle].map(key => {
