@@ -65,7 +65,7 @@ const files = [
   "supabase-sponsor-phase1.sql"
 ];
 
-const folders = ["clinic-profile", "faq", "health-library", "home-screen"];
+const folders = ["anatomy-45", "clinic-profile", "faq", "health-library", "home-screen"];
 
 function copyFile(name) {
   const from = path.join(root, name);
