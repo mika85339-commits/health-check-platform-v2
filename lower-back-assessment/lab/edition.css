@@ -986,13 +986,13 @@ body #bodyCheckRoot .review-result:has(.sponsor-banner) + .result-actions{
 
 
 /* Reading and navigation in the health library */
-html body #app:has(>.lab-article-find)>.journal-page-hero.page-hero{
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero.page-hero{
  padding-block:clamp(18px,3vw,32px);
  background:repeating-radial-gradient(ellipse at 105% 155%,transparent 0 28px,#629e8b20 29px 30px,transparent 31px 40px),linear-gradient(105deg,#f1faf6,#d4eee4)
 }
-html body #app:has(>.lab-article-find)>.journal-page-hero h1{color:#123e36;font-size:clamp(25px,3vw,34px)}
-html body #app:has(>.lab-article-find)>.journal-page-hero p{display:none}
-html body #app:has(>.lab-article-find)>.journal-page-hero h1:before{content:none}
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero h1{color:#123e36;font-size:clamp(25px,3vw,34px)}
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero p{display:none}
+html body #app:has(>.lab-article-find,>[data-prerendered="health-library-list"])>.journal-page-hero h1:before{content:none}
 body #app>.lab-article-find{margin-top:18px;min-height:52px;border-radius:14px}
 body #app>.journal-topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:var(--content);max-width:1080px;margin:14px auto 0;gap:10px}
 body #app>.journal-topics a{display:flex;align-items:center;justify-content:center;padding:6px;min-height:46px;border:1px solid #badbd1;border-radius:12px;background:white;color:#125749;text-decoration:none;font-size:15px;font-weight:650;line-height:1.55}

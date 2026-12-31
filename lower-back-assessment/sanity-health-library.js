@@ -726,7 +726,7 @@
     updateListSeo({ tag: tagName });
     addJsonLd(collectionSchema(state.articles, `${SITE_URL}/health-library/`, "健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。"));
     addJsonLd(breadcrumbSchema([{ name: "トップ", url: `${SITE_URL}/` }, { name: "健康情報ライブラリ", url: `${SITE_URL}/health-library/` }]));
-    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `<div class="lab-article-find"><input type="search" id="labArticleFilter" placeholder="症状やキーワードで検索" aria-label="記事のタイトルやテーマで絞り込む" aria-controls="libraryList"><a href="#categoryCardsTitle">分類で探す ↓</a></div>${healthLibraryContent.symptomLinks(state.articles)}${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
+    qs("#app").innerHTML = pageShell("健康コラム", "鍼灸や身体の健康について、分かりやすくお届けします。", `<div class="lab-article-find"><input type="search" id="labArticleFilter" placeholder="症状で検索" aria-label="記事のタイトルやテーマで絞り込む" aria-controls="libraryList"><a href="#categoryCardsTitle">分類で探す ↓</a></div>${healthLibraryContent.symptomLinks(state.articles)}${bodyCheckBanner()}${featuredArticle(latestArticle)}<section class="library-section library-category-filter-section" aria-labelledby="categoryCardsTitle"><div class="section-heading-row"><div><h2 id="categoryCardsTitle">カテゴリー</h2><p>悩みやテーマから記事を選べます。</p></div></div>${categoryCards(state.categories)}</section><section class="library-section" aria-labelledby="allArticlesTitle"><div class="section-heading-row"><div><h2 id="allArticlesTitle">${tagName ? `${esc(tagName)}の記事` : "すべての記事"}</h2></div><span class="library-result-count" id="libraryResultCount" aria-live="polite"></span></div><div class="library-list" id="libraryList"></div><div class="library-more-wrap" id="libraryMoreWrap"></div><div id="libraryArchive"></div></section>${mediaClinicCta()}`, "/health-library", "library-list");
     const input = qs("#labArticleFilter");
     if (input) input.value = initialSearch;
     bindList({ tagSlug, tagName });
@@ -759,7 +759,7 @@
       const label = filtered.length ? `${filtered.length}件の記事` : "該当する記事は見つかりませんでした";
       if (resultCount) resultCount.textContent = label;
       list.innerHTML = shown.length ? shown.map(card).join("") : `<p class="empty-state">短い言葉で検索してみてください。</p>${find ? '<button type="button" class="secondary-button" id="clearLibraryQuery">検索をクリア</button>' : '<a href="/health-library/">すべての記事を見る</a>'}`;
-      if (!find && !tagSlug && shown.length > 1 && latestArticle?.slug === shown[0].slug && qs(".library-featured-card")) {
+      if (!find && !tagSlug && shown.length > 1 && state.articles[0]?.slug === shown[0].slug && qs(".library-featured-card")) {
         list.firstElementChild.hidden = true;
       }
       qs("#clearLibraryQuery")?.addEventListener("click", () => {
